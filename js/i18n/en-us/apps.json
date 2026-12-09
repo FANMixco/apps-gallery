@@ -1412,6 +1412,14 @@
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id-foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
             ]
           ],
           "order": 2
@@ -1987,6 +1995,14 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id-foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
               }
             ]
           ],
@@ -2599,6 +2615,14 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id-foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
               }
             ]
           ],
