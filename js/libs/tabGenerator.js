@@ -15,7 +15,7 @@ const techsInvolved = `<div id="{0}" class="store row row-container justify-cont
 
 const tabContent = `<div class="tab-content">{0}</div>`;
 
-const techsInvolvedStr = 'Technologies involved:';
+const techsInvolvedStr = 'Technologies involved';
 
 function createTabs() {
 	let print = '';

@@ -24,8 +24,6 @@ function load() {
 
     document.getElementById('galleryApps').innerHTML += createTabs() + createPanes();
 
-    document.getElementById('galleryTitle').innerHTML += galleryTitle;
-
     let cYear = new Date().getFullYear();
 
     cYear === 2019 ? `${cYear}` : `2019 - ${cYear}`;
@@ -74,10 +72,15 @@ function load() {
     hideEmptyControls(getRouteControls());
     cleanupSectionControls();
 
+    let galleryTotal = 0;
     document.querySelectorAll('#galleryApps .gallery-count[data-count-for]').forEach(badge => {
         const container = document.getElementById(badge.dataset.countFor);
-        badge.textContent = container?.querySelectorAll('.card').length ?? 0;
+        const count = container?.querySelectorAll('.card').length ?? 0;
+        badge.textContent = count;
+        if (container?.classList.contains('tab-pane'))
+            galleryTotal += count;
     });
+    document.getElementById('galleryTitle').innerHTML += `${galleryTitle} <span class="gallery-count">${galleryTotal}</span>`;
 
     setTechUsed(androidSupportedTechs, "techsPlayStore", customIconsArray);
     setTechUsed(w11SupportedTechs, "techsMSStore", customIconsArray);
