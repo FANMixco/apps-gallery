@@ -74,6 +74,11 @@ function load() {
     hideEmptyControls(getRouteControls());
     cleanupSectionControls();
 
+    document.querySelectorAll('#galleryApps .gallery-count[data-count-for]').forEach(badge => {
+        const container = document.getElementById(badge.dataset.countFor);
+        badge.textContent = container?.querySelectorAll('.card').length ?? 0;
+    });
+
     setTechUsed(androidSupportedTechs, "techsPlayStore", customIconsArray);
     setTechUsed(w11SupportedTechs, "techsMSStore", customIconsArray);
     setTechUsed(appleSupportedTechs, "techsAppleStore", customIconsArray);
@@ -108,7 +113,9 @@ function load() {
 
         for (let item in sortable) conclusions += (!sortable[item][0].includes("id_")) ? getTechPrint(sortable[item][0], `×${sortable[item][1]}`, 3) : getTechPrint(customIcons.filter(x => x.id == sortable[item][0]), `×${sortable[item][1]}`, 3);
 
-        document.getElementById(`${container}`).innerHTML += conclusions;
+        const section = document.getElementById(container);
+        section.innerHTML += conclusions;
+        section.querySelector('.gallery-count').textContent = sortable.length;
     }
 
     function getTechPrint(tech, extra, noSpaces) {

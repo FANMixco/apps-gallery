@@ -6,6 +6,26 @@
   padding-top: 0
 }
 
+#galleryApps .nav-link {
+  white-space: nowrap;
+}
+
+.gallery-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2em;
+  height: 2em;
+  margin-inline-start: .25em;
+  border-radius: 50%;
+  background-color: #e9ecef;
+  color: #343a40;
+  font-size: .75em;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+}
+
 .btn-circle {
   width: 30px;
   height: 30px;

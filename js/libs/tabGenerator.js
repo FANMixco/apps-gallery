@@ -1,6 +1,7 @@
 /*This code is property of Federico Navarrete and for any commercial use he must be contacted. Also, this part of code cannot be removed.*/
 const tabs = `<ul class="nav nav-tabs" role="tablist">{0}</ul>`;
-const tabElem = `<li class="nav-item"><a class="nav-link{0}" href="#{1}" role="tab" data-bs-toggle="tab">{2}</a></li>`;
+const tabElem = `<li class="nav-item"><a class="nav-link{0}" href="#{1}" role="tab" data-bs-toggle="tab">{2} {3}</a></li>`;
+const countBadge = `<span class="gallery-count" data-count-for="{0}"></span>`;
 
 const panes = `<div class="tab-content">{0}</div>`;
 
@@ -10,7 +11,7 @@ const headerElem = `<div class="row row-container full-width"><h4 class="text-ce
 
 const storeElem = `<div id="{0}" class="row row-container justify-content-center"></div>`;
 
-const techsInvolved = `<div id="{0}" class="store row row-container justify-content-center"><h5 class="text-center full-width">{1}</h5></div>`;
+const techsInvolved = `<div id="{0}" class="store row row-container justify-content-center"><h5 class="text-center full-width">{1} <span class="gallery-count"></span></h5></div>`;
 
 const tabContent = `<div class="tab-content">{0}</div>`;
 
@@ -21,7 +22,7 @@ function createTabs() {
 	for (let tab in tabsOptions.sort(sortByProperty('order')))
 		if (tabsOptions[tab].isVisible) {
 			let isActive = tabsOptions[tab].isActive ? " active" : "";
-			print += tabElem.format(isActive, tabsOptions[tab].id, tabsOptions[tab].name);			
+			print += tabElem.format(isActive, tabsOptions[tab].id, tabsOptions[tab].name, countBadge.format(tabsOptions[tab].id));
 		}
 	return `<ul class="nav nav-tabs" role="tablist">${print}</ul>`;
 }
@@ -43,8 +44,10 @@ function createPanes() {
 				printElem = printElem + headerElem.format(divData.divsTitle);
 			
 			for (let store in divData.stores) {
-				printElem+=headerElem.format(divData.stores[store].subTitle);
-				printElem+=storeElem.format(divData.stores[store].id);
+				const { id, subTitle } = divData.stores[store];
+				const heading = subTitle ? `${subTitle} ${countBadge.format(id)}` : subTitle;
+				printElem += headerElem.format(heading);
+				printElem += storeElem.format(id);
 			}
 			totalDiv++;
 		}
