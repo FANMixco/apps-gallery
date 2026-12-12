@@ -1005,18 +1005,6 @@
       ]
     },
     {
-      "label": "Support foldables",
-      "kind": "img",
-      "value": [
-        {
-          "type": "img",
-          "id": "id-foldable",
-          "icon": "map-legend.svg",
-          "tooltip": "Support foldables"
-        }
-      ]
-    },
-    {
       "label": "Text to speech",
       "kind": "img",
       "value": [

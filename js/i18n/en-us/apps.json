@@ -327,7 +327,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -481,7 +481,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -989,7 +989,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -1495,7 +1495,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -2088,7 +2088,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -2717,7 +2717,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -5770,7 +5770,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -6232,7 +6232,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -6344,7 +6344,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -6430,7 +6430,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -6524,7 +6524,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -6686,7 +6686,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -6763,7 +6763,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
