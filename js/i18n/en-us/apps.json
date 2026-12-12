@@ -223,14 +223,6 @@
             [
               {
                 "type": "img",
-                "id": "id_material_design_lite",
-                "tooltip": "Material Design Lite",
-                "icon": "material_design_lite.svg"
-              }
-            ],
-            [
-              {
-                "type": "img",
                 "id": "id_dot_net_plus",
                 "tooltip": ".NET",
                 "icon": "net.svg"
@@ -322,7 +314,24 @@
                 "tooltip": "Microsoft WebView 2"
               }
             ],
-            "mdi mdi-human"
+            "mdi mdi-human",
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_tablets",
+                "tooltip": "Large screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
+            ]
           ],
           "order": 1
         },
@@ -984,6 +993,15 @@
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
+              }
             ]
           ],
           "order": 6
@@ -1003,14 +1021,6 @@
                 "id": "id_material",
                 "icon": "mdi mdi-material-design",
                 "tooltip": "Material Design"
-              }
-            ],
-            [
-              {
-                "type": "img",
-                "id": "id_material_design_lite",
-                "tooltip": "Material Design Lite",
-                "icon": "material_design_lite.svg"
               }
             ],
             [
@@ -1098,6 +1108,15 @@
                 "id": "id_gamefication",
                 "icon": "fas fa-gamepad",
                 "tooltip": "Gamefication"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
               }
             ]
           ],
@@ -1419,6 +1438,15 @@
                 "id": "id-foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
               }
             ]
           ],
@@ -2003,6 +2031,15 @@
                 "id": "id-foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
               }
             ]
           ],
@@ -2623,6 +2660,15 @@
                 "id": "id-foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
               }
             ]
           ],
