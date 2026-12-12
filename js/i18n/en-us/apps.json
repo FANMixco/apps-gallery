@@ -195,7 +195,7 @@
             [
               {
                 "type": "img",
-                "id": "id-foldable",
+                "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
@@ -1002,7 +1002,16 @@
                 "tooltip": "Open AI Codex",
                 "text": "Open AI Codex"
               }
-            ]
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_tablets",
+                "tooltip": "Large screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            "mdi mdi-vibrate"
           ],
           "order": 6
         },
@@ -1118,6 +1127,23 @@
                 "tooltip": "Open AI Codex",
                 "text": "Open AI Codex"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_tablets",
+                "tooltip": "Large screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            "mdi mdi-vibrate",
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
             ]
           ],
           "order": 6
@@ -1225,7 +1251,24 @@
                 "tooltip": "Firebase Hosting"
               }
             ],
-            "mdi mdi-human"
+            "mdi mdi-human",
+            "mdi mdi-vibrate",
+            [
+              {
+                "type": "icon",
+                "id": "id_tablets",
+                "tooltip": "Large screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
+            ]
           ],
           "order": 6
         },
@@ -1332,7 +1375,24 @@
                 "tooltip": "Firebase Hosting"
               }
             ],
-            "mdi mdi-human"
+            "mdi mdi-human",
+            "mdi mdi-vibrate",
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_tablets",
+                "tooltip": "Large screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
+            ]
           ],
           "order": 6
         }
@@ -3712,7 +3772,15 @@
                 "tooltip": "Notifications"
               }
             ],
-            "mdi mdi-human"
+            "mdi mdi-human",
+            [
+              {
+                "type": "icon",
+                "id": "id_tablets",
+                "tooltip": "Large screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
+            ]
           ],
           "order": 5
         }
@@ -3899,7 +3967,15 @@
                 "tooltip": "Notifications"
               }
             ],
-            "mdi mdi-human"
+            "mdi mdi-human",
+            [
+              {
+                "type": "icon",
+                "id": "id_tablets",
+                "tooltip": "Large screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
+            ]
           ],
           "order": 6
         }
@@ -6801,6 +6877,14 @@
                 "icon": "openrouter.svg",
                 "tooltip": "OpenRouter"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_phones",
+                "tooltip": "Small screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
             ]
           ],
           "order": 1,
@@ -6895,6 +6979,14 @@
                 "id": "id_multiLanguage",
                 "icon": "fas fa-language",
                 "tooltip": "Multi-language"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_phones",
+                "tooltip": "Small screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
               }
             ]
           ],
@@ -6991,6 +7083,14 @@
                 "icon": "openrouter.svg",
                 "tooltip": "OpenRouter"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_phones",
+                "tooltip": "Small screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
             ]
           ],
           "order": 1,
@@ -7085,6 +7185,14 @@
                 "id": "id_deepseek",
                 "icon": "deepseek.svg",
                 "tooltip": "DeepSeek"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_phones",
+                "tooltip": "Small screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
               }
             ]
           ],

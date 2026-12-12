@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-21T15:22:05.871Z",
+  "updatedAt": "2026-12-12T10:03:37.129Z",
   "count": 124,
   "technologies": [
     {
@@ -214,18 +214,6 @@
           "id": "id_bitbucket",
           "icon": "mdi mdi-bitbucket",
           "tooltip": "Bitbucket"
-        }
-      ]
-    },
-    {
-      "label": "C++",
-      "kind": "img",
-      "value": [
-        {
-          "type": "img",
-          "id": "id_c_plus_plus",
-          "icon": "c-plus-plus.svg",
-          "tooltip": "C++"
         }
       ]
     },
@@ -1001,6 +989,18 @@
           "id": "id_smartphone_opt",
           "tooltip": "Smartphones optimized",
           "icon": "mdi mdi-cellphone"
+        }
+      ]
+    },
+    {
+      "label": "Support foldables",
+      "kind": "img",
+      "value": [
+        {
+          "type": "img",
+          "id": "id_foldable",
+          "icon": "map-legend.svg",
+          "tooltip": "Support foldables"
         }
       ]
     },
