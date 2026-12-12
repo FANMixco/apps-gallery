@@ -301,14 +301,6 @@
             [
               {
                 "type": "img",
-                "id": "id_c_plus_plus",
-                "icon": "c-plus-plus.svg",
-                "tooltip": "C++"
-              }
-            ],
-            [
-              {
-                "type": "img",
                 "id": "id_webview2",
                 "icon": "webview2.svg",
                 "tooltip": "Microsoft WebView 2"
@@ -327,9 +319,17 @@
             [
               {
                 "type": "icon",
-                "id": "id_tablets",
-                "tooltip": "Large screens optimized",
+                "id": "id_phones",
+                "tooltip": "Small screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id-foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
               }
             ]
           ],
