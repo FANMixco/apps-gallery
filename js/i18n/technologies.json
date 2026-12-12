@@ -159,14 +159,14 @@
       ]
     },
     {
-      "label": "Android TV support",
+      "label": "Smart TV Support",
       "kind": "icon",
       "value": [
         {
           "type": "icon",
           "id": "id_TV",
           "icon": "mdi mdi-television",
-          "tooltip": "Android TV support"
+          "tooltip": "Smart TV Support"
         }
       ]
     },

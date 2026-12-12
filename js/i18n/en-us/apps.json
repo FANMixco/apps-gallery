@@ -180,7 +180,7 @@
                 "type": "icon",
                 "id": "id_TV",
                 "icon": "mdi mdi-television",
-                "tooltip": "Android TV support"
+                "tooltip": "Smart TV Support"
               }
             ],
             [
@@ -1150,9 +1150,9 @@
         },
         {
           "yearStart": 2021,
-          "yearEnd": 2026,
+          "yearEnd": 0,
           "mainTech": "android_huawei",
-          "isSupported": false,
+          "isSupported": true,
           "storeLink": "bit.ly/3l6MM5O",
           "preview": "bit.ly/3iZaMVZ",
           "technologies": [
@@ -1274,9 +1274,9 @@
         },
         {
           "yearStart": 2021,
-          "yearEnd": 2026,
+          "yearEnd": 0,
           "mainTech": "android_samsung",
-          "isSupported": false,
+          "isSupported": true,
           "storeLink": "galaxy.store/tmtimerl",
           "preview": "bit.ly/3iZaMVZ",
           "technologies": [
@@ -6656,7 +6656,7 @@
                 "type": "icon",
                 "id": "id_TV",
                 "icon": "mdi mdi-television",
-                "tooltip": "Android TV support"
+                "tooltip": "Smart TV Support"
               }
             ],
             [
@@ -6757,7 +6757,7 @@
                 "type": "icon",
                 "id": "id_TV",
                 "icon": "mdi mdi-television",
-                "tooltip": "Android TV support"
+                "tooltip": "Smart TV Support"
               }
             ],
             [
