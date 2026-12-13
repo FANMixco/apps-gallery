@@ -199,6 +199,14 @@
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_uTubeTutorials",
+                "icon": "mdi mdi-youtube",
+                "tooltip": "YouTube tutorials"
+              }
             ]
           ],
           "order": 1
@@ -331,6 +339,14 @@
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_uTubeTutorials",
+                "icon": "mdi mdi-youtube",
+                "tooltip": "YouTube tutorials"
+              }
             ]
           ],
           "order": 1
@@ -392,6 +408,14 @@
                 "id": "id_darkMode",
                 "icon": "mdi mdi-invert-colors",
                 "tooltip": "Dark Mode support"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_uTubeTutorials",
+                "icon": "mdi mdi-youtube",
+                "tooltip": "YouTube tutorials"
               }
             ]
           ],
@@ -1446,10 +1470,6 @@
                 "tooltip": "XML"
               }
             ],
-            "fab fa-html5",
-            "fab fa-css3-alt",
-            "fab fa-js-square",
-            "fab fa-bootstrap",
             [
               {
                 "type": "icon",
