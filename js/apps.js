@@ -12,10 +12,44 @@ window.addEventListener('DOMContentLoaded', () => {
         }).catch((e) => { console.error(e); });
 });
 
+function setupGalleryTabs() {
+    const tabs = document.querySelector('#galleryApps .nav-tabs');
+    const mobile = window.matchMedia('(max-width: 767.98px)');
+
+    function updateEdges() {
+        tabs.classList.toggle('has-left', tabs.scrollLeft > 1);
+        tabs.classList.toggle('has-right', tabs.scrollWidth - tabs.clientWidth - tabs.scrollLeft > 1);
+    }
+
+    function revealTab() {
+        const active = tabs.querySelector('.nav-link.active');
+        if (!tabs.classList.contains('compact') || !active) return;
+        const row = tabs.getBoundingClientRect();
+        const link = active.getBoundingClientRect();
+        const offset = link.left - row.left + (link.width - row.width) / 2;
+        tabs.scrollLeft += offset;
+        updateEdges();
+    }
+
+    function fitTabs() {
+        // Measure with desktop padding so switching styles cannot change the decision.
+        tabs.classList.remove('compact');
+        tabs.classList.toggle('compact', mobile.matches || tabs.scrollWidth > tabs.clientWidth);
+        revealTab();
+    }
+
+    tabs.addEventListener('scroll', updateEdges, { passive: true });
+    tabs.addEventListener('shown.bs.tab', revealTab);
+    window.addEventListener('resize', fitTabs);
+    if (window.ResizeObserver) new ResizeObserver(fitTabs).observe(tabs);
+    document.fonts.ready.then(fitTabs);
+    fitTabs();
+}
+
 function load() {
     const cardTemplate = `<div class="card border-0 transform-on-hover" style="padding-right: 0px; padding-left: 0px;"><img src="img/apps/{0}.png" alt="{1}" loading="lazy" class="card-img-top"><div class="card-body"><h6><a href="#" class="text-decoration-none">{2}</a></h6><p class="card-text">{3}<a tabindex="0" data-bs-trigger="focus" data-bs-html="true" data-bs-placement="top" data-bs-toggle="popover" data-bs-container="body" title="{4}" data-bs-content="{5}" role="button" class="popMore btn btn-warning btn-circle text-white"><i class="fas fa-ellipsis-h"></i></a></p></div></div>`;
 
-    const galleryTitle = "Federico Navarrete — Projects Gallery";
+    const galleryTitle = 'Federico Navarrete<span class="title-divider"> — </span>';
     const https = 'https://';
 
     const galleryFooter = `Some icons were created by <a href="${https}www.flaticon.com/authors/freepik" title="Freepik" target="_blank" rel="noreferrer">Freepik</a> - <a href="${https}www.flaticon.com/" title="Flaticon" target="_blank" rel="noreferrer">www.flaticon.com</a>. &copy; <a class="text-warning" href="${https}federiconavarrete.com" target="_blank">Federico Navarrete</a> &amp; <a class="text-warning" href="${https}supernovaic.com" target="_blank">Supernova IC</a> {0}.`;
@@ -80,7 +114,7 @@ function load() {
         if (container?.classList.contains('tab-pane'))
             galleryTotal += count;
     });
-    document.getElementById('galleryTitle').innerHTML += `${galleryTitle} <span class="gallery-count">${galleryTotal}</span>`;
+    document.getElementById('galleryTitle').innerHTML = `${galleryTitle}<span class="title-projects">Projects Gallery <span class="gallery-count">${galleryTotal}</span></span>`;
 
     setTechUsed(androidSupportedTechs, "techsPlayStore", customIconsArray);
     setTechUsed(w11SupportedTechs, "techsMSStore", customIconsArray);
@@ -89,13 +123,29 @@ function load() {
     setTechUsed(unsupportedTechs, "techsOldStore", customIconsArray);
     setTechUsed(libsSupportedTechs, "techsLibsStore", customIconsArray);
 
+    setupGalleryTabs();
     const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
     tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl)
     });
 
+    function tintIcons(container) {
+        if (!container || !CSS.supports('mask-image', 'url("")')) return;
+        container.querySelectorAll('img.icons').forEach(image => {
+            const icon = document.createElement('span');
+            icon.className = 'tinted-icon';
+            icon.style.maskImage = `url("${image.src}")`;
+            image.replaceWith(icon);
+        });
+    }
+
+    tintIcons(document.getElementById('galleryApps'));
     const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
     popoverTriggerList.map(function (popoverTriggerEl) {
+        // Bootstrap creates fresh, sanitized markup each time the popover opens.
+        popoverTriggerEl.addEventListener('inserted.bs.popover', () => {
+            tintIcons(document.getElementById(popoverTriggerEl.getAttribute('aria-describedby')));
+        });
         return new bootstrap.Popover(popoverTriggerEl)
     });
 
@@ -114,14 +164,17 @@ function load() {
 
         let conclusions = "";
 
-        for (let item in sortable) conclusions += (!sortable[item][0].includes("id_")) ? getTechPrint(sortable[item][0], `×${sortable[item][1]}`, 3) : getTechPrint(customIcons.filter(x => x.id == sortable[item][0]), `×${sortable[item][1]}`, 3);
+        for (const [id, count] of sortable) {
+            const tech = id.includes("id_") ? customIcons.filter(x => x.id === id) : id;
+            conclusions += getTechPrint(tech, `×${count}`);
+        }
 
         const section = document.getElementById(container);
-        section.innerHTML += conclusions;
+        section.innerHTML += `<div class="tech-grid">${conclusions}</div>`;
         section.querySelector('.gallery-count').textContent = sortable.length;
     }
 
-    function getTechPrint(tech, extra, noSpaces) {
+    function getTechPrint(tech, extra, noSpaces = -1) {
         let totalSpaces = "";
         for (let i = 0; i <= noSpaces; i++)
             totalSpaces += "&nbsp;";

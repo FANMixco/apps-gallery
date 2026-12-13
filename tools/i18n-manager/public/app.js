@@ -486,7 +486,13 @@ function createFieldRow(row) {
 
   const value = document.createElement("div");
   let input;
-  if (typeof row.value === "boolean") {
+  const isEndYear = label === "yearEnd" && row.path.at(-3) === "edition";
+  if (isEndYear) {
+    input = document.createElement("input");
+    input.type = "number";
+    input.placeholder = "Ongoing";
+    input.value = row.value ?? "";
+  } else if (typeof row.value === "boolean") {
     input = document.createElement("select");
     input.innerHTML = "<option value=\"true\">true</option><option value=\"false\">false</option>";
     input.value = String(row.value);
@@ -501,7 +507,10 @@ function createFieldRow(row) {
 
   input.addEventListener("input", () => {
     try {
-      setAtPath(state.parsed, row.path, coerceValue(input.value, row.value));
+      const next = isEndYear
+        ? (input.value === "" ? null : input.valueAsNumber)
+        : coerceValue(input.value, row.value);
+      setAtPath(state.parsed, row.path, next);
       updateRawFromParsed();
       markDirty();
       setStatus("Edited. Save when you are ready.");
@@ -1087,7 +1096,7 @@ function renderTechnologyPicker(arrayPath) {
       button.className = "tech-chip";
       button.disabled = hasTechnology(arrayPath, option.value);
       const label = document.createElement("span");
-      label.textContent = option.label;
+      label.textContent = stripHtml(option.label);
       const kind = document.createElement("small");
       kind.textContent = option.kind;
       button.append(label, kind);
@@ -1111,6 +1120,17 @@ function appendArrayItem(arrayPath, item) {
   markDirty();
   renderTree();
   setStatus("Added item. Save when you are ready.");
+}
+
+function moveTechnology(items, from, to) {
+  if (to === from || to < 0 || to >= items.length) return;
+  const [item] = items.splice(from, 1);
+  items.splice(to, 0, item);
+  state.childArrayIndex = to;
+  updateRawFromParsed();
+  markDirty();
+  renderTree();
+  setStatus(`Moved technology to position ${to + 1}. Save when you are ready.`);
 }
 
 function removeArrayItem(arrayPath) {
@@ -1193,6 +1213,39 @@ function renderChildArrays(parent, value, basePath) {
   const arrayPath = [...basePath, child.key];
   let picker = null;
   if (child.key === "technologies") {
+    const move = document.createElement("select");
+    move.setAttribute("aria-label", "Move technology to position");
+    move.add(new Option("Move to position", ""));
+    child.items.forEach((item, index) => {
+      const option = new Option(itemLabel(item, index), String(index));
+      option.disabled = index === child.index;
+      move.add(option);
+    });
+    move.disabled = child.items.length < 2;
+    move.addEventListener("change", () => {
+      if (move.value !== "") moveTechnology(child.items, child.index, Number(move.value));
+    });
+    const arrows = document.createElement("div");
+    arrows.className = "technology-arrows";
+    for (const [direction, offset, icon] of [["up", -1, "\u2191"], ["down", 1, "\u2193"]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "icon-button";
+      button.textContent = icon;
+      button.title = `Move technology ${direction}`;
+      button.setAttribute("aria-label", button.title);
+      button.dataset.direction = direction;
+      const target = child.index + offset;
+      button.disabled = target < 0 || target >= child.items.length;
+      button.addEventListener("click", () => {
+        moveTechnology(child.items, child.index, target);
+        const group = els.fields.querySelector(".technology-arrows");
+        const next = group.querySelector(`[data-direction="${direction}"]:enabled`) || group.querySelector(":enabled");
+        next?.focus({ preventScroll: true });
+      });
+      arrows.append(button);
+    }
+    addBar.append(arrows, move);
     [
       ["Class", "class"],
       ["Icon", "icon"],
@@ -1224,7 +1277,9 @@ function renderChildArrays(parent, value, basePath) {
   const currentItem = child.items[child.index];
   const itemPath = [...arrayPath, child.index];
   let rows = [];
-  if (Array.isArray(currentItem)) {
+  if (!child.items.length) {
+    rows = [];
+  } else if (Array.isArray(currentItem)) {
     rows = collectEditableLeaves(currentItem, itemPath).slice(0, 500);
   } else if (currentItem && typeof currentItem === "object") {
     rows = collectEditableLeavesSkippingArrays(currentItem, itemPath).slice(0, 500);

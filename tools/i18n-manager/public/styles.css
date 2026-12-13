@@ -279,10 +279,35 @@ input {
 
 .child-array-editor {
   margin-top: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.44);
+}
+
+.technology-arrows {
+  display: flex;
+  gap: 6px;
+  font-size: 21px;
+}
+
+.technology-arrows button {
+  min-height: 40px;
+}
+
+.child-array-editor .add-bar select {
+  width: 200px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  min-height: 40px;
 }
 
 .child-array-editor h4 {

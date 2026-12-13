@@ -10,6 +10,76 @@
   white-space: nowrap;
 }
 
+#galleryApps .nav-tabs {
+  flex-wrap: nowrap;
+}
+
+#galleryApps .nav-tabs > li {
+  flex: none;
+}
+
+@media screen {
+  #galleryApps .nav-tabs.compact {
+    overflow-x: auto;
+    scrollbar-width: none;
+    --fade: linear-gradient(to right, transparent, black var(--start, 0px), black calc(100% - var(--end, 0px)), transparent);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+
+  #galleryApps .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  #galleryApps .nav-tabs.has-left { --start: 22px; }
+  #galleryApps .nav-tabs.has-right { --end: 22px; }
+
+  #galleryApps .nav-tabs.compact .nav-link {
+    margin: 0;
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  #galleryApps .nav-tabs.compact .nav-link.active {
+    border-bottom-color: currentColor;
+    font-weight: 600;
+  }
+
+  #galleryApps .nav-tabs.compact .nav-link:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+@media (min-width: 768px) {
+  #galleryApps > .tab-content { padding-top: 8px; }
+}
+
+@media (min-width: 992px) {
+  #galleryApps > .tab-content { padding-top: 16px; }
+}
+
+#galleryTitle .title-projects {
+  white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+  #galleryTitle {
+    font-size: 1.5rem;
+  }
+
+  #galleryTitle .title-divider {
+    display: none;
+  }
+
+  #galleryTitle .title-projects {
+    display: block;
+    margin-top: .25rem;
+  }
+}
+
 .gallery-count {
   display: inline-flex;
   align-items: center;
@@ -38,7 +108,37 @@
 }
 
 .store {
+  container-type: inline-size;
   font-size: 24px
+}
+
+.store > .tech-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  row-gap: 8px;
+  padding: 0;
+}
+
+@container (min-width: 420px) {
+  .tech-grid { --columns: 4; }
+}
+
+@container (min-width: 640px) {
+  .tech-grid { --columns: 6; }
+}
+
+@container (min-width: 1000px) {
+  .tech-grid { --columns: 10; }
+}
+
+@container (min-width: 1240px) {
+  .tech-grid { --columns: 12; }
+}
+
+@container (max-width: 315px) {
+  .tech-grid { font-size: 20px; }
 }
 
 .storeIcon,h5 {
@@ -52,6 +152,30 @@ sub {
 .icons {
   vertical-align: middle;
   width: 24px
+}
+
+.tinted-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: center / contain no-repeat;
+}
+
+body .fab.fa-microsoft,
+body .mdi.mdi-microsoft-windows {
+  display: inline-block;
+  width: .9em;
+  height: .9em;
+  vertical-align: -.05em;
+  background: currentColor;
+  mask: url("../img/icons/microsoft.svg") center / contain no-repeat;
+}
+
+body .fab.fa-microsoft::before,
+body .mdi.mdi-microsoft-windows::before {
+  content: none;
 }
 
 .oneLineIcon {
