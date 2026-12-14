@@ -1534,9 +1534,9 @@
         },
         {
           "yearStart": 2021,
-          "yearEnd": 2026,
+          "yearEnd": null,
           "mainTech": "android_samsung",
-          "isSupported": false,
+          "isSupported": true,
           "storeLink": "galaxy.store/tipsal",
           "preview": "bit.ly/3mrsIrM",
           "technologies": [
@@ -1567,10 +1567,6 @@
                 "tooltip": "XML"
               }
             ],
-            "fab fa-html5",
-            "fab fa-css3-alt",
-            "fab fa-js-square",
-            "fab fa-bootstrap",
             [
               {
                 "type": "icon",
@@ -1611,6 +1607,23 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
               }
             ]
           ],
@@ -2338,9 +2351,9 @@
         },
         {
           "yearStart": 2021,
-          "yearEnd": 2026,
+          "yearEnd": null,
           "mainTech": "android_samsung",
-          "isSupported": false,
+          "isSupported": true,
           "storeLink": "galaxy.store/lrm",
           "preview": "bit.ly/3ztuEqI",
           "technologies": [
@@ -2430,6 +2443,23 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
               }
             ]
           ],
@@ -2852,9 +2882,9 @@
         },
         {
           "yearStart": 2021,
-          "yearEnd": 2026,
+          "yearEnd": null,
           "mainTech": "android_samsung",
-          "isSupported": false,
+          "isSupported": true,
           "storeLink": "galaxy.store/gnow",
           "preview": "bit.ly/3wWGzvu",
           "technologies": [
@@ -2927,6 +2957,23 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
               }
             ]
           ],
