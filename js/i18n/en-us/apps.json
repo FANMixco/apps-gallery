@@ -347,6 +347,14 @@
                 "icon": "mdi mdi-youtube",
                 "tooltip": "YouTube tutorials"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
+              }
             ]
           ],
           "order": 1
@@ -508,6 +516,14 @@
                 "id": "id_foldable",
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
               }
             ]
           ],
@@ -740,7 +756,15 @@
                 "tooltip": "Dark Mode support"
               }
             ],
-            "mdi mdi-human"
+            "mdi mdi-human",
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
+              }
+            ]
           ],
           "order": 1
         },
@@ -817,7 +841,15 @@
                 "tooltip": "Dark Mode support"
               }
             ],
-            "mdi mdi-human"
+            "mdi mdi-human",
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
+              }
+            ]
           ],
           "order": 1
         },
@@ -894,7 +926,15 @@
                 "tooltip": "Dark Mode support"
               }
             ],
-            "mdi mdi-human"
+            "mdi mdi-human",
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
+              }
+            ]
           ],
           "order": 1
         }
@@ -1035,7 +1075,15 @@
                 "icon": "mdi mdi-tablet-cellphone"
               }
             ],
-            "mdi mdi-vibrate"
+            "mdi mdi-vibrate",
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
+              }
+            ]
           ],
           "order": 6
         },
@@ -1168,6 +1216,14 @@
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
+              }
             ]
           ],
           "order": 6
@@ -1292,6 +1348,14 @@
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
+              }
             ]
           ],
           "order": 6
@@ -1415,6 +1479,14 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
               }
             ]
           ],
