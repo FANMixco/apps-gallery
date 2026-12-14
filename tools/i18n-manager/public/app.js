@@ -11,7 +11,8 @@ const state = {
   nestedArrayIndex: 0,
   childArrayKey: null,
   childArrayIndex: 0,
-  techCatalog: []
+  techCatalog: [],
+  sortAppsByName: true
 };
 
 const els = {
@@ -394,6 +395,103 @@ function normalizeChildArray(value) {
   };
 }
 
+function appPicker(select) {
+  const picker = document.createElement("div");
+  picker.className = "app-picker";
+  const input = document.createElement("input");
+  input.type = "search";
+  input.autocomplete = "off";
+  input.placeholder = "Search apps";
+  input.disabled = select.disabled;
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-label", "Search apps");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-controls", "app-results");
+  const list = document.createElement("div");
+  list.id = "app-results";
+  list.setAttribute("role", "listbox");
+  picker.append(input, list);
+
+  const normalize = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const options = Array.from(select.options);
+  let matches = [];
+  let active = -1;
+
+  function close() {
+    input.value = select.selectedOptions[0]?.textContent || "";
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    list.hidden = true;
+  }
+
+  function highlight(index) {
+    list.children[active]?.setAttribute("aria-selected", "false");
+    active = index;
+    const row = list.children[index];
+    if (!row) {
+      input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    row.setAttribute("aria-selected", "true");
+    input.setAttribute("aria-activedescendant", row.id);
+    row.scrollIntoView({ block: "nearest" });
+  }
+
+  function choose(option) {
+    select.value = option.value;
+    select.dispatchEvent(new Event("change"));
+    els.navigator.querySelector(".app-picker input")?.focus({ preventScroll: true });
+  }
+
+  function filter() {
+    const query = normalize(input.value.trim());
+    matches = options.filter(option => normalize(option.textContent).includes(query));
+    list.replaceChildren();
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    for (const option of matches) {
+      const row = document.createElement("div");
+      row.id = "app-result-" + option.value;
+      row.setAttribute("role", "option");
+      row.textContent = option.textContent;
+      row.addEventListener("click", () => choose(option));
+      list.append(row);
+    }
+    if (!matches.length) list.textContent = "No matching apps";
+    highlight(query ? (matches.length ? 0 : -1) : select.selectedIndex);
+  }
+
+  function open() {
+    if (!list.hidden) return;
+    input.value = "";
+    filter();
+  }
+
+  list.addEventListener("mousedown", event => event.preventDefault());
+  input.addEventListener("click", open);
+  input.addEventListener("focus", () => input.select());
+  input.addEventListener("input", filter);
+  input.addEventListener("blur", close);
+  input.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+      input.select();
+    } else if (event.key === "Enter" && !list.hidden) {
+      event.preventDefault();
+      if (matches[active]) choose(matches[active]);
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (list.hidden) open();
+      else if (matches.length) highlight(Math.max(0, Math.min(matches.length - 1,
+        active + (event.key === "ArrowDown" ? 1 : -1))));
+    }
+  });
+  close();
+  return picker;
+}
+
 function renderNavigator(view) {
   els.navigator.innerHTML = "";
 
@@ -432,20 +530,27 @@ function renderNavigator(view) {
     return;
   }
   const selectedIndex = Number.isInteger(index) ? index : 0;
+  const order = items.map((_, i) => i);
+  if (collection === "apps" && state.sortAppsByName) {
+    const collator = new Intl.Collator(undefined, { sensitivity: "base", numeric: true });
+    order.sort((a, b) => collator.compare(items[a]?.app || "", items[b]?.app || ""));
+  }
+  const cursor = order.indexOf(selectedIndex);
 
   const toolbar = document.createElement("div");
   toolbar.className = "item-toolbar";
 
   const previous = document.createElement("button");
   previous.textContent = "Previous";
-  previous.disabled = !items.length || selectedIndex <= 0;
-  previous.addEventListener("click", () => selectView([collection, selectedIndex - 1]));
+  previous.disabled = cursor <= 0;
+  previous.addEventListener("click", () => selectView([collection, order[cursor - 1]]));
 
   const select = document.createElement("select");
-  items.forEach((item, itemIndex) => {
+  order.forEach(itemIndex => {
+    const item = items[itemIndex];
     const option = document.createElement("option");
     option.value = String(itemIndex);
-    option.textContent = itemLabel(item, itemIndex);
+    option.textContent = collection === "apps" ? (item?.app || "Untitled app") : itemLabel(item, itemIndex);
     select.append(option);
   });
   select.disabled = !items.length;
@@ -454,12 +559,12 @@ function renderNavigator(view) {
 
   const next = document.createElement("button");
   next.textContent = "Next";
-  next.disabled = !items.length || selectedIndex >= items.length - 1;
-  next.addEventListener("click", () => selectView([collection, selectedIndex + 1]));
+  next.disabled = cursor >= items.length - 1;
+  next.addEventListener("click", () => selectView([collection, order[cursor + 1]]));
 
   const position = document.createElement("span");
   position.className = "item-position";
-  position.textContent = items.length ? `${selectedIndex + 1} / ${items.length}` : "0 / 0";
+  position.textContent = `${cursor + 1} / ${items.length}`;
 
   const addButton = document.createElement("button");
   addButton.textContent = `Add ${topLevelItemName(collection)}`;
@@ -471,7 +576,21 @@ function renderNavigator(view) {
   removeButton.disabled = !items.length;
   removeButton.addEventListener("click", () => removeTopLevelItem(collection, selectedIndex));
 
-  toolbar.append(previous, select, next, position, addButton, removeButton);
+  const picker = collection === "apps" ? appPicker(select) : select;
+  toolbar.append(previous, picker, next, position);
+  if (collection === "apps") {
+    const sort = document.createElement("button");
+    sort.textContent = "A-Z";
+    sort.title = state.sortAppsByName ? "Restore JSON order" : "Sort apps by name";
+    sort.setAttribute("aria-label", "Sort apps by name");
+    sort.setAttribute("aria-pressed", String(state.sortAppsByName));
+    sort.addEventListener("click", () => {
+      state.sortAppsByName = !state.sortAppsByName;
+      renderNavigator(view);
+    });
+    toolbar.append(sort);
+  }
+  toolbar.append(addButton, removeButton);
   els.navigator.append(toolbar);
 }
 
@@ -1078,8 +1197,7 @@ function renderTechnologyPicker(arrayPath) {
       .filter(option => {
         const haystack = `${option.label} ${option.kind} ${JSON.stringify(option.value)}`.toLowerCase();
         return !query || haystack.includes(query);
-      })
-      .slice(0, 80);
+      });
 
     chips.innerHTML = "";
     if (!matches.length) {
@@ -1094,13 +1212,41 @@ function renderTechnologyPicker(arrayPath) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "tech-chip";
-      button.disabled = hasTechnology(arrayPath, option.value);
+      const selected = hasTechnology(arrayPath, option.value);
       const label = document.createElement("span");
       label.textContent = stripHtml(option.label);
       const kind = document.createElement("small");
       kind.textContent = option.kind;
       button.append(label, kind);
-      button.addEventListener("click", () => appendTechnologyOption(arrayPath, option));
+      if (selected) {
+        button.classList.add("selected");
+        button.title = `Remove ${label.textContent} from this edition`;
+        button.setAttribute("aria-label", button.title);
+        const close = document.createElement("span");
+        close.textContent = "\u00d7";
+        close.className = "tech-remove";
+        button.append(close);
+      }
+      button.addEventListener("click", () => {
+        const scrollTop = chips.scrollTop;
+        const position = Array.from(chips.children).indexOf(button);
+        if (selected) {
+          const items = getAtPath(state.parsed, arrayPath);
+          const key = technologyKey(option.value);
+          removeArrayItem(arrayPath, items.findIndex(item => technologyKey(item) === key));
+        } else {
+          appendTechnologyOption(arrayPath, option);
+        }
+
+        // The array edit rebuilds the picker. Restore the filtered list and focus.
+        const picker = els.fields.querySelector(".tech-picker");
+        const filter = picker.querySelector("input");
+        filter.value = search.value;
+        filter.dispatchEvent(new Event("input"));
+        const list = picker.querySelector(".tech-chip-list");
+        list.scrollTop = scrollTop;
+        list.children[position]?.focus({ preventScroll: true });
+      });
       chips.append(button);
     });
   }
@@ -1133,13 +1279,14 @@ function moveTechnology(items, from, to) {
   setStatus(`Moved technology to position ${to + 1}. Save when you are ready.`);
 }
 
-function removeArrayItem(arrayPath) {
+function removeArrayItem(arrayPath, index = state.childArrayIndex) {
   const array = getAtPath(state.parsed, arrayPath);
-  if (!array.length) {
+  if (index < 0 || index >= array.length) {
     return;
   }
 
-  array.splice(state.childArrayIndex, 1);
+  array.splice(index, 1);
+  if (index < state.childArrayIndex) state.childArrayIndex -= 1;
   state.childArrayIndex = Math.max(0, Math.min(state.childArrayIndex, array.length - 1));
   updateRawFromParsed();
   markDirty();
@@ -1227,7 +1374,13 @@ function renderChildArrays(parent, value, basePath) {
     });
     const arrows = document.createElement("div");
     arrows.className = "technology-arrows";
-    for (const [direction, offset, icon] of [["up", -1, "\u2191"], ["down", 1, "\u2193"]]) {
+    const moves = [
+      ["to first position", 0, "\u21c8"],
+      ["up", child.index - 1, "\u2191"],
+      ["down", child.index + 1, "\u2193"],
+      ["to last position", child.items.length - 1, "\u21ca"]
+    ];
+    for (const [direction, target, icon] of moves) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "icon-button";
@@ -1235,8 +1388,7 @@ function renderChildArrays(parent, value, basePath) {
       button.title = `Move technology ${direction}`;
       button.setAttribute("aria-label", button.title);
       button.dataset.direction = direction;
-      const target = child.index + offset;
-      button.disabled = target < 0 || target >= child.items.length;
+      button.disabled = target === child.index || target < 0 || target >= child.items.length;
       button.addEventListener("click", () => {
         moveTechnology(child.items, child.index, target);
         const group = els.fields.querySelector(".technology-arrows");
@@ -1464,17 +1616,16 @@ els.validateButton.addEventListener("click", () => {
 
 els.saveButton.addEventListener("click", async () => {
   try {
-    const parsed = validateRaw();
-    const content = JSON.stringify(parsed, null, 2);
-    const savedViewPath = Array.isArray(state.viewPath) ? [...state.viewPath] : state.viewPath;
+    const { lang, file } = state;
+    const content = state.rawMode ? els.rawEditor.value : JSON.stringify(state.parsed, null, 2);
+    if (state.rawMode) JSON.parse(content);
+    const savedRaw = state.raw;
     const result = await api("/api/file", {
       method: "POST",
-      body: JSON.stringify({ lang: state.lang, file: state.file, content })
+      body: JSON.stringify({ lang, file, content })
     });
+    if (state.lang !== lang || state.file !== file || state.raw !== savedRaw) return;
     state.dirty = false;
-    await refresh(true);
-    state.viewPath = savedViewPath;
-    renderTree();
     setStatus(`Saved ${result.path}.`);
   } catch (error) {
     setStatus(error.message, true);

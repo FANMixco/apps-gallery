@@ -355,6 +355,54 @@
                 "tooltip": "Color blindness optimized",
                 "icon": "mdi mdi-eye-settings-outline"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_notification",
+                "icon": "message-badge.svg",
+                "tooltip": "Notifications"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_gamefication",
+                "icon": "fas fa-gamepad",
+                "tooltip": "Gamefication"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_ai",
+                "tooltip": "Open AI",
+                "icon": "openai.svg"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_text_speech",
+                "icon": "speaker-message.svg",
+                "tooltip": "Text to speech"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_pdfExport",
+                "icon": "fas fa-file-pdf",
+                "tooltip": "PDF export"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_json",
+                "icon": "mdi mdi-code-json",
+                "tooltip": "JSON/Web Service"
+              }
             ]
           ],
           "order": 1
@@ -1621,7 +1669,6 @@
                 "tooltip": "Material Design"
               }
             ],
-            "mdi mdi-xamarin",
             "mdi mdi-language-csharp",
             [
               {
@@ -1696,6 +1743,14 @@
                 "icon": "codex.svg",
                 "tooltip": "Open AI Codex",
                 "text": "Open AI Codex"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_dot_net_plus",
+                "tooltip": ".NET",
+                "icon": "net.svg"
               }
             ]
           ],
@@ -1780,6 +1835,14 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_dot_net_plus",
+                "tooltip": ".NET",
+                "icon": "net.svg"
               }
             ]
           ],
@@ -1879,6 +1942,14 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_dot_net_plus",
+                "tooltip": ".NET",
+                "icon": "net.svg"
               }
             ]
           ],
@@ -2304,6 +2375,14 @@
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_dot_net_plus",
+                "tooltip": ".NET",
+                "icon": "net.svg"
+              }
             ]
           ],
           "order": 3
@@ -2417,6 +2496,14 @@
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_dot_net_plus",
+                "tooltip": ".NET",
+                "icon": "net.svg"
+              }
             ]
           ],
           "order": 3
@@ -2438,7 +2525,6 @@
                 "tooltip": "Material Design"
               }
             ],
-            "mdi mdi-xamarin",
             "mdi mdi-language-csharp",
             [
               {
@@ -2532,6 +2618,14 @@
                 "icon": "codex.svg",
                 "tooltip": "Open AI Codex",
                 "text": "Open AI Codex"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_dot_net_plus",
+                "tooltip": ".NET",
+                "icon": "net.svg"
               }
             ]
           ],
@@ -2948,6 +3042,14 @@
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_dot_net_plus",
+                "tooltip": ".NET",
+                "icon": "net.svg"
+              }
             ]
           ],
           "order": 4
@@ -2961,7 +3063,6 @@
           "preview": "bit.ly/3wWGzvu",
           "technologies": [
             "mdi mdi-android",
-            "mdi mdi-xamarin",
             "mdi mdi-language-csharp",
             [
               {
@@ -3047,6 +3148,14 @@
                 "tooltip": "Open AI Codex",
                 "text": "Open AI Codex"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_dot_net_plus",
+                "tooltip": ".NET",
+                "icon": "net.svg"
+              }
             ]
           ],
           "order": 4
@@ -3128,6 +3237,14 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_dot_net_plus",
+                "tooltip": ".NET",
+                "icon": "net.svg"
               }
             ]
           ],
@@ -3308,6 +3425,14 @@
                 "icon": "codex.svg",
                 "tooltip": "Open AI Codex",
                 "text": "Open AI Codex"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
               }
             ]
           ],
@@ -5913,6 +6038,14 @@
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
+              }
             ]
           ],
           "order": 5
@@ -6573,6 +6706,14 @@
                 "icon": "map-legend.svg",
                 "tooltip": "Support foldables"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
+              }
             ]
           ],
           "order": 10
@@ -6675,6 +6816,14 @@
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
+              }
             ]
           ],
           "order": 12
@@ -6734,6 +6883,14 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
               }
             ]
           ],
@@ -6835,6 +6992,14 @@
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
+              }
             ]
           ],
           "order": 2
@@ -6910,6 +7075,14 @@
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
               }
             ]
           ],
@@ -7021,6 +7194,14 @@
                 "tooltip": "Small screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
+              }
             ]
           ],
           "order": 1,
@@ -7123,6 +7304,14 @@
                 "id": "id_phones",
                 "tooltip": "Small screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
               }
             ]
           ],
@@ -7227,6 +7416,14 @@
                 "tooltip": "Small screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
               }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
+              }
             ]
           ],
           "order": 1,
@@ -7329,6 +7526,14 @@
                 "id": "id_phones",
                 "tooltip": "Small screens optimized",
                 "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
               }
             ]
           ],

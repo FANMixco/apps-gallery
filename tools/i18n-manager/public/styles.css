@@ -238,6 +238,47 @@ input {
   background: rgba(255, 255, 255, 0.58);
 }
 
+.item-toolbar button[aria-pressed="true"] {
+  background: var(--panel-soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.app-picker {
+  position: relative;
+  flex: 1;
+  min-width: min(520px, 100%);
+}
+
+.app-picker input {
+  min-height: 40px;
+}
+
+#app-results {
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: 5;
+  max-height: min(300px, 40vh);
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+
+#app-results [role="option"] {
+  padding: 9px;
+  cursor: pointer;
+}
+
+#app-results [role="option"]:hover,
+#app-results [aria-selected="true"] {
+  background: var(--panel-soft);
+  color: var(--accent-dark);
+}
+
 .item-toolbar select {
   min-width: min(520px, 100%);
   flex: 1;
@@ -382,6 +423,21 @@ input {
   min-height: 34px;
   padding: 0 10px;
   border-radius: 999px;
+}
+
+.tech-chip.selected {
+  background: var(--panel-soft);
+  border-color: var(--accent);
+}
+
+.tech-remove {
+  color: var(--accent-dark);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tech-chip.selected:is(:hover, :focus-visible) .tech-remove {
+  color: var(--danger);
 }
 
 .tech-chip small {
