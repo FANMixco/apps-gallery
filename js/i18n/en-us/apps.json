@@ -746,9 +746,9 @@
         },
         {
           "yearStart": 2021,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "mainTech": "android_amazon",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "amzn.to/3eSF23h",
           "preview": "bit.ly/3iZaMVZ",
           "technologies": [
@@ -1631,9 +1631,9 @@
         },
         {
           "yearStart": 2016,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "mainTech": "android_amazon",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "amzn.to/3i0bdQg",
           "preview": "bit.ly/3mrsIrM",
           "technologies": [
@@ -2142,7 +2142,7 @@
           "yearStart": 2016,
           "yearEnd": null,
           "mainTech": "android_amazon",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "amzn.to/3yjg6df",
           "preview": "bit.ly/3ztuEqI",
           "technologies": [
@@ -2981,9 +2981,9 @@
         },
         {
           "yearStart": 2021,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "mainTech": "android_amazon",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "amzn.to/3y2egwV",
           "preview": "bit.ly/3wWGzvu",
           "technologies": [
