@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T10:03:37.129Z",
+  "updatedAt": "2026-12-18T13:50:59.381Z",
   "count": 124,
   "technologies": [
     {
@@ -155,18 +155,6 @@
           "id": "id_Car",
           "icon": "mdi mdi-car",
           "tooltip": "Android Automotive support"
-        }
-      ]
-    },
-    {
-      "label": "Smart TV Support",
-      "kind": "icon",
-      "value": [
-        {
-          "type": "icon",
-          "id": "id_TV",
-          "icon": "mdi mdi-television",
-          "tooltip": "Smart TV Support"
         }
       ]
     },
@@ -347,6 +335,18 @@
           "id": "id_excelExport",
           "icon": "mdi mdi-file-excel-box",
           "tooltip": "Excel export"
+        }
+      ]
+    },
+    {
+      "label": "External screens support",
+      "kind": "img",
+      "value": [
+        {
+          "type": "img",
+          "id": "id_projector",
+          "icon": "projector-screen",
+          "tooltip": "External screens support"
         }
       ]
     },
@@ -977,6 +977,18 @@
           "id": "id_phones",
           "tooltip": "Small screens optimized",
           "icon": "mdi mdi-tablet-cellphone"
+        }
+      ]
+    },
+    {
+      "label": "Smart TV Support",
+      "kind": "icon",
+      "value": [
+        {
+          "type": "icon",
+          "id": "id_TV",
+          "icon": "mdi mdi-television",
+          "tooltip": "Smart TV Support"
         }
       ]
     },

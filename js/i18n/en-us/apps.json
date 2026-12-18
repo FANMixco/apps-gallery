@@ -207,6 +207,14 @@
                 "icon": "mdi mdi-youtube",
                 "tooltip": "YouTube tutorials"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_projector",
+                "icon": "projector-screen.svg",
+                "tooltip": "External screens support"
+              }
             ]
           ],
           "order": 1
