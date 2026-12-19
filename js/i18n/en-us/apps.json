@@ -247,14 +247,6 @@
             "mdi mdi-language-csharp",
             [
               {
-                "type": "text",
-                "id": "id_uwp",
-                "text": "UWP",
-                "tooltip": "Universal Windows Platform"
-              }
-            ],
-            [
-              {
                 "type": "mix-left-icon",
                 "id": "id_iDB",
                 "text": "<sub>IndexedDB</sub>",
@@ -416,8 +408,16 @@
               {
                 "type": "img",
                 "id": "id_projector",
-                "icon": "projector-screen",
+                "icon": "projector-screen.svg",
                 "tooltip": "External screens support"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_winui",
+                "icon": "winui.svg",
+                "tooltip": "Win UI 3"
               }
             ]
           ],
@@ -2458,7 +2458,7 @@
               {
                 "type": "icon",
                 "id": "id_petal_maps",
-                "icon": "mdi mdi-map-marker",
+                "icon": "fas fa-map-marked-alt",
                 "tooltip": "Petal Maps"
               }
             ],

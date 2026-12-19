@@ -1155,6 +1155,8 @@ function appendTechnologyOption(arrayPath, option) {
 }
 
 function technologyKey(item) {
+  const tech = Array.isArray(item) && item[0];
+  if (tech?.id) return "id:" + tech.id;
   return JSON.stringify(item);
 }
 

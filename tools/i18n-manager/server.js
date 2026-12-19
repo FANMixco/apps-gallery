@@ -153,6 +153,47 @@ function technologyKind(entry) {
   return entry?.type || typeof entry;
 }
 
+function imageIssue(tech) {
+  if (!tech.id?.trim() || !tech.icon?.trim()) return "Image requires an ID and filename.";
+  if (path.basename(tech.icon) !== tech.icon ||
+      !fs.statSync(path.join(rootDir, "img", "icons", tech.icon), { throwIfNoEntry: false })?.isFile()) {
+    return "Missing icon file: " + tech.icon;
+  }
+}
+
+function technologyKey(entry) {
+  return entry?.[0]?.id ? "id:" + entry[0].id : JSON.stringify(entry);
+}
+
+function isImage(tech) {
+  return ["img", "mix-left-img", "mix-right-img"].includes(tech?.type);
+}
+
+function validateTechnologies(data) {
+  const definitions = new Map();
+  for (const app of data.apps || []) {
+    for (const [index, edition] of (app.edition || []).entries()) {
+      const seen = new Set();
+      const location = `${app.app}, edition ${index + 1}`;
+      for (const entry of edition.technologies || []) {
+        const key = technologyKey(entry);
+        if (seen.has(key)) throw new Error(`${location}: Duplicate technology ${key}`);
+        seen.add(key);
+        if (typeof entry === "string") continue;
+        const tech = entry?.[0];
+        if (!tech?.id?.trim()) throw new Error(`${location}: Technology ID required.`);
+        const issue = isImage(tech) && imageIssue(tech);
+        if (issue) throw new Error(`${location}: ${issue}`);
+        const definition = JSON.stringify(tech, Object.keys(tech).sort());
+        if (definitions.has(key) && definitions.get(key) !== definition) {
+          throw new Error(`${location}: Conflicting definition for ${tech.id}.`);
+        }
+        definitions.set(key, definition);
+      }
+    }
+  }
+}
+
 function collectTechnologies(value, found) {
   if (!value || typeof value !== "object") {
     return;
@@ -166,7 +207,8 @@ function collectTechnologies(value, found) {
   Object.entries(value).forEach(([key, child]) => {
     if (key === "technologies" && Array.isArray(child)) {
       child.forEach(entry => {
-        const serialized = JSON.stringify(entry);
+        if (isImage(entry?.[0]) && imageIssue(entry[0])) return;
+        const serialized = technologyKey(entry);
         if (!found.has(serialized)) {
           found.set(serialized, {
             label: technologyLabel(entry),
@@ -219,7 +261,9 @@ function formatJson(raw) {
 function minifyFile(lang, file) {
   const sourcePath = sourceFilePath(lang, file);
   const raw = fs.readFileSync(sourcePath, "utf8");
-  const minified = JSON.stringify(parseJson(raw));
+  const data = parseJson(raw);
+  if (Array.isArray(data?.apps)) validateTechnologies(data);
+  const minified = JSON.stringify(data);
   const outputPath = minFilePath(lang, file);
   fs.writeFileSync(outputPath, minified, "utf8");
   return {
@@ -283,6 +327,8 @@ async function handleApi(req, res, pathname, query) {
       const filePath = sourceFilePath(payload.lang, payload.file);
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
       const formatted = formatJson(payload.content || "");
+      const data = JSON.parse(formatted);
+      if (Array.isArray(data?.apps)) validateTechnologies(data);
       fs.writeFileSync(filePath, formatted, "utf8");
       send(res, 200, { ok: true, path: path.relative(rootDir, filePath).replace(/\\/g, "/") });
       return;

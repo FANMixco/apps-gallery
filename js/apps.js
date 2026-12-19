@@ -182,12 +182,14 @@ function load() {
         if (!Array.isArray(tech))
             return `${iconSpan.format("", `<i class="${tech}"></i>${extra}`)}${totalSpaces}`;
         else {
+            if (!tech[0] || (tech[0].type === "img" && !tech[0].icon)) return "";
             let tooltip = '';
             if (tech[0].tooltip)
                 tooltip = `data-bs-toggle="tooltip" title="${tech[0].tooltip}"`;
 
             switch (tech[0].type) {
                 case "text":
+                    if (!tech[0].text) return "";
                     return `${iconSpan.format(tooltip, `<span class='storeIcon'>${tech[0].text}</span>${extra}`)}${totalSpaces}`;
                 case "mix-left-icon":
                     return `${iconSpan.format(tooltip, `<i class="${tech[0].icon}"></i><span class='storeIcon'>${tech[0].text}</span>${extra}`)}${totalSpaces}`;
@@ -201,6 +203,8 @@ function load() {
                     return `${iconSpan.format(tooltip, `<img class='icons' src='img/icons/${tech[0].icon}' alt='icon' />${extra}`)}${totalSpaces}`;
                 case "icon":
                     return `${iconSpan.format(tooltip, `<i class="${tech[0].icon}"></i>${extra}`)}${totalSpaces}`;
+                default:
+                    return "";
             }
         }
     }
