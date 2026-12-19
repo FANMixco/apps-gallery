@@ -411,6 +411,14 @@
                 "icon": "mdi mdi-code-json",
                 "tooltip": "JSON/Web Service"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_projector",
+                "icon": "projector-screen",
+                "tooltip": "External screens support"
+              }
             ]
           ],
           "order": 1
