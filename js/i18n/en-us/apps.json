@@ -239,6 +239,14 @@
             [
               {
                 "type": "img",
+                "id": "id_winui",
+                "icon": "winui.svg",
+                "tooltip": "Win UI 3"
+              }
+            ],
+            [
+              {
+                "type": "img",
                 "id": "id_dot_net_plus",
                 "tooltip": ".NET",
                 "icon": "net.svg"
@@ -410,14 +418,6 @@
                 "id": "id_projector",
                 "icon": "projector-screen.svg",
                 "tooltip": "External screens support"
-              }
-            ],
-            [
-              {
-                "type": "img",
-                "id": "id_winui",
-                "icon": "winui.svg",
-                "tooltip": "Win UI 3"
               }
             ]
           ],

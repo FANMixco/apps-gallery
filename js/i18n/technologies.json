@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T14:17:40.641Z",
-  "count": 124,
+  "updatedAt": "2026-12-20T05:02:03.199Z",
+  "count": 123,
   "technologies": [
     {
       "label": ".NET",
@@ -664,11 +664,6 @@
       "label": "mdi mdi-camera-enhance",
       "kind": "class",
       "value": "mdi mdi-camera-enhance"
-    },
-    {
-      "label": "mdi mdi-cellphone-sound",
-      "kind": "class",
-      "value": "mdi mdi-cellphone-sound"
     },
     {
       "label": "mdi mdi-cordova",
