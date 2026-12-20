@@ -11,7 +11,7 @@
           "yearEnd": null,
           "mainTech": "android",
           "isSupported": true,
-          "storeLink": "bit.ly/3bcm6uL",
+          "storeLink": "play.google.com/store/apps/details?id=tk.supernova.tmtimer.tk.supernova.tmtimer",
           "preview": "bit.ly/3iZaMVZ",
           "technologies": [
             "mdi mdi-android",
@@ -224,7 +224,7 @@
           "yearEnd": null,
           "mainTech": "windows11",
           "isSupported": true,
-          "storeLink": "bit.ly/36Ug2EC",
+          "storeLink": "apps.microsoft.com/detail/9n9rhqms0nwg",
           "preview": "bit.ly/3BDz2VS",
           "technologies": [
             "fab fa-microsoft",
@@ -1015,7 +1015,7 @@
           "yearEnd": null,
           "mainTech": "android",
           "isSupported": true,
-          "storeLink": "bit.ly/3zx5zeE",
+          "storeLink": "play.google.com/store/apps/details?id=app.web.tm_timer_a31ad.twa",
           "preview": "bit.ly/3iZaMVZ",
           "technologies": [
             "mdi mdi-android",
@@ -1297,7 +1297,7 @@
           "yearEnd": null,
           "mainTech": "android_huawei",
           "isSupported": true,
-          "storeLink": "bit.ly/3l6MM5O",
+          "storeLink": "appgallery.huawei.com/app/C104367963",
           "preview": "bit.ly/3iZaMVZ",
           "technologies": [
             "mdi mdi-android",
@@ -1429,7 +1429,7 @@
           "yearEnd": null,
           "mainTech": "android_samsung",
           "isSupported": true,
-          "storeLink": "galaxy.store/tmtimerl",
+          "storeLink": "apps.samsung.com/appquery/appDetail.as?appId=app.web.tm_timer_a31ad.twa",
           "preview": "bit.ly/3iZaMVZ",
           "technologies": [
             "mdi mdi-android",
@@ -1569,7 +1569,7 @@
           "yearEnd": null,
           "mainTech": "android",
           "isSupported": true,
-          "storeLink": "bit.ly/36XKnSB",
+          "storeLink": "play.google.com/store/apps/details?id=tk.supernova.tipsal",
           "preview": "bit.ly/3mrsIrM",
           "technologies": [
             "mdi mdi-android",
@@ -1673,7 +1673,7 @@
           "yearEnd": null,
           "mainTech": "android_samsung",
           "isSupported": true,
-          "storeLink": "galaxy.store/tipsal",
+          "storeLink": "apps.samsung.com/appquery/appDetail.as?appId=tk.supernova.tipsal",
           "preview": "bit.ly/3mrsIrM",
           "technologies": [
             "mdi mdi-android",
@@ -2179,7 +2179,7 @@
           "yearEnd": null,
           "mainTech": "android",
           "isSupported": true,
-          "storeLink": "bit.ly/37cTxuR",
+          "storeLink": "play.google.com/store/apps/details?id=tk.supernovaic.themayanroute",
           "preview": "bit.ly/3ztuEqI",
           "technologies": [
             "mdi mdi-android",
@@ -2529,7 +2529,7 @@
           "yearEnd": null,
           "mainTech": "android_samsung",
           "isSupported": true,
-          "storeLink": "galaxy.store/lrm",
+          "storeLink": "apps.samsung.com/appquery/appDetail.as?appId=tk.supernovaic.themayanroute",
           "preview": "bit.ly/3ztuEqI",
           "technologies": [
             "mdi mdi-android",
@@ -2865,7 +2865,7 @@
           "yearEnd": null,
           "mainTech": "android",
           "isSupported": true,
-          "storeLink": "bit.ly/3rv7vS5",
+          "storeLink": "play.google.com/store/apps/details?id=tk.supernova.gnow",
           "preview": "bit.ly/3wWGzvu",
           "technologies": [
             "mdi mdi-android",
@@ -3075,7 +3075,7 @@
           "yearEnd": null,
           "mainTech": "android_samsung",
           "isSupported": true,
-          "storeLink": "galaxy.store/gnow",
+          "storeLink": "apps.samsung.com/appquery/appDetail.as?appId=tk.supernova.gnow",
           "preview": "bit.ly/3wWGzvu",
           "technologies": [
             "mdi mdi-android",
@@ -3828,7 +3828,7 @@
           "yearEnd": 2024,
           "mainTech": "android_samsung",
           "isSupported": false,
-          "storeLink": "galaxy.store/fstories",
+          "storeLink": "apps.samsung.com/appquery/appDetail.as?appId=tk.supernova.federicostories",
           "preview": "",
           "technologies": [
             "mdi mdi-android",
