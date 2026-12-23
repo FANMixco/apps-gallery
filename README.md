@@ -14,6 +14,12 @@ npm run i18n:manager
 
 Then open `http://localhost:4173`. The manager edits source JSON files and can generate the matching `*.min.json` files for one language or all languages.
 
+Choose an edition's **order** to move it within its gallery section. The other cards shift automatically. The editor's A–Z button only changes the navigation list. Saving `apps.json` also updates `apps.min.json`. Reload the gallery to see the new order.
+
+New apps start at the end of the Web section. New and duplicated editions go to the end of their section. Changing an edition's store closes the gap in the previous section and assigns the next available position in the destination.
+
+Enter optional **downloads** text such as `25k+` or `1.5M+` on each edition. Clear the field to hide it in the details popup. Existing numeric counts still display with thousands separators.
+
 ## Follow me on
 
 |  LinkedIn  |YouTube|Amazon|Goodreads|Instagram|Cyber Prophets|Sharing Your Stories|TikTok|

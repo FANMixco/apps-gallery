@@ -217,8 +217,7 @@ function makeTopLevelItemTemplate(collection) {
           isSupported: true,
           storeLink: "",
           preview: "",
-          technologies: [],
-          order: 1
+          technologies: []
         }
       ]
     };
@@ -229,8 +228,7 @@ function makeTopLevelItemTemplate(collection) {
       id: "new-tab",
       name: "New tab",
       isVisible: true,
-      isActive: false,
-      order: 999
+      isActive: false
     };
   }
 
@@ -240,8 +238,7 @@ function makeTopLevelItemTemplate(collection) {
       mainTitle: "",
       divs: [],
       techsInvolvedId: "",
-      isActive: false,
-      order: 999
+      isActive: false
     };
   }
 
@@ -610,8 +607,26 @@ function createFieldRow(row) {
 
   const value = document.createElement("div");
   let input;
-  const isEndYear = label === "yearEnd" && row.path.at(-3) === "edition";
-  if (isEndYear) {
+  const isEdition = row.path.at(-3) === "edition";
+  const changesStore = isEdition && ["mainTech", "isSupported"].includes(label);
+  const isEndYear = label === "yearEnd" && isEdition;
+  const isDownloads = label === "downloads" && isEdition;
+  const parent = getAtPath(state.parsed, row.path.slice(0, -1));
+  const group = label === "order" && orderGroups(state.parsed).find(items => items.includes(parent));
+  if (group) {
+    input = document.createElement("select");
+    const names = new Map((state.parsed.apps || []).flatMap(app => (app.edition || []).map(e => [e, app.app])));
+    group.slice().sort((a, b) => a.order - b.order).forEach((item, index) => {
+      input.add(new Option(`${index + 1}. ${names.get(item) || item.name || item.id}`, index + 1));
+    });
+    input.value = parent.order;
+    input.title = "Choose a position. Other entries shift automatically.";
+  } else if (isDownloads) {
+    input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "Optional, e.g. 25k+";
+    input.value = row.value ?? "";
+  } else if (isEndYear) {
     input = document.createElement("input");
     input.type = "number";
     input.placeholder = "Ongoing";
@@ -629,18 +644,29 @@ function createFieldRow(row) {
     input.value = row.value === null ? "null" : row.value;
   }
 
-  input.addEventListener("input", () => {
+  // Commit a store name once, so partial names cannot reorder other stores.
+  input.addEventListener(changesStore ? "change" : "input", () => {
     try {
       const normalized = normalizeGalleryLink(label, input.value);
       if (normalized !== input.value) {
         input.setRangeText("", 0, input.value.length - normalized.length, "preserve");
       }
-      const next = isEndYear
-        ? (input.value === "" ? null : input.valueAsNumber)
-        : coerceValue(input.value, row.value);
-      setAtPath(state.parsed, row.path, next);
+      if (group) {
+        normalizeOrder(state.parsed, parent, Number(input.value));
+      } else if (isDownloads) {
+        if (input.value.trim()) parent.downloads = input.value.trim();
+        else delete parent.downloads;
+      } else {
+        const next = isEndYear
+          ? (input.value === "" ? null : input.valueAsNumber)
+          : coerceValue(input.value, row.value);
+        const previousStore = changesStore && galleryStore(parent);
+        setAtPath(state.parsed, row.path, next);
+        if (changesStore && galleryStore(parent) !== previousStore) delete parent.order;
+      }
       updateRawFromParsed();
       markDirty();
+      if (group || changesStore) renderTree();
       setStatus("Edited. Save when you are ready.");
     } catch (error) {
       setStatus(error.message, true);
@@ -954,8 +980,7 @@ function makeNestedItemTemplate(key, items) {
       storeLink: "",
       link: "",
       preview: "",
-      technologies: [],
-      order: items.length + 1
+      technologies: []
     };
   }
 
@@ -982,7 +1007,8 @@ function duplicateNestedArrayItem(arrayPath, key, index) {
 
   const copy = cloneValue(array[index]);
   if (key === "edition") {
-    copy.order = array.length + 1;
+    delete copy.order;
+    delete copy.downloads;
   }
   array.splice(index + 1, 0, copy);
   state.nestedArrayIndex = index + 1;
@@ -1133,6 +1159,9 @@ function renderNestedArrays(view) {
 
   toolbar.append(previous, select, next, position);
   shell.append(tabs, toolbar, actionBar, title);
+  if (nested.key === "edition" && nested.items.length && !rows.some(row => row.path.at(-1) === "downloads")) {
+    rows.push({ path: [...arrayPath, nested.index, "downloads"], value: null });
+  }
   appendRows(shell, rows, "This nested item has no editable fields yet.");
   if (nested.items.length) {
     renderChildArrays(shell, nested.items[nested.index], [...view.path, nested.key, nested.index]);
@@ -1460,6 +1489,7 @@ function renderChildArrays(parent, value, basePath) {
 }
 
 function updateRawFromParsed() {
+  if (Array.isArray(state.parsed?.apps)) normalizeOrder(state.parsed);
   state.raw = `${JSON.stringify(state.parsed, null, 2)}\n`;
   els.rawEditor.value = state.raw;
 }
@@ -1558,6 +1588,7 @@ async function loadFile(lang, file) {
     state.lang = lang;
     state.file = file;
     state.parsed = data.parsed;
+    if (Array.isArray(state.parsed?.apps)) normalizeOrder(state.parsed);
     state.raw = data.raw;
     state.dirty = false;
     state.viewPath = null;
@@ -1629,6 +1660,9 @@ els.saveButton.addEventListener("click", async () => {
   try {
     const { lang, file } = state;
     if (state.rawMode) validateRaw();
+    else if (document.querySelector(".field-row input:invalid")?.reportValidity() === false) {
+      throw new Error("Correct invalid numeric fields before saving.");
+    }
     const content = JSON.stringify(state.parsed, null, 2);
     const savedRaw = state.raw;
     const result = await api("/api/file", {

@@ -1,6 +1,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const normalizeOrder = require("./public/order");
 
 const rootDir = path.resolve(__dirname, "..", "..");
 const i18nDir = path.join(rootDir, "js", "i18n");
@@ -175,6 +176,10 @@ function validateTechnologies(data) {
     for (const [index, edition] of (app.edition || []).entries()) {
       const seen = new Set();
       const location = `${app.app}, edition ${index + 1}`;
+      if (edition.downloads != null && typeof edition.downloads !== "string" &&
+          !(Number.isSafeInteger(edition.downloads) && edition.downloads >= 0)) {
+        throw new Error(`${location}: Downloads must be text or a non-negative whole number.`);
+      }
       for (const entry of edition.technologies || []) {
         const key = technologyKey(entry);
         if (seen.has(key)) throw new Error(`${location}: Duplicate technology ${key}`);
@@ -254,15 +259,19 @@ function loadTechnologyCatalog() {
   return readJsonFile(technologyCatalogPath);
 }
 
-function formatJson(raw) {
-  return `${JSON.stringify(parseJson(raw), null, 2)}\n`;
+function prepareData(raw) {
+  const data = parseJson(raw);
+  if (Array.isArray(data?.apps)) {
+    validateTechnologies(data);
+    normalizeOrder(data);
+  }
+  return data;
 }
 
 function minifyFile(lang, file) {
   const sourcePath = sourceFilePath(lang, file);
   const raw = fs.readFileSync(sourcePath, "utf8");
-  const data = parseJson(raw);
-  if (Array.isArray(data?.apps)) validateTechnologies(data);
+  const data = prepareData(raw);
   const minified = JSON.stringify(data);
   const outputPath = minFilePath(lang, file);
   fs.writeFileSync(outputPath, minified, "utf8");
@@ -326,10 +335,11 @@ async function handleApi(req, res, pathname, query) {
       const payload = JSON.parse(await readBody(req));
       const filePath = sourceFilePath(payload.lang, payload.file);
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
-      const formatted = formatJson(payload.content || "");
-      const data = JSON.parse(formatted);
-      if (Array.isArray(data?.apps)) validateTechnologies(data);
-      fs.writeFileSync(filePath, formatted, "utf8");
+      const data = prepareData(payload.content || "");
+      fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
+      if (Array.isArray(data?.apps)) {
+        fs.writeFileSync(minFilePath(payload.lang, payload.file), JSON.stringify(data), "utf8");
+      }
       send(res, 200, { ok: true, path: path.relative(rootDir, filePath).replace(/\\/g, "/") });
       return;
     }
@@ -381,6 +391,10 @@ async function handleApi(req, res, pathname, query) {
 }
 
 function serveStatic(req, res, pathname) {
+  if (pathname === "/galleryStore.js") {
+    send(res, 200, fs.readFileSync(path.join(rootDir, "js/libs/galleryStore.js")), mimeTypes[".js"]);
+    return;
+  }
   const fileName = pathname === "/" ? "index.html" : pathname.slice(1);
   const filePath = path.resolve(publicDir, fileName);
 

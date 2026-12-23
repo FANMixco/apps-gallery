@@ -229,6 +229,14 @@ function load() {
             }
 
             let tooltip = `${years}<br><br>${appCollection[item].description}`;
+            const downloads = appCollection[item].downloads;
+            const count = typeof downloads === 'string' ? downloads.trim()
+                : Number.isSafeInteger(downloads) && downloads >= 0 ? downloads.toLocaleString('en-US') : '';
+            if (count) {
+                // The card attribute is decoded once, then Bootstrap parses the popover HTML.
+                const text = count.replace(/[&<>"'$]/g, char => `&amp;#${char.charCodeAt(0)};`);
+                tooltip += `<br><br><b>Downloads:</b> ${text}`;
+            }
 
             let technologies = '';
             for (let technology in appCollection[item].technologies) {
@@ -317,73 +325,6 @@ function load() {
             });
         });
 
-        Object.assign(generatedRoutes, {
-            android: {
-                supported: generatedRoutes.playStore?.supported,
-                unsupported: generatedRoutes.unsupportedAndroidPlayStore?.unsupported
-            },
-            android_amazon: {
-                supported: generatedRoutes.amazonStore?.supported
-            },
-            android_huawei: {
-                supported: generatedRoutes.huaweiStore?.supported,
-                unsupported: generatedRoutes.unsupportedAndroidHuawei?.unsupported
-            },
-            android_samsung: {
-                supported: generatedRoutes.samsungStore?.supported,
-                unsupported: generatedRoutes.unsupportedAndroidSamsung?.unsupported
-            },
-            windows11: {
-                supported: generatedRoutes.msStore?.supported
-            },
-            web: {
-                supported: generatedRoutes.webStore?.supported,
-                unsupported: generatedRoutes.unsupportedWeb?.unsupported
-            },
-            github: {
-                supported: generatedRoutes.githubStore?.supported
-            },
-            android_github: {
-                supported: generatedRoutes.androidGithubStore?.supported
-            },
-            windows11_github: {
-                supported: generatedRoutes.windowsGithubStore?.supported
-            },
-            nuget: {
-                supported: generatedRoutes.nugetsStore?.supported,
-                unsupported: generatedRoutes.unsupportedNuget?.unsupported
-            },
-            js_lib: {
-                supported: generatedRoutes.jsLibStore?.supported,
-                unsupported: generatedRoutes.unsupportedGithubLibStore?.unsupported
-            },
-            out_lib: {
-                supported: generatedRoutes.outLibStore?.supported,
-                unsupported: generatedRoutes.unsupportedOutLibStore?.unsupported
-            },
-            windows8: {
-                unsupported: generatedRoutes.unsupportedWindows8?.unsupported
-            },
-            windows10: {
-                unsupported: generatedRoutes.unsupportedWindows10?.unsupported
-            },
-            windows10Mobile: {
-                unsupported: generatedRoutes.unsupportedWindows10Mobile?.unsupported
-            },
-            windowsPhone: {
-                unsupported: generatedRoutes.unsupportedWindowsPhone?.unsupported
-            },
-            windowsXP: {
-                unsupported: generatedRoutes.unsupportedVB?.unsupported
-            },
-            xamarin_forms: {
-                unsupported: generatedRoutes.unsupportedXamarinForms?.unsupported
-            },
-            uwp_lib: {
-                unsupported: generatedRoutes.unsupportedGithubLibStore?.unsupported
-            }
-        });
-
         return generatedRoutes;
     }
 
@@ -435,7 +376,7 @@ function load() {
     }
 
     function getEditionRoute(edition) {
-        let route = routes[edition.mainTech];
+        let route = routes[galleryStore(edition)];
         if (route === undefined)
             return undefined;
 
@@ -467,6 +408,7 @@ function load() {
             technologies: edition.technologies,
             isSupported: edition.isSupported,
             secondaryLink: edition.link,
+            downloads: edition.downloads,
             order: edition.order
         };
     }
