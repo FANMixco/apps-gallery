@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:27:35.302Z",
+  "updatedAt": "2026-12-23T22:47:58.412Z",
   "count": 124,
   "technologies": [
     {
@@ -606,13 +606,13 @@
     },
     {
       "label": "Large screens optimized",
-      "kind": "icon",
+      "kind": "img",
       "value": [
         {
-          "type": "icon",
+          "type": "img",
           "id": "id_tablets",
           "tooltip": "Large screens optimized",
-          "icon": "mdi mdi-tablet-cellphone"
+          "icon": "phone-tablet-and-laptop.svg"
         }
       ]
     },

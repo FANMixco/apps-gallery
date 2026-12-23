@@ -41,10 +41,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -157,7 +157,7 @@
                 "tooltip": "Google Play Services"
               }
             ],
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -475,7 +475,7 @@
               }
             ],
             "mdi mdi-vibrate",
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -544,7 +544,7 @@
             "fab fa-git",
             "mdi mdi-github",
             "mdi mdi-google-analytics",
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -636,7 +636,7 @@
                 "tooltip": "Bitbucket"
               }
             ],
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -713,7 +713,7 @@
               }
             ],
             "mdi mdi-vibrate",
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -798,7 +798,7 @@
               }
             ],
             "mdi mdi-vibrate",
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -883,7 +883,7 @@
               }
             ],
             "mdi mdi-vibrate",
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -990,7 +990,7 @@
                 "tooltip": "Notifications"
               }
             ],
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -1035,10 +1035,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             "mdi mdi-vibrate",
@@ -1132,7 +1132,7 @@
                 "tooltip": "Notifications"
               }
             ],
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -1169,10 +1169,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             "mdi mdi-vibrate",
@@ -1215,14 +1215,6 @@
             ],
             [
               {
-                "type": "img",
-                "id": "id_material_design_lite",
-                "tooltip": "Material Design Lite",
-                "icon": "material_design_lite.svg"
-              }
-            ],
-            [
-              {
                 "type": "text",
                 "id": "id_pwa",
                 "text": "PWA",
@@ -1282,7 +1274,7 @@
                 "tooltip": "Notifications"
               }
             ],
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -1303,10 +1295,10 @@
             "mdi mdi-vibrate",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -1348,14 +1340,6 @@
             ],
             [
               {
-                "type": "img",
-                "id": "id_material_design_lite",
-                "tooltip": "Material Design Lite",
-                "icon": "material_design_lite.svg"
-              }
-            ],
-            [
-              {
                 "type": "text",
                 "id": "id_pwa",
                 "text": "PWA",
@@ -1415,7 +1399,7 @@
                 "tooltip": "Notifications"
               }
             ],
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -1444,10 +1428,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -1540,7 +1524,7 @@
                 "tooltip": "Notifications"
               }
             ],
-            "mdi mdi-cellphone-sound",
+            "mdi mdi-volume-high",
             [
               {
                 "type": "icon",
@@ -1577,10 +1561,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             "mdi mdi-vibrate",
@@ -1681,10 +1665,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -1778,10 +1762,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -1888,10 +1872,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -1995,10 +1979,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -2312,10 +2296,10 @@
             "fas fa-route",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -2428,10 +2412,10 @@
             "fas fa-route",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -2549,10 +2533,10 @@
             "fas fa-route",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -2655,10 +2639,10 @@
             "fas fa-route",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -2983,10 +2967,10 @@
             "mdi mdi-google-ads",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -3097,10 +3081,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -3186,10 +3170,10 @@
             "mdi mdi-google-ads",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -3294,10 +3278,10 @@
             "mdi mdi-google-ads",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -4100,10 +4084,10 @@
             "mdi mdi-human",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ]
           ],
@@ -4295,10 +4279,10 @@
             "mdi mdi-human",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ]
           ],
@@ -6872,10 +6856,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -6940,10 +6924,10 @@
             "mdi mdi-github",
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -7048,10 +7032,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
@@ -7132,10 +7116,10 @@
             ],
             [
               {
-                "type": "icon",
+                "type": "img",
                 "id": "id_tablets",
                 "tooltip": "Large screens optimized",
-                "icon": "mdi mdi-tablet-cellphone"
+                "icon": "phone-tablet-and-laptop.svg"
               }
             ],
             [
