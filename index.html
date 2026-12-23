@@ -24,6 +24,32 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
       <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge">
       <meta name="viewport" content="width=device-width, initial-scale=1">
+      <script>
+         (() => {
+            const system = matchMedia("(prefers-color-scheme: dark)");
+            const root = document.documentElement;
+            let preference;
+            try { preference = localStorage.getItem("galleryTheme"); } catch {}
+
+            function applyTheme() {
+               const dark = preference ? preference === "dark" : system.matches;
+               root.classList.toggle("dark", dark);
+               const toggle = document.getElementById("darkMode");
+               if (toggle) toggle.checked = dark;
+            }
+
+            applyTheme();
+            system.addEventListener("change", applyTheme);
+            document.addEventListener("DOMContentLoaded", () => {
+               applyTheme();
+               document.getElementById("darkMode").addEventListener("change", event => {
+                  preference = event.target.checked ? "dark" : "light";
+                  applyTheme();
+                  try { localStorage.setItem("galleryTheme", preference); } catch {}
+               });
+            });
+         })();
+      </script>
       <title>Federico Navarrete's — Projects Gallery | Android, JavaScript</title>
       <meta name="description" content="Federico Navarrete's - Projects Gallery. A portfolio of Apps, Libraries and Websites.">
       <meta name="keywords" content="Windows Phone,Windows 8,Windows 10,Windows 11,Apps,Play Store,Microsoft Store,Azure,Web,ASP,Java,ASP MVC,Innovation,Gallery,Google Maps,HTML,CSS,JS,jQuery,Android,PhoneGap,Cordova,Visual Basic,C#,Xamarin,Lodzarts,Federico Navarrete">
@@ -71,7 +97,19 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
          </div>
       </section>
       <footer class="blockquote-footer">
-         <div id="google_translate_element" style="padding:1em;"></div>
+         <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 p-3">
+            <div id="google_translate_element"></div>
+            <label class="form-switch d-inline-flex align-items-center gap-2 p-0">
+               <svg class="theme-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+               </svg>
+               <input class="form-check-input m-0" type="checkbox" role="switch" id="darkMode" aria-label="Dark mode">
+               <svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/>
+               </svg>
+            </label>
+         </div>
          <div id="galleryFooter" class="footer-copyright text-center py-3"></div>
       </footer>
       <!-- Global site tag (gtag.js) - Google Analytics -->

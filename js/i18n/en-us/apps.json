@@ -494,106 +494,6 @@
           "order": 1
         },
         {
-          "yearStart": 2019,
-          "yearEnd": null,
-          "storeLink": "",
-          "mainTech": "web",
-          "isSupported": true,
-          "preview": "bit.ly/3iZaMVZ",
-          "technologies": [
-            [
-              {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
-              }
-            ],
-            [
-              {
-                "type": "icon",
-                "id": "id_material",
-                "icon": "mdi mdi-material-design",
-                "tooltip": "Material Design"
-              }
-            ],
-            [
-              {
-                "type": "mix-left-icon",
-                "id": "id_iDB",
-                "text": "<sub>IndexedDB</sub>",
-                "icon": "fas fa-database"
-              }
-            ],
-            "fab fa-html5",
-            "fab fa-css3-alt",
-            "fab fa-js-square",
-            "fab fa-bootstrap",
-            [
-              {
-                "type": "icon",
-                "id": "id_pdfExport",
-                "icon": "fas fa-file-pdf",
-                "tooltip": "PDF export"
-              }
-            ],
-            [
-              {
-                "type": "icon",
-                "id": "id_multiLanguage",
-                "icon": "fas fa-language",
-                "tooltip": "Multi-language"
-              }
-            ],
-            "fab fa-git",
-            "mdi mdi-github",
-            "mdi mdi-google-analytics",
-            [
-              {
-                "type": "img",
-                "id": "id_ads",
-                "text": "Ads",
-                "icon": "ad.svg"
-              }
-            ],
-            "mdi mdi-volume-high",
-            [
-              {
-                "type": "icon",
-                "id": "id_darkMode",
-                "icon": "mdi mdi-invert-colors",
-                "tooltip": "Dark Mode support"
-              }
-            ],
-            "mdi mdi-human",
-            [
-              {
-                "type": "icon",
-                "id": "id_gamefication",
-                "icon": "fas fa-gamepad",
-                "tooltip": "Gamefication"
-              }
-            ],
-            [
-              {
-                "type": "img",
-                "id": "id_foldable",
-                "icon": "map-legend.svg",
-                "tooltip": "Support foldables"
-              }
-            ],
-            [
-              {
-                "type": "icon",
-                "id": "id_eyeblind",
-                "tooltip": "Color blindness optimized",
-                "icon": "mdi mdi-eye-settings-outline"
-              }
-            ]
-          ],
-          "order": 1
-        },
-        {
           "yearStart": 2017,
           "yearEnd": 2018,
           "storeLink": "",
@@ -1555,6 +1455,139 @@
             ]
           ],
           "order": 6
+        },
+        {
+          "yearStart": 2019,
+          "yearEnd": null,
+          "mainTech": "web",
+          "isSupported": true,
+          "storeLink": "github.com/FANMixco/toastmasters-timer",
+          "link": "tmtimer.federiconavarrete.com",
+          "preview": "bit.ly/3iZaMVZ",
+          "technologies": [
+            [
+              {
+                "type": "icon",
+                "id": "id_material",
+                "icon": "mdi mdi-material-design",
+                "tooltip": "Material Design"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "id": "id_pwa",
+                "text": "PWA",
+                "tooltip": "Progressive Web App"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_pwa_builder",
+                "tooltip": "PWA Builder",
+                "icon": "pwa.svg"
+              }
+            ],
+            [
+              {
+                "type": "mix-left-icon",
+                "id": "id_iDB",
+                "text": "<sub>IndexedDB</sub>",
+                "icon": "fas fa-database"
+              }
+            ],
+            "fab fa-html5",
+            "fab fa-css3-alt",
+            "fab fa-js-square",
+            [
+              {
+                "type": "icon",
+                "id": "id_pdfExport",
+                "icon": "fas fa-file-pdf",
+                "tooltip": "PDF export"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_multiLanguage",
+                "icon": "fas fa-language",
+                "tooltip": "Multi-language"
+              }
+            ],
+            "fab fa-git",
+            "mdi mdi-github",
+            [
+              {
+                "type": "img",
+                "id": "id_ads",
+                "text": "Ads",
+                "icon": "ad.svg"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_notification",
+                "icon": "message-badge.svg",
+                "tooltip": "Notifications"
+              }
+            ],
+            "mdi mdi-cellphone-sound",
+            [
+              {
+                "type": "icon",
+                "id": "id_darkMode",
+                "icon": "mdi mdi-invert-colors",
+                "tooltip": "Dark Mode support"
+              }
+            ],
+            "mdi mdi-human",
+            [
+              {
+                "type": "icon",
+                "id": "id_gamefication",
+                "icon": "fas fa-gamepad",
+                "tooltip": "Gamefication"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_codex",
+                "icon": "codex.svg",
+                "tooltip": "Open AI Codex",
+                "text": "Open AI Codex"
+              }
+            ],
+            [
+              {
+                "type": "icon",
+                "id": "id_tablets",
+                "tooltip": "Large screens optimized",
+                "icon": "mdi mdi-tablet-cellphone"
+              }
+            ],
+            "mdi mdi-vibrate",
+            [
+              {
+                "type": "icon",
+                "id": "id_eyeblind",
+                "tooltip": "Color blindness optimized",
+                "icon": "mdi mdi-eye-settings-outline"
+              }
+            ]
+          ],
+          "order": 5
         }
       ]
     },
@@ -5292,9 +5325,9 @@
       "edition": [
         {
           "yearStart": 2019,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "mainTech": "nuget",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "bit.ly/2UIGwGC",
           "preview": "",
           "technologies": [
@@ -5340,9 +5373,9 @@
       "edition": [
         {
           "yearStart": 2017,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "mainTech": "nuget",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "bit.ly/3zu3WOG",
           "preview": "",
           "technologies": [
@@ -5389,9 +5422,9 @@
       "edition": [
         {
           "yearStart": 2017,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "mainTech": "nuget",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "bit.ly/3iN3Ivv",
           "preview": "",
           "technologies": [
@@ -5430,9 +5463,9 @@
       "edition": [
         {
           "yearStart": 2019,
-          "yearEnd": null,
+          "yearEnd": 206,
           "mainTech": "nuget",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "bit.ly/3BBQ46U",
           "preview": "",
           "technologies": [
@@ -5483,9 +5516,9 @@
       "edition": [
         {
           "yearStart": 2019,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "mainTech": "nuget",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "bit.ly/3iFYaTn",
           "preview": "",
           "technologies": [
@@ -5677,9 +5710,9 @@
       "edition": [
         {
           "yearStart": 2020,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "mainTech": "nuget",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "bit.ly/3zuDcNT",
           "preview": "",
           "technologies": [

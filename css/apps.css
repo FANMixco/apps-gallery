@@ -182,20 +182,54 @@ body .mdi.mdi-microsoft-windows::before {
   white-space: nowrap
 }
 
-@media screen and (max-width:500px) {
-  .card {
-      width: 130px;
-      margin-right: 5px;
-      margin-left: 5px
-  }
+.row-container.justify-content-center:not(.store) {
+  container-type: inline-size;
+  column-gap: 10px;
 }
 
-@media screen and (min-width:501px) {
-  .card {
-      width: 185px;
-      margin-right: 5px;
-      margin-left: 5px
-  }
+.gallery-block.cards-gallery .card {
+  transition-property: transform, box-shadow;
+}
+
+/* Keep partial rows centered with the same card width as full rows. */
+.row-container > .card {
+  --columns: 1;
+  width: min(210px, calc((100% + 10px) / var(--columns) - 10px));
+  overflow-wrap: anywhere;
+}
+
+.row-container > .card .card-body {
+  padding-inline: 8px;
+}
+
+.row-container > .card .card-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@container (min-width: 290px) {
+  .row-container > .card { --columns: 2; }
+}
+
+@container (min-width: 480px) {
+  .row-container > .card { --columns: 3; }
+}
+
+@container (min-width: 650px) {
+  .row-container > .card { --columns: 4; }
+}
+
+@container (min-width: 840px) {
+  .row-container > .card { --columns: 5; }
+}
+
+@container (min-width: 1030px) {
+  .row-container > .card { --columns: 6; }
+}
+
+@container (min-width: 1220px) {
+  .row-container > .card { --columns: 7; }
 }
 
 .row-container {
@@ -255,24 +289,125 @@ footer {
   }
 
   #galleryApps .card {
+    width: 210px;
     max-width: calc(100% - 24px);
     margin-inline: 0;
     overflow-wrap: anywhere;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    background-color: #FAFAFA;
-    filter: invert(1) hue-rotate(180deg);
-  }
+footer .form-switch,
+#darkMode {
+  cursor: pointer;
+}
 
-  /* Revert the inversion for images, videos, and media */
-  img, video, picture, svg, canvas {
-    filter: invert(1) hue-rotate(180deg);
-  }
+footer .form-switch {
+  min-height: 44px;
+  color: #596475;
+}
 
-  .icons {
-    filter: invert(0) hue-rotate(180deg)!important;
-  }
+#darkMode {
+  font-size: 18px;
+}
+
+.theme-sun {
+  color: #a05200;
+}
+
+html.dark footer .form-switch {
+  color: #afb9ca;
+}
+
+html.dark .theme-sun {
+  color: inherit;
+}
+
+html.dark .theme-moon {
+  color: #a9ccff;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bs-body-bg: #101216;
+  --bs-body-color: #edf0f5;
+  --bs-link-color: #85baff;
+  --bs-link-hover-color: #b6d6ff;
+}
+
+html.dark .gallery-block a {
+  color: inherit;
+}
+
+html.dark .nav-tabs {
+  --bs-nav-tabs-border-color: #414958;
+  --bs-nav-tabs-link-active-bg: #242a34;
+  --bs-nav-tabs-link-active-color: #fff;
+  --bs-nav-tabs-link-active-border-color: #414958 #414958 #242a34;
+}
+
+html.dark .gallery-count {
+  background: #303642;
+  color: #e2e8f0;
+}
+
+html.dark .cards-gallery .card {
+  --bs-card-bg: #242a34;
+  color: #f8fafc;
+  outline: 1px solid #414958;
+  outline-offset: -1px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+}
+
+html.dark .cards-gallery .card img {
+  background: #20252e;
+  box-shadow: 0 1px #414958;
+}
+
+html.dark .card:focus-within {
+  outline-color: #85baff;
+}
+
+html.dark .card .btn-info { --action-bg: #68d5ff; }
+html.dark .card .btn-success { --action-bg: #76dbac; }
+html.dark .card .btn-secondary { --action-bg: #bbc7dc; }
+html.dark .card .btn-danger { --action-bg: #ff909c; }
+html.dark .card .btn-warning { --action-bg: #ffd166; }
+
+html.dark .card .btn-circle {
+  background-color: var(--action-bg);
+  border-color: transparent;
+  color: #101216!important;
+}
+
+html.dark .card .btn-circle:is(:hover, :focus-visible) {
+  background-color: #fff;
+}
+
+html.dark .card a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Fallback for browsers without icon masks. */
+html.dark img.icons {
+  filter: invert(1);
+}
+
+html.dark .popover {
+  --bs-popover-bg: #242a34;
+  --bs-popover-header-bg: #303642;
+  --bs-popover-body-color: var(--bs-body-color);
+  --bs-popover-border-color: #596476;
+}
+
+html.dark footer {
+  color: #b7c0cf;
+}
+
+html.dark #galleryFooter .text-warning {
+  color: var(--bs-link-color)!important;
+}
+
+html.dark #galleryFooter .text-warning:hover {
+  color: var(--bs-link-hover-color)!important;
 }

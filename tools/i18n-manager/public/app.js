@@ -594,6 +594,11 @@ function renderNavigator(view) {
   els.navigator.append(toolbar);
 }
 
+function normalizeGalleryLink(key, value) {
+  if (typeof value !== "string" || !["storeLink", "link", "preview"].includes(key)) return value;
+  return value.replace(/^\s*(?:https?:\/\/)+/i, "");
+}
+
 function createFieldRow(row) {
   const wrapper = document.createElement("div");
   wrapper.className = "field-row";
@@ -626,6 +631,10 @@ function createFieldRow(row) {
 
   input.addEventListener("input", () => {
     try {
+      const normalized = normalizeGalleryLink(label, input.value);
+      if (normalized !== input.value) {
+        input.setRangeText("", 0, input.value.length - normalized.length, "preserve");
+      }
       const next = isEndYear
         ? (input.value === "" ? null : input.valueAsNumber)
         : coerceValue(input.value, row.value);
@@ -1580,7 +1589,7 @@ async function loadFile(lang, file) {
 
 function validateRaw() {
   const raw = state.rawMode ? els.rawEditor.value : JSON.stringify(state.parsed);
-  const parsed = JSON.parse(raw);
+  const parsed = JSON.parse(raw, normalizeGalleryLink);
   state.parsed = parsed;
   updateRawFromParsed();
   renderTree();
@@ -1619,8 +1628,8 @@ els.validateButton.addEventListener("click", () => {
 els.saveButton.addEventListener("click", async () => {
   try {
     const { lang, file } = state;
-    const content = state.rawMode ? els.rawEditor.value : JSON.stringify(state.parsed, null, 2);
-    if (state.rawMode) JSON.parse(content);
+    if (state.rawMode) validateRaw();
+    const content = JSON.stringify(state.parsed, null, 2);
     const savedRaw = state.raw;
     const result = await api("/api/file", {
       method: "POST",
