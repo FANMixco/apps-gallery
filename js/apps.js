@@ -14,6 +14,25 @@ window.addEventListener('DOMContentLoaded', () => {
 
 function setupGalleryTabs() {
     const tabs = document.querySelector('#galleryApps .nav-tabs');
+    // Use rendered cards so empty stores and technology summaries don't count.
+    for (const link of tabs.querySelectorAll('.nav-link')) {
+        const pane = document.getElementById(link.hash.slice(1));
+        if (!pane?.querySelector('.card')) link.closest('.nav-item').remove();
+    }
+
+    const selected = tabs.querySelector('.nav-link.active') || tabs.querySelector('.nav-link');
+    for (const pane of document.querySelectorAll('#galleryApps .tab-pane')) {
+        pane.classList.toggle('active', selected?.hash === '#' + pane.id);
+    }
+    if (!selected) {
+        tabs.remove();
+        return;
+    }
+    for (const link of tabs.querySelectorAll('.nav-link')) {
+        link.classList.toggle('active', link === selected);
+        link.setAttribute('aria-selected', String(link === selected));
+    }
+
     const mobile = window.matchMedia('(max-width: 767.98px)');
 
     function updateEdges() {
@@ -170,6 +189,7 @@ function load() {
         }
 
         const section = document.getElementById(container);
+        if (!section) return;
         section.innerHTML += `<div class="tech-grid">${conclusions}</div>`;
         section.querySelector('.gallery-count').textContent = sortable.length;
     }

@@ -1593,7 +1593,7 @@
               }
             ]
           ],
-          "order": 3
+          "order": 1
         }
       ]
     },
@@ -3497,7 +3497,7 @@
               }
             ]
           ],
-          "order": 1
+          "order": 2
         },
         {
           "yearStart": 2013,
@@ -5955,9 +5955,9 @@
       "edition": [
         {
           "yearStart": 2024,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "mainTech": "js_lib",
-          "isSupported": true,
+          "isSupported": false,
           "storeLink": "bit.ly/4fV2FWT",
           "preview": "",
           "technologies": [
@@ -5975,7 +5975,7 @@
               }
             ]
           ],
-          "order": 2
+          "order": 3
         }
       ]
     },
@@ -6789,10 +6789,10 @@
       "edition": [
         {
           "yearStart": 2025,
-          "yearEnd": null,
+          "yearEnd": 2026,
           "storeLink": "",
           "mainTech": "web",
-          "isSupported": true,
+          "isSupported": false,
           "link": "",
           "preview": "",
           "technologies": [
@@ -6811,7 +6811,7 @@
               }
             ]
           ],
-          "order": 12
+          "order": 21
         }
       ]
     },
@@ -6887,7 +6887,7 @@
               }
             ]
           ],
-          "order": 13
+          "order": 12
         },
         {
           "yearStart": 2026,
@@ -7598,7 +7598,7 @@
               }
             ]
           ],
-          "order": 2,
+          "order": 3,
           "link": "github.com/FANMixco/career-signal"
         }
       ]
@@ -7642,7 +7642,7 @@
     },
     {
       "id": "others",
-      "name": "Others",
+      "name": "Deprecated / Unsupported",
       "isVisible": true,
       "isActive": false,
       "order": 6
