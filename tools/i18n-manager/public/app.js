@@ -549,7 +549,7 @@ function searchPicker(select, label, key) {
   picker.append(input, list);
 
   const normalize = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-  const options = Array.from(select.options).filter(option => !option.disabled && option.value !== "");
+  const options = Array.from(select.options).filter(option => !option.disabled && (option.value !== "" || select.dataset.allowEmpty));
   select.addEventListener("refresh-label", close);
   let matches = [];
   let active = -1;
@@ -736,7 +736,7 @@ function renderNavigator(view) {
 }
 
 function normalizeGalleryLink(key, value) {
-  if (typeof value !== "string" || !["storeLink", "link", "preview"].includes(key)) return value;
+  if (typeof value !== "string" || !["storeLink", "link", "preview", "repository"].includes(key)) return value;
   return value.replace(/^\s*(?:https?:\/\/)+/i, "");
 }
 
@@ -796,6 +796,129 @@ function storePicker(edition) {
   return select;
 }
 
+const licensePresets = new Map([
+  ["MIT", "mit"], ["Apache 2.0", "apache-2.0"], ["BSD 2-Clause", "bsd-2-clause"],
+  ["BSD 3-Clause", "bsd-3-clause"], ["GNU GPL v2.0", "gpl-2.0"], ["GNU GPL v3.0", "gpl-3.0"],
+  ["GNU LGPL v3.0", "lgpl-3.0"], ["GNU AGPL v3.0", "agpl-3.0"],
+  ["Mozilla Public License 2.0", "mpl-2.0"], ["ISC", "isc"], ["The Unlicense", "unlicense"],
+  ["Proprietary", ""], ["All rights reserved", ""]
+]);
+
+function githubProject(repository = "") {
+  const match = repository?.match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([\w-]+)\/([\w.-]+)(?:[/?#]|$)/i);
+  if (!match) return "";
+  const repo = match[2].replace(/\.git$/i, "");
+  return repo && !/^\.+$/.test(repo) ? match[1] + "/" + repo : "";
+}
+
+function presetUrl(label) {
+  const slug = licensePresets.get(label);
+  return slug ? `https://choosealicense.com/licenses/${slug}/` : "";
+}
+
+let pendingLicense;
+
+function licenseEditor(edition) {
+  const controls = document.createElement("div");
+  controls.className = "license-editor";
+  const select = document.createElement("select");
+  select.dataset.allowEmpty = "true";
+  select.setAttribute("aria-label", "License");
+  select.add(new Option("Not displayed", ""));
+  for (const name of licensePresets.keys()) select.add(new Option(name, name));
+  select.add(new Option("Custom…", "custom"));
+  select.value = licensePresets.has(edition.license) ? edition.license
+    : edition.license || edition.licenseUrl ? "custom" : "";
+  const name = document.createElement("input");
+  name.setAttribute("aria-label", "Custom license name");
+  name.placeholder = "Custom name (optional for a link)";
+  name.value = select.value === "custom" ? edition.license || "" : "";
+  const url = document.createElement("input");
+  url.inputMode = "url";
+  url.setAttribute("aria-label", "License URL");
+  url.placeholder = "Optional license URL, e.g. https://example.com/terms";
+  url.value = edition.licenseUrl || "";
+  const detect = document.createElement("button");
+  detect.type = "button";
+  detect.textContent = "Detect from GitHub";
+  const message = document.createElement("small");
+  message.setAttribute("role", "status");
+  let project = githubProject(edition.repository);
+  let manual = Boolean(url.value && url.value !== presetUrl(select.value));
+  let revision = 0;
+  detect.hidden = !project;
+
+  async function lookup(explicit) {
+    const request = ++revision;
+    const repo = project;
+    message.textContent = "Checking GitHub…";
+    try {
+      const response = await fetch(`https://api.github.com/repos/${repo}/license`, {
+        signal: AbortSignal.timeout(6000),
+        referrerPolicy: "no-referrer"
+      });
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (request !== revision || !controls.isConnected || repo !== githubProject(edition.repository)) return;
+      const id = data.license?.spdx_id?.toLowerCase().replace(/-only$/, "");
+      const match = [...licensePresets].find(([, slug]) => slug && slug === id);
+      if (!match || !data.html_url?.startsWith("https://github.com/")) {
+        message.textContent = "GitHub could not identify a supported license. Check the file or enter custom terms.";
+        return;
+      }
+      const [label] = match;
+      if (!explicit && select.value !== label) {
+        message.textContent = `GitHub reports ${label}. Kept ${select.value}. Choose Detect from GitHub to use ${label}.`;
+        return;
+      }
+      select.value = label;
+      select.dispatchEvent(new Event("refresh-label"));
+      if (!manual) url.value = data.html_url;
+      update();
+      message.textContent = manual ? "GitHub license detected. Kept your URL." : "Linked to the license on GitHub’s default branch.";
+    } catch {
+      if (request === revision) message.textContent = "GitHub license unavailable. Kept the current license and URL.";
+    }
+  }
+
+  function checkRepository() {
+    revision++;
+    message.textContent = "";
+    project = githubProject(edition.repository);
+    detect.hidden = !project;
+    if (project && presetUrl(select.value) && !manual) pendingLicense = lookup(false);
+  }
+  controls.addEventListener("repository-change", checkRepository);
+  detect.addEventListener("click", () => { pendingLicense = lookup(true); });
+  function update() {
+    name.hidden = select.value !== "custom";
+    url.hidden = !select.value;
+    const label = name.hidden ? select.value : name.value.trim();
+    if (label) edition.license = label;
+    else delete edition.license;
+    if (select.value && url.value.trim()) edition.licenseUrl = url.value.trim();
+    else delete edition.licenseUrl;
+    updateRawFromParsed();
+    markDirty();
+  }
+  name.hidden = select.value !== "custom";
+  url.hidden = !select.value;
+  select.addEventListener("change", () => {
+    if (!select.value) manual = false;
+    if (!manual) url.value = presetUrl(select.value);
+    update();
+    checkRepository();
+  });
+  for (const field of [name, url]) field.addEventListener("input", () => {
+    revision++;
+    message.textContent = "";
+    if (field === url) manual = Boolean(url.value.trim());
+    update();
+  });
+  controls.append(searchPicker(select, "License", "license"), name, url, detect, message);
+  return controls;
+}
+
 function createFieldRow(row) {
   const wrapper = document.createElement("div");
   wrapper.className = "field-row";
@@ -811,7 +934,13 @@ function createFieldRow(row) {
   const changesStore = isEdition && ["mainTech", "isSupported"].includes(label);
   const isEndYear = label === "yearEnd" && isEdition;
   const isDownloads = label === "downloads" && isEdition;
+  const isRepository = label === "repository" && isEdition;
   const parent = getAtPath(state.parsed, row.path.slice(0, -1));
+  if (isEdition && label === "license") {
+    key.querySelector("strong").textContent = "License";
+    wrapper.append(key, licenseEditor(parent));
+    return wrapper;
+  }
   const group = label === "order" && orderGroups(state.parsed).find(items => items.includes(parent));
   if (isEdition && label === "mainTech" && state.parsed.panesOptions) {
     key.querySelector("strong").textContent = "Store";
@@ -824,10 +953,18 @@ function createFieldRow(row) {
     });
     input.value = parent.order;
     input.title = "Choose a position. Other entries shift automatically.";
-  } else if (isDownloads) {
+  } else if (isDownloads || isRepository) {
     input = document.createElement("input");
     input.type = "text";
-    input.placeholder = "Optional, e.g. 25k+";
+    input.placeholder = isRepository ? "Optional, e.g. github.com/owner/project" : "Optional, e.g. 25k+";
+    if (isRepository) {
+      key.querySelector("strong").textContent = "Repository";
+      input.setAttribute("aria-label", "Repository");
+      input.inputMode = "url";
+      input.addEventListener("change", () => {
+        wrapper.parentElement?.querySelector(".license-editor")?.dispatchEvent(new Event("repository-change"));
+      });
+    }
     input.value = row.value ?? "";
   } else if (isEndYear) {
     input = document.createElement("input");
@@ -859,9 +996,9 @@ function createFieldRow(row) {
       }
       if (group) {
         normalizeOrder(state.parsed, parent, Number(input.value));
-      } else if (isDownloads) {
-        if (input.value.trim()) parent.downloads = input.value.trim();
-        else delete parent.downloads;
+      } else if (isDownloads || isRepository) {
+        if (input.value.trim()) parent[label] = input.value.trim();
+        else delete parent[label];
       } else {
         const next = isEndYear
           ? (input.value === "" ? null : input.valueAsNumber)
@@ -1396,7 +1533,7 @@ function renderNestedArrays(view) {
   const title = document.createElement("h3");
   title.textContent = `${nested.key}[${nested.index}]`;
 
-  const rows = nested.items.length
+  let rows = nested.items.length
     ? collectEditableLeavesSkippingArrays(nested.items[nested.index], [...view.path, nested.key, nested.index]).slice(0, 500)
     : [];
 
@@ -1409,8 +1546,13 @@ function renderNestedArrays(view) {
     });
   }
   shell.append(tabs, toolbar, actionBar, title);
-  if (nested.key === "edition" && nested.items.length && !rows.some(row => row.path.at(-1) === "downloads")) {
-    rows.push({ path: [...arrayPath, nested.index, "downloads"], value: null });
+  if (nested.key === "edition" && nested.items.length) {
+    const edition = nested.items[nested.index];
+    const fields = ["downloads", "repository", "license"];
+    rows = rows.filter(row => !fields.includes(row.path.at(-1)) && row.path.at(-1) !== "licenseUrl");
+    for (const field of fields) {
+      rows.push({ path: [...arrayPath, nested.index, field], value: edition[field] ?? null });
+    }
   }
   appendRows(shell, rows, "This nested item has no editable fields yet.");
   if (nested.items.length) {
@@ -1905,6 +2047,8 @@ els.saveButton.addEventListener("click", async () => {
     else if (document.querySelector(".field-row input:invalid")?.reportValidity() === false) {
       throw new Error("Correct invalid numeric fields before saving.");
     }
+    if (pendingLicense) await pendingLicense;
+    if (lang !== state.lang || file !== state.file) return;
     const content = JSON.stringify(state.parsed, null, 2);
     const savedRaw = state.raw;
     const result = await api(file === sharedFile ? "/api/technologies" : "/api/file", {

@@ -6,6 +6,12 @@ A simple website for displaying all your Apps and Libraries from Android, Window
 
 ## i18n Manager
 
+To show **Repository** in an app’s details, select its edition, paste the project URL into **Repository**, and save. The gallery opens the link in a new tab using HTTPS. Clear the field to hide it.
+
+Use **License** to select a preset or choose **Custom** and enter a name, a terms URL, or both. You can replace a preset’s default link with the project’s own license file. A URL without a name appears as **View terms**. Select **Not displayed** to remove the license for that edition. A repository link is optional.
+
+For a public GitHub repository, choosing an open-source preset checks GitHub’s default branch for a matching license file. **Detect from GitHub** can also fill in the license and link. A mismatch keeps your selection and shows a warning. A manually entered link takes priority. Clear the URL before detecting again to replace it. Save the edition to publish the resolved link in the gallery data. GitHub lookups run only in the editor.
+
 Run a local editor for the JSON language files in `js/i18n`:
 
 ```bash

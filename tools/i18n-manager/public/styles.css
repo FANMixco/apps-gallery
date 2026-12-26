@@ -636,6 +636,16 @@ input {
   resize: vertical;
 }
 
+.license-editor {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.license-editor button { justify-self: start; }
+.license-editor small:empty { display: none; }
+.license-editor small { overflow-wrap: anywhere; }
+
 .field-row input {
   min-height: 44px;
   padding: 0 12px;

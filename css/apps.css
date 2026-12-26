@@ -528,6 +528,25 @@ html:has(#appDetails[open]) { overflow: hidden; }
   padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
 }
 #detailBody h3 { font-size: 1rem; font-weight: 600; }
+#detailBody .detail-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.detail-links, .license-info {
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.detail-links { flex-wrap: wrap; }
+.repository-link + .license-info::before {
+  content: "•";
+  margin-inline: .55em;
+}
+.popover .detail-links, .popover .tech-heading { margin-top: .75rem; }
+.popover .tech-heading { margin-bottom: .5rem; }
+.popover .detail-links a { pointer-events: auto; }
+#detailBody .detail-links:not(:empty) { margin: -.5rem 0 .5rem; }
 #detailBody span {
   display: inline-block;
   max-width: 100%;

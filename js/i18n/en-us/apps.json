@@ -478,7 +478,10 @@
             "mdi mdi-vibrate",
             "id_eyeblind"
           ],
-          "order": 1
+          "order": 1,
+          "repository": "github.com/FANMixco/toastmasters-timer",
+          "license": "Apache 2.0",
+          "licenseUrl": "https://github.com/FANMixco/toastmasters-timer/blob/master/LICENSE"
         }
       ]
     },
@@ -510,7 +513,8 @@
             "id_text_speech",
             "id_tablets",
             "id_foldable",
-            "id_codex"
+            "id_codex",
+            "id_notification"
           ],
           "order": 2,
           "downloads": "1k+"
@@ -537,7 +541,8 @@
             "id_tablets",
             "id_foldable",
             "id_codex",
-            "id_dot_net_plus"
+            "id_dot_net_plus",
+            "id_notification"
           ],
           "order": 1,
           "downloads": "100+"
@@ -880,7 +885,8 @@
             "id_codex"
           ],
           "order": 5,
-          "downloads": "100+"
+          "downloads": "100+",
+          "repository": "bitbucket.org/supernovaic/gnow-android/src/master/"
         },
         {
           "yearStart": 2021,
@@ -990,7 +996,8 @@
             "id_ads",
             "id_phones"
           ],
-          "order": 5
+          "order": 5,
+          "repository": "bitbucket.org/supernovaic/gnow-windows-10/src/master/"
         },
         {
           "yearStart": 2019,
@@ -1018,7 +1025,8 @@
             "id_darkMode",
             "id_foldable"
           ],
-          "order": 2
+          "order": 2,
+          "repository": "github.com/FANMixco/gravitynow-angular/"
         },
         {
           "yearStart": 2013,
@@ -2274,7 +2282,8 @@
             "id_foldable",
             "id_darkMode"
           ],
-          "order": 4
+          "order": 4,
+          "repository": "github.com/FANMixco/federiconavarrete"
         }
       ]
     },
@@ -2306,7 +2315,8 @@
             "mdi mdi-nodejs",
             "id_foldable"
           ],
-          "order": 5
+          "order": 5,
+          "repository": "github.com/FANMixco/apps-gallery"
         }
       ]
     },
@@ -2336,7 +2346,8 @@
             "id_json",
             "id_foldable"
           ],
-          "order": 6
+          "order": 6,
+          "repository": "github.com/FANMixco/presentations-gallery"
         }
       ]
     },
@@ -2596,7 +2607,8 @@
             "id_codex",
             "id_foldable"
           ],
-          "order": 7
+          "order": 7,
+          "repository": "github.com/FANMixco/linktree"
         }
       ]
     },
@@ -2624,7 +2636,8 @@
             "id_codex",
             "id_foldable"
           ],
-          "order": 8
+          "order": 8,
+          "repository": "github.com/FANMixco/qr-generator"
         }
       ]
     },
@@ -2651,7 +2664,8 @@
             "mdi mdi-google-analytics",
             "id_foldable"
           ],
-          "order": 9
+          "order": 9,
+          "repository": "github.com/FANMixco/blogs"
         }
       ]
     },
@@ -2717,7 +2731,8 @@
             "id_foldable",
             "id_darkMode"
           ],
-          "order": 11
+          "order": 11,
+          "repository": "github.com/FANMixco/timeless-stories"
         }
       ]
     },
@@ -2777,7 +2792,8 @@
             "id_tablets",
             "id_darkMode"
           ],
-          "order": 12
+          "order": 12,
+          "repository": "github.com/FANMixco/timeless-stories"
         },
         {
           "yearStart": 2026,
@@ -2994,7 +3010,8 @@
             "id_darkMode"
           ],
           "order": 3,
-          "link": "github.com/FANMixco/career-signal"
+          "link": "fanmixco.github.io/career-signal/frontend",
+          "repository": "github.com/FANMixco/career-signal"
         }
       ]
     }

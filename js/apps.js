@@ -196,6 +196,33 @@ function load() {
         icon.addEventListener('pointerleave', () => tip.hide());
     });
 
+    function detailLink(url, label, className) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = className;
+        link.textContent = label;
+        return link;
+    }
+
+    function detailLinks(edition) {
+        const links = document.createElement('div');
+        links.className = 'detail-links';
+        if (edition.repository)
+            links.append(detailLink(https + edition.repository, 'Repository', 'repository-link'));
+        if (edition.license || edition.licenseUrl) {
+            const row = document.createElement('div');
+            row.className = 'license-info';
+            row.title = 'License';
+            if (/^https?:\/\//i.test(edition.licenseUrl))
+                row.append(detailLink(edition.licenseUrl, edition.license || 'License terms', 'license-link'));
+            else row.append(edition.license);
+            links.append(row);
+        }
+        return links;
+    }
+
     function showSheet(edition) {
         document.getElementById('detailTitle').textContent = edition.app;
         const body = document.getElementById('detailBody');
@@ -208,6 +235,7 @@ function load() {
         add('p', edition.years);
         add('p', edition.description);
         if (edition.count) add('p', 'Downloads: ' + edition.count);
+        body.append(detailLinks(edition));
         if (edition.technologies.length) {
             add('h3', 'Technologies');
             for (const id of edition.technologies) add('span', techName(technologiesById.get(id)));
@@ -235,9 +263,15 @@ function load() {
             dismissSheet(event);
     });
     let popover;
+    let popoverButton;
+    function activeLinks() {
+        const id = popoverButton?.getAttribute('aria-describedby');
+        return Array.from(document.getElementById(id)?.querySelectorAll('.detail-links a') || []);
+    }
     function closePopover() {
         popover?.dispose();
         popover = null;
+        popoverButton = null;
     }
     mobile.addEventListener('change', closePopover);
     gallery.addEventListener('click', event => {
@@ -251,6 +285,7 @@ function load() {
         }
         if (popover) return closePopover();
         button.focus({ preventScroll: true });
+        popoverButton = button;
         popover = new bootstrap.Popover(button, {
             title: edition.app, content: edition.tooltip, html: true,
             trigger: 'manual', placement: 'top', container: 'body'
@@ -258,10 +293,26 @@ function load() {
         popover.show();
         tintIcons(document.getElementById(button.getAttribute('aria-describedby')));
     });
-    gallery.addEventListener('focusout', event => {
-        if (event.target.matches('.app-name, .popMore')) closePopover();
+    document.addEventListener('focusout', event => {
+        if (!popover) return;
+        if (event.relatedTarget === popoverButton || activeLinks().includes(event.relatedTarget)) return;
+        closePopover();
     });
-    gallery.addEventListener('keydown', event => { if (event.key === 'Escape') closePopover(); });
+    document.addEventListener('keydown', event => {
+        if (!popover) return;
+        if (event.key === 'Escape') {
+            popoverButton.focus({ preventScroll: true });
+            closePopover();
+        } else if (event.key === 'Tab') {
+            const targets = [popoverButton, ...activeLinks()];
+            const index = targets.indexOf(event.target);
+            const next = targets[index + (event.shiftKey ? -1 : 1)];
+            if (next) {
+                event.preventDefault();
+                next.focus({ preventScroll: true });
+            } else if (index > 0) popoverButton.focus({ preventScroll: true });
+        }
+    });
 
     const search = document.getElementById('gallerySearch');
     const results = document.getElementById('galleryResults');
@@ -394,12 +445,15 @@ function load() {
                 tooltip += `<br><br><b>Downloads:</b> ${text}`;
             }
 
+            const links = detailLinks(appCollection[item]);
+            if (links.childElementCount) tooltip += links.outerHTML;
+
             let technologies = '';
             for (const id of appCollection[item].technologies) {
                 technologies += getTechPrint(technologiesById.get(id), '', 1);
                 addTech(techs, id);
             }
-            tooltip += `<br><br><b>Technologies:</b><br><br><div class='iconsDiv'>${technologies.replaceAll('"', "'")}</div>`;
+            tooltip += `<div class="tech-heading"><b>Technologies:</b></div><div class='iconsDiv'>${technologies.replaceAll('"', "'")}</div>`;
 
             const edition = appCollection[item];
             const index = editions.push({ ...edition, years, count, tooltip }) - 1;
@@ -563,6 +617,9 @@ function load() {
             isSupported: edition.isSupported,
             secondaryLink: edition.link,
             downloads: edition.downloads,
+            repository: edition.repository,
+            license: edition.license,
+            licenseUrl: edition.licenseUrl,
             order: edition.order
         };
     }

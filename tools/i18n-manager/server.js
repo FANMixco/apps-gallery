@@ -158,6 +158,24 @@ function bundleApps(data, index = catalogIndex()) {
           !(Number.isSafeInteger(edition.downloads) && edition.downloads >= 0)) {
         throw new Error(`${location}: Downloads must be text or a non-negative whole number.`);
       }
+      if (edition.license != null && typeof edition.license !== "string") {
+        throw new Error(location + ": License must be text.");
+      }
+      if (edition.licenseUrl != null && edition.licenseUrl !== "") {
+        const raw = typeof edition.licenseUrl === "string" && edition.licenseUrl.trim();
+        const url = raw && (/^https?:\/\//i.test(raw) ? raw : "https://" + raw);
+        if (!url || !/^https?:\/\/[^\s/@:?#\\]+(?::\d+)?(?:[/?#]\S*)?$/i.test(url) || !URL.canParse(url)) {
+          throw new Error(location + ": Enter a valid HTTP or HTTPS license URL.");
+        }
+        edition.licenseUrl = url;
+      }
+      if (edition.repository != null && edition.repository !== "") {
+        const path = typeof edition.repository === "string" && edition.repository.trim().replace(/^https?:\/\//i, "");
+        if (!path || !/^[^\s/:@?#\\]+(?:\:\d+)?\/[^\s]+$/.test(path) || !URL.canParse("https://" + path)) {
+          throw new Error(location + ": Enter a repository URL including the host and project path.");
+        }
+        edition.repository = path;
+      }
       if (!Array.isArray(edition.technologies)) throw new Error(location + ": Expected a technology list.");
       for (const id of edition.technologies) {
         if (!index.has(id)) throw new Error(location + ": Unknown technology " + id);
