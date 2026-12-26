@@ -530,6 +530,36 @@ input {
   box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.12);
 }
 
+#removalDialog {
+  width: min(460px, 92vw);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+#removalDialog::backdrop {
+  background: rgb(14 24 38 / 50%);
+}
+
+#removalDialog h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+#removalDialog .actions {
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+#confirmRemove {
+  color: white;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
 .danger-button {
   color: var(--danger);
 }

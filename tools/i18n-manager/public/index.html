@@ -72,6 +72,18 @@
       <div id="status" class="status" role="status"></div>
     </main>
 
+    <dialog id="removalDialog" aria-labelledby="removalTitle" aria-describedby="removalImpact removalSave">
+      <form method="dialog">
+        <h2 id="removalTitle"></h2>
+        <p id="removalImpact"></p>
+        <p id="removalSave">Saving makes this removal permanent. The manager has no undo.</p>
+        <div class="actions">
+          <button value="cancel" autofocus>Cancel</button>
+          <button value="remove" id="confirmRemove"></button>
+        </div>
+      </form>
+    </dialog>
+
     <script src="galleryStore.js"></script>
     <script src="order.js"></script>
     <script src="app.js"></script>

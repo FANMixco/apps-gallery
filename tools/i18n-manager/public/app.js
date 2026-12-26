@@ -290,16 +290,42 @@ function appendTopLevelItem(collection) {
   setStatus(`Added ${topLevelItemName(collection)}. Save when you are ready.`);
 }
 
-function removeTopLevelItem(collection, index) {
+function confirmTopLevelRemoval(collection, item, stores) {
+  const dialog = document.getElementById("removalDialog");
+  const kind = topLevelItemName(collection);
+  const name = item.app || item.name || item.id || "Untitled";
+  document.getElementById("removalTitle").textContent = `Remove ${kind} “${name}”?`;
+  document.getElementById("confirmRemove").textContent = `Remove ${kind}`;
+  const impact = document.getElementById("removalImpact");
+  if (collection === "apps") {
+    const count = item.edition?.length || 0;
+    impact.textContent = `This deletes the app and ${count === 1 ? "its only edition" : "all " + count + " editions"} from this language file, including their links and technology lists.`;
+  } else {
+    const count = assignedEditions(stores).length;
+    impact.textContent = `This removes the tab and ${stores.length} ${stores.length === 1 ? "store" : "stores"}. ` +
+      (count ? `${count} assigned ${count === 1 ? "edition will disappear" : "editions will disappear"} from the gallery until reassigned. ` : "") +
+      "App data is kept. To hide this tab temporarily, switch off isVisible instead.";
+  }
+  dialog.returnValue = "";
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => resolve(dialog.returnValue === "remove"), { once: true });
+    dialog.showModal();
+  });
+}
+
+async function removeTopLevelItem(collection, index) {
   const items = state.parsed?.[collection];
   if (!Array.isArray(items) || !items.length) {
     return;
   }
 
-  const label = itemLabel(items[index], index);
+  const item = items[index];
   const pane = collection === "tabsOptions" && state.parsed.panesOptions?.find(p => p.id === items[index].id);
   const stores = pane ? pane.divs.flatMap(section => section.stores) : [];
-  if (!confirmRemoval(label, stores)) {
+  const confirmed = collection === "apps" || collection === "tabsOptions"
+    ? await confirmTopLevelRemoval(collection, item, stores)
+    : confirmRemoval(itemLabel(item, index), stores);
+  if (!confirmed || state.parsed?.[collection]?.[index] !== item) {
     return;
   }
 
@@ -596,7 +622,7 @@ function renderNavigator(view) {
   addButton.addEventListener("click", () => appendTopLevelItem(collection));
 
   const removeButton = document.createElement("button");
-  removeButton.textContent = collection === "tabsOptions" ? "Remove tab" : "Remove selected";
+  removeButton.textContent = collection === "tabsOptions" ? "Remove tab" : collection === "apps" ? "Remove app" : "Remove selected";
   removeButton.className = "danger-button";
   removeButton.disabled = !items.length;
   removeButton.addEventListener("click", () => removeTopLevelItem(collection, selectedIndex));
