@@ -194,6 +194,43 @@ input {
   min-height: calc(100vh - 170px);
 }
 
+#appFinder {
+  margin-bottom: 20px;
+}
+
+#matchSummary:not(:empty) {
+  margin: 10px 0;
+  color: var(--muted);
+}
+
+#appMatches:not(:empty) {
+  display: grid;
+  max-height: min(320px, 40vh);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+#appMatches button {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#appMatches button:is(:hover, :focus-visible) {
+  background: var(--panel-soft);
+  outline-offset: -2px;
+}
+
+#appMatches span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .tree-header {
   display: grid;
   grid-template-columns: 1fr auto auto;

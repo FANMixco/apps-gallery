@@ -377,14 +377,103 @@ function currentView() {
   return { path: state.viewPath, value };
 }
 
-function selectView(path) {
+function selectView(path, editionIndex = 0, technologyIndex = 0) {
   state.viewPath = path;
-  state.nestedArrayKey = null;
-  state.nestedArrayIndex = 0;
-  state.childArrayKey = null;
-  state.childArrayIndex = 0;
+  state.nestedArrayKey = "edition";
+  state.nestedArrayIndex = editionIndex;
+  state.childArrayKey = "technologies";
+  state.childArrayIndex = technologyIndex;
   renderTree();
 }
+
+const finder = document.querySelector("#appFinder");
+const search = document.querySelector("#findApps");
+const results = document.querySelector("#appMatches");
+const summary = document.querySelector("#matchSummary");
+
+function searchText(value) {
+  return stripHtml(value).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+const iconNames = new Map([
+  ["mdi mdi-language-csharp", "C#"], ["fab fa-js-square", "JavaScript"],
+  ["mdi mdi-nodejs", "Node.js"], ["fab fa-css3-alt", "CSS3"],
+  ["fab fa-html5", "HTML5"], ["mdi mdi-github", "GitHub"],
+  ["mdi mdi-jquery", "jQuery"], ["mdi mdi-language-typescript", "TypeScript"]
+]);
+
+function iconSearchLabel(icon) {
+  return iconNames.get(icon) || icon.replace(/^\w+ (?:fa|mdi)-(?:language-)?/, "")
+    .replaceAll("-", " ").replace(/\b\w/g, char => char.toUpperCase());
+}
+
+function findApps() {
+  const scrollTop = results.scrollTop;
+  results.replaceChildren();
+  summary.textContent = "";
+  const query = searchText(search.value);
+  if (!query || !Array.isArray(state.parsed?.apps)) return;
+  const terms = query.split(/\s+/);
+  const labels = new Map(state.techCatalog.map(option => [technologyKey(option.value), stripHtml(option.label)]));
+  const matches = document.createDocumentFragment();
+  let count = 0;
+  state.parsed.apps.forEach((app, index) => {
+    const name = searchText(app.app);
+    const description = searchText(app.description);
+    const missing = terms.filter(term => !name.includes(term) && !description.includes(term));
+    const editions = app.edition || [];
+    let found = false;
+    for (const [editionIndex, edition] of editions.entries()) {
+      const technologies = (edition.technologies || []).map(entry => {
+        const tech = Array.isArray(entry) ? entry[0] : null;
+        const label = typeof entry === "string" ? iconSearchLabel(entry)
+          : stripHtml(tech?.tooltip || tech?.text || labels.get(technologyKey(entry)) || tech?.id || entry);
+        const text = searchText([label, tech?.id, tech?.text, tech?.icon, typeof entry === "string" ? entry : ""].join(" "));
+        return { label, text };
+      });
+      if (!missing.every(term => technologies.some(tech => tech.text.includes(term)))) continue;
+      const hits = technologies.filter(tech => terms.some(term => tech.text.includes(term)));
+      if (!missing.length && !hits.length) continue;
+      const detail = hits.map(tech => tech.label).join(", ");
+      addResult(`${itemLabel(edition, editionIndex)} · ${detail}`, editionIndex, technologies.indexOf(hits[0]));
+      found = true;
+    }
+    if (!found && !missing.length) {
+      addResult(terms.every(term => name.includes(term)) ? "App name" : stripHtml(app.description));
+      found = true;
+    }
+    if (found) count++;
+
+    function addResult(detail, editionIndex, technologyIndex) {
+      const button = document.createElement("button");
+      const title = document.createElement("strong");
+      title.textContent = app.app || "Untitled app";
+      const context = document.createElement("span");
+      context.textContent = detail;
+      button.append(title, context);
+      button.addEventListener("click", () => {
+        selectView(["apps", index], editionIndex, technologyIndex);
+        els.navigator.scrollIntoView({ block: "start" });
+      });
+      matches.append(button);
+    }
+  });
+  summary.textContent = count ? `${count} matching ${count === 1 ? "app" : "apps"}` : "No matching apps";
+  results.append(matches);
+  results.scrollTop = scrollTop;
+}
+
+search.addEventListener("input", () => {
+  results.scrollTop = 0;
+  findApps();
+});
+els.fields.addEventListener("change", () => {
+  if (search.value) findApps();
+});
+search.addEventListener("focus", findApps);
+search.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.isComposing) results.firstElementChild?.click();
+});
 
 function directArrays(value) {
   if (!value || Array.isArray(value) || typeof value !== "object") {
@@ -1677,6 +1766,8 @@ function coerceValue(raw, original) {
 
 function renderTree() {
   const view = currentView();
+  finder.hidden = !Array.isArray(state.parsed?.apps);
+  findApps();
   const viewLabel = view.path.length ? formatPath(view.path) : "Root";
 
   document.querySelector("#rootLabel").textContent = viewLabel;
@@ -1755,6 +1846,7 @@ async function refresh(keepSelection = true) {
 }
 
 async function loadFile(lang, file) {
+  search.value = "";
   try {
     const data = await api(`/api/file?lang=${encodeURIComponent(lang)}&file=${encodeURIComponent(file)}`);
     state.lang = lang;

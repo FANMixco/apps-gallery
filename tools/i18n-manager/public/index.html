@@ -56,6 +56,11 @@
 
       <section class="editor-shell">
         <div id="treeView" class="tree-view">
+          <section id="appFinder" hidden>
+            <input id="findApps" type="search" autocomplete="off" aria-label="Find apps by name, description or technology" placeholder="Find apps by name, description or technology…" aria-controls="appMatches">
+            <div id="matchSummary" role="status"></div>
+            <div id="appMatches"></div>
+          </section>
           <div class="tree-header">
             <strong id="rootLabel">Root</strong>
             <span id="rootMeta"></span>
