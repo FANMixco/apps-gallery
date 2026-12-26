@@ -904,7 +904,9 @@
           ],
           "order": 5,
           "downloads": "100+",
-          "repository": "bitbucket.org/supernovaic/gnow-android/src/master/"
+          "repository": "bitbucket.org/supernovaic/gnow-android/src/master/",
+          "license": "Apache 2.0",
+          "licenseUrl": "https://bitbucket.org/supernovaic/gnow-android/src/master/license.txt"
         },
         {
           "yearStart": 2021,
@@ -931,7 +933,10 @@
             "id_tablets",
             "id_dot_net_plus"
           ],
-          "order": 4
+          "order": 4,
+          "repository": "bitbucket.org/supernovaic/gnow-huawei/src/master/",
+          "license": "Apache 2.0",
+          "licenseUrl": "https://bitbucket.org/supernovaic/gnow-huawei/src/master/license.txt?at=master"
         },
         {
           "yearStart": 2021,
@@ -987,7 +992,8 @@
             "id_tablets",
             "id_dot_net_plus"
           ],
-          "order": 4
+          "order": 4,
+          "repository": "bitbucket.org/supernovaic/gnow-amazon/src/master/"
         },
         {
           "yearStart": 2015,
@@ -1016,6 +1022,34 @@
           ],
           "order": 5,
           "repository": "bitbucket.org/supernovaic/gnow-windows-10/src/master/"
+        },
+        {
+          "yearStart": 2014,
+          "yearEnd": 2015,
+          "mainTech": "windowsPhone",
+          "isSupported": false,
+          "storeLink": "bit.ly/36ZaRTW",
+          "preview": "bit.ly/3i1in6O",
+          "technologies": [
+            "id_windows10Mobile",
+            "id_dot_net_plus",
+            "mdi mdi-language-csharp",
+            "id_xaml",
+            "id_json",
+            "id_sqlite",
+            "mdi mdi-crosshairs-gps",
+            "id_calculus",
+            "fas fa-chart-bar",
+            "id_multiLanguage",
+            "fab fa-git",
+            "id_bitbucket",
+            "id_ads",
+            "id_here"
+          ],
+          "repository": "bitbucket.org/supernovaic/gnow-wp/src/master/",
+          "order": 7,
+          "license": "Apache 2.0",
+          "licenseUrl": "https://bitbucket.org/supernovaic/gnow-wp/src/master/license.txt?at=master"
         },
         {
           "yearStart": 2019,
