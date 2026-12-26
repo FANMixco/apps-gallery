@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T22:47:58.412Z",
+  "updatedAt": "2026-12-26T08:35:09.830Z",
   "count": 124,
   "technologies": [
     {
@@ -666,11 +666,6 @@
       "value": "mdi mdi-camera-enhance"
     },
     {
-      "label": "mdi mdi-cellphone-sound",
-      "kind": "class",
-      "value": "mdi mdi-cellphone-sound"
-    },
-    {
       "label": "mdi mdi-cordova",
       "kind": "class",
       "value": "mdi mdi-cordova"
@@ -953,6 +948,18 @@
           "id": "id_pwa_builder",
           "tooltip": "PWA Builder",
           "icon": "pwa.svg"
+        }
+      ]
+    },
+    {
+      "label": "pwa_logo.svg",
+      "kind": "img",
+      "value": [
+        {
+          "type": "img",
+          "id": "id_pwa_logo",
+          "icon": "pwa_logo.svg",
+          "tooltip": ""
         }
       ]
     },

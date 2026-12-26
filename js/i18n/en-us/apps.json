@@ -923,18 +923,18 @@
             "mdi mdi-android",
             [
               {
-                "type": "icon",
-                "id": "id_material",
-                "icon": "mdi mdi-material-design",
-                "tooltip": "Material Design"
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
               }
             ],
             [
               {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
+                "type": "icon",
+                "id": "id_material",
+                "icon": "mdi mdi-material-design",
+                "tooltip": "Material Design"
               }
             ],
             [
@@ -1065,18 +1065,18 @@
             "mdi mdi-android",
             [
               {
-                "type": "icon",
-                "id": "id_material",
-                "icon": "mdi mdi-material-design",
-                "tooltip": "Material Design"
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
               }
             ],
             [
               {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
+                "type": "icon",
+                "id": "id_material",
+                "icon": "mdi mdi-material-design",
+                "tooltip": "Material Design"
               }
             ],
             [
@@ -1207,18 +1207,18 @@
             "mdi mdi-android",
             [
               {
-                "type": "icon",
-                "id": "id_material",
-                "icon": "mdi mdi-material-design",
-                "tooltip": "Material Design"
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
               }
             ],
             [
               {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
+                "type": "icon",
+                "id": "id_material",
+                "icon": "mdi mdi-material-design",
+                "tooltip": "Material Design"
               }
             ],
             [
@@ -1332,18 +1332,18 @@
             "mdi mdi-android",
             [
               {
-                "type": "icon",
-                "id": "id_material",
-                "icon": "mdi mdi-material-design",
-                "tooltip": "Material Design"
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
               }
             ],
             [
               {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
+                "type": "icon",
+                "id": "id_material",
+                "icon": "mdi mdi-material-design",
+                "tooltip": "Material Design"
               }
             ],
             [
@@ -1457,18 +1457,18 @@
           "technologies": [
             [
               {
-                "type": "icon",
-                "id": "id_material",
-                "icon": "mdi mdi-material-design",
-                "tooltip": "Material Design"
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
               }
             ],
             [
               {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
+                "type": "icon",
+                "id": "id_material",
+                "icon": "mdi mdi-material-design",
+                "tooltip": "Material Design"
               }
             ],
             [
@@ -6498,18 +6498,18 @@
           "link": "linktree.federiconavarrete.com",
           "preview": "",
           "technologies": [
+            [
+              {
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
+              }
+            ],
             "fab fa-html5",
             "fab fa-css3-alt",
             "fab fa-js-square",
             "fab fa-bootstrap",
-            [
-              {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
-              }
-            ],
             [
               {
                 "type": "icon",
@@ -6686,6 +6686,14 @@
           "link": "",
           "preview": "",
           "technologies": [
+            [
+              {
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
+              }
+            ],
             "fab fa-html5",
             "fab fa-css3-alt",
             "fab fa-js-square",
@@ -6697,14 +6705,6 @@
                 "id": "id_osm",
                 "text": "osm",
                 "icon": "osm.svg"
-              }
-            ],
-            [
-              {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
               }
             ],
             [
@@ -6814,6 +6814,14 @@
           "link": "",
           "preview": "",
           "technologies": [
+            [
+              {
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
+              }
+            ],
             "fab fa-html5",
             "fab fa-css3-alt",
             "fab fa-js-square",
@@ -6838,14 +6846,6 @@
               }
             ],
             "mdi mdi-nodejs",
-            [
-              {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
-              }
-            ],
             [
               {
                 "type": "img",
@@ -6883,6 +6883,14 @@
           "preview": "",
           "technologies": [
             "fab fa-microsoft",
+            [
+              {
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
+              }
+            ],
             "fab fa-html5",
             "fab fa-css3-alt",
             "fab fa-js-square",
@@ -6902,14 +6910,6 @@
                 "icon": "codex.svg",
                 "tooltip": "Open AI Codex",
                 "text": "Open AI Codex"
-              }
-            ],
-            [
-              {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
               }
             ],
             [
@@ -6951,6 +6951,14 @@
           "preview": "",
           "technologies": [
             "mdi mdi-android",
+            [
+              {
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
+              }
+            ],
             "fab fa-html5",
             "fab fa-css3-alt",
             "fab fa-js-square",
@@ -6980,14 +6988,6 @@
                 "id": "id_pwa_builder",
                 "tooltip": "PWA Builder",
                 "icon": "pwa.svg"
-              }
-            ],
-            [
-              {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
               }
             ],
             [
@@ -7059,6 +7059,14 @@
           "preview": "",
           "technologies": [
             "fab fa-html5",
+            [
+              {
+                "type": "img",
+                "id": "id_pwa_logo",
+                "icon": "pwa_logo.svg",
+                "tooltip": ""
+              }
+            ],
             "fab fa-css3-alt",
             "fab fa-js-square",
             "fab fa-git",
@@ -7088,14 +7096,6 @@
                 "id": "id_pwa_builder",
                 "tooltip": "PWA Builder",
                 "icon": "pwa.svg"
-              }
-            ],
-            [
-              {
-                "type": "text",
-                "id": "id_pwa",
-                "text": "PWA",
-                "tooltip": "Progressive Web App"
               }
             ],
             [
