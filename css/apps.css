@@ -363,7 +363,7 @@ html.dark .cards-gallery .card img {
   box-shadow: 0 1px #414958;
 }
 
-html.dark .card:focus-within {
+html.dark .card:has(:focus-visible) {
   outline-color: #85baff;
 }
 
