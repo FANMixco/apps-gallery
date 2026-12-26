@@ -10,55 +10,64 @@
       "type": "mix-left-icon",
       "id": "id_access",
       "text": "<sub>Access</sub>",
-      "icon": "fas fa-database"
+      "icon": "fas fa-database",
+      "tooltip": "Microsoft Access"
     },
     {
       "type": "mix-left-icon",
       "id": "id_sqlAzure",
       "text": "<sub>Azure</sub>",
-      "icon": "fas fa-database"
+      "icon": "fas fa-database",
+      "tooltip": "Microsoft Azure SQL"
     },
     {
       "type": "mix-left-icon",
       "id": "id_netCore",
       "icon": "mdi mdi-dot-net",
-      "text": "<sub>Core</sub>"
+      "text": "<sub>Core</sub>",
+      "tooltip": ".NET Core"
     },
     {
       "type": "mix-left-img",
       "id": "id_hibernate",
       "text": "<sub>Hibernate</sub>",
-      "icon": "orm.svg"
+      "icon": "orm.svg",
+      "tooltip": "Hibernate"
     },
     {
       "type": "mix-left-icon",
       "id": "id_iDB",
       "text": "<sub>IndexedDB</sub>",
-      "icon": "fas fa-database"
+      "icon": "fas fa-database",
+      "tooltip": "IndexedDB"
     },
     {
       "type": "mix-left-icon",
       "id": "id_bMaps",
       "text": "<sub>maps</sub>",
-      "icon": "mdi mdi-microsoft-bing"
+      "icon": "mdi mdi-microsoft-bing",
+      "tooltip": "Bing Maps"
     },
     {
       "type": "mix-left-icon",
       "id": "id_mysql",
       "text": "<sub>MySQL</sub>",
-      "icon": "fas fa-database"
+      "icon": "fas fa-database",
+      "tooltip": "MySQL"
     },
     {
       "type": "mix-left-icon",
       "id": "id_sqlServer",
       "text": "<sub>SQL Server</sub>",
-      "icon": "fas fa-database"
+      "icon": "fas fa-database",
+      "tooltip": "SQL Server"
     },
     {
       "type": "mix-left-icon",
       "id": "id_sqlite",
       "text": "<sub>SQLite</sub>",
-      "icon": "fas fa-database"
+      "icon": "fas fa-database",
+      "tooltip": "SQLite"
     },
     {
       "type": "img",
@@ -70,7 +79,8 @@
       "type": "img",
       "id": "id_ads",
       "text": "Ads",
-      "icon": "ad.svg"
+      "icon": "ad.svg",
+      "tooltip": "Ads"
     },
     {
       "type": "icon",
@@ -87,7 +97,8 @@
     {
       "type": "img",
       "id": "id_asp",
-      "icon": "asp.svg"
+      "icon": "asp.svg",
+      "tooltip": "ASP"
     },
     {
       "type": "icon",
@@ -177,77 +188,92 @@
     {
       "id": "fab fa-angular",
       "type": "icon",
-      "icon": "fab fa-angular"
+      "icon": "fab fa-angular",
+      "tooltip": "Angular"
     },
     {
       "id": "fab fa-blogger-b",
       "type": "icon",
-      "icon": "fab fa-blogger-b"
+      "icon": "fab fa-blogger-b",
+      "tooltip": "Blogger"
     },
     {
       "id": "fab fa-bootstrap",
       "type": "icon",
-      "icon": "fab fa-bootstrap"
+      "icon": "fab fa-bootstrap",
+      "tooltip": "Bootstrap"
     },
     {
       "id": "fab fa-css3-alt",
       "type": "icon",
-      "icon": "fab fa-css3-alt"
+      "icon": "fab fa-css3-alt",
+      "tooltip": "CSS3"
     },
     {
       "id": "fab fa-foursquare",
       "type": "icon",
-      "icon": "fab fa-foursquare"
+      "icon": "fab fa-foursquare",
+      "tooltip": "Foursquare"
     },
     {
       "id": "fab fa-git",
       "type": "icon",
-      "icon": "fab fa-git"
+      "icon": "fab fa-git",
+      "tooltip": "Git"
     },
     {
       "id": "fab fa-html5",
       "type": "icon",
-      "icon": "fab fa-html5"
+      "icon": "fab fa-html5",
+      "tooltip": "HTML5"
     },
     {
       "id": "fab fa-java",
       "type": "icon",
-      "icon": "fab fa-java"
+      "icon": "fab fa-java",
+      "tooltip": "Java"
     },
     {
       "id": "fab fa-js-square",
       "type": "icon",
-      "icon": "fab fa-js-square"
+      "icon": "fab fa-js-square",
+      "tooltip": "JavaScript"
     },
     {
       "id": "fab fa-microsoft",
       "type": "icon",
-      "icon": "fab fa-microsoft"
+      "icon": "fab fa-microsoft",
+      "tooltip": "Microsoft"
     },
     {
       "id": "fab fa-npm",
       "type": "icon",
-      "icon": "fab fa-npm"
+      "icon": "fab fa-npm",
+      "tooltip": "npm"
     },
     {
       "id": "fas fa-chart-bar",
       "type": "icon",
-      "icon": "fas fa-chart-bar"
+      "icon": "fas fa-chart-bar",
+      "tooltip": "Charts"
     },
     {
       "id": "fas fa-leaf",
       "type": "icon",
-      "icon": "fas fa-leaf"
+      "icon": "fas fa-leaf",
+      "tooltip": "Leaf"
     },
     {
       "id": "fas fa-route",
       "type": "icon",
-      "icon": "fas fa-route"
+      "icon": "fas fa-route",
+      "tooltip": "Route"
     },
     {
       "id": "fas fa-sms",
       "type": "icon",
-      "icon": "fas fa-sms"
+      "icon": "fas fa-sms",
+      "tooltip": "SMS"
     },
     {
       "type": "img",
@@ -296,7 +322,8 @@
       "type": "img",
       "id": "id_here",
       "text": "here",
-      "icon": "here.svg"
+      "icon": "here.svg",
+      "tooltip": "HERE"
     },
     {
       "type": "text",
@@ -331,12 +358,14 @@
     {
       "type": "img",
       "id": "id_jsp",
-      "icon": "jsp.svg"
+      "icon": "jsp.svg",
+      "tooltip": "JSP"
     },
     {
       "type": "img",
       "id": "id_kotlin",
-      "icon": "kotlin.svg"
+      "icon": "kotlin.svg",
+      "tooltip": "Kotlin"
     },
     {
       "type": "img",
@@ -359,132 +388,158 @@
     {
       "id": "mdi mdi-android",
       "type": "icon",
-      "icon": "mdi mdi-android"
+      "icon": "mdi mdi-android",
+      "tooltip": "Android"
     },
     {
       "id": "mdi mdi-apple",
       "type": "icon",
-      "icon": "mdi mdi-apple"
+      "icon": "mdi mdi-apple",
+      "tooltip": "Apple"
     },
     {
       "id": "mdi mdi-apple-ios",
       "type": "icon",
-      "icon": "mdi mdi-apple-ios"
+      "icon": "mdi mdi-apple-ios",
+      "tooltip": "iOS"
     },
     {
       "id": "mdi mdi-barcode-scan",
       "type": "icon",
-      "icon": "mdi mdi-barcode-scan"
+      "icon": "mdi mdi-barcode-scan",
+      "tooltip": "Barcode scanner"
     },
     {
       "id": "mdi mdi-camera-enhance",
       "type": "icon",
-      "icon": "mdi mdi-camera-enhance"
+      "icon": "mdi mdi-camera-enhance",
+      "tooltip": "Camera"
     },
     {
       "id": "mdi mdi-cordova",
       "type": "icon",
-      "icon": "mdi mdi-cordova"
+      "icon": "mdi mdi-cordova",
+      "tooltip": "Cordova"
     },
     {
       "id": "mdi mdi-crosshairs-gps",
       "type": "icon",
-      "icon": "mdi mdi-crosshairs-gps"
+      "icon": "mdi mdi-crosshairs-gps",
+      "tooltip": "GPS"
     },
     {
       "id": "mdi mdi-docker",
       "type": "icon",
-      "icon": "mdi mdi-docker"
+      "icon": "mdi mdi-docker",
+      "tooltip": "Docker"
     },
     {
       "id": "mdi mdi-electron-framework",
       "type": "icon",
-      "icon": "mdi mdi-electron-framework"
+      "icon": "mdi mdi-electron-framework",
+      "tooltip": "Electron"
     },
     {
       "id": "mdi mdi-github",
       "type": "icon",
-      "icon": "mdi mdi-github"
+      "icon": "mdi mdi-github",
+      "tooltip": "GitHub"
     },
     {
       "id": "mdi mdi-google-ads",
       "type": "icon",
-      "icon": "mdi mdi-google-ads"
+      "icon": "mdi mdi-google-ads",
+      "tooltip": "Google Ads"
     },
     {
       "id": "mdi mdi-google-analytics",
       "type": "icon",
-      "icon": "mdi mdi-google-analytics"
+      "icon": "mdi mdi-google-analytics",
+      "tooltip": "Google Analytics"
     },
     {
       "id": "mdi mdi-google-maps",
       "type": "icon",
-      "icon": "mdi mdi-google-maps"
+      "icon": "mdi mdi-google-maps",
+      "tooltip": "Google Maps"
     },
     {
       "id": "mdi mdi-human",
       "type": "icon",
-      "icon": "mdi mdi-human"
+      "icon": "mdi mdi-human",
+      "tooltip": "Human"
     },
     {
       "id": "mdi mdi-jquery",
       "type": "icon",
-      "icon": "mdi mdi-jquery"
+      "icon": "mdi mdi-jquery",
+      "tooltip": "jQuery"
     },
     {
       "id": "mdi mdi-language-csharp",
       "type": "icon",
-      "icon": "mdi mdi-language-csharp"
+      "icon": "mdi mdi-language-csharp",
+      "tooltip": "C#"
     },
     {
       "id": "mdi mdi-language-php",
       "type": "icon",
-      "icon": "mdi mdi-language-php"
+      "icon": "mdi mdi-language-php",
+      "tooltip": "PHP"
     },
     {
       "id": "mdi mdi-language-typescript",
       "type": "icon",
-      "icon": "mdi mdi-language-typescript"
+      "icon": "mdi mdi-language-typescript",
+      "tooltip": "TypeScript"
     },
     {
       "id": "mdi mdi-led-on",
       "type": "icon",
-      "icon": "mdi mdi-led-on"
+      "icon": "mdi mdi-led-on",
+      "tooltip": "LED"
     },
     {
       "id": "mdi mdi-microsoft-azure",
       "type": "icon",
-      "icon": "mdi mdi-microsoft-azure"
+      "icon": "mdi mdi-microsoft-azure",
+      "tooltip": "Microsoft Azure"
     },
     {
       "id": "mdi mdi-nodejs",
       "type": "icon",
-      "icon": "mdi mdi-nodejs"
+      "icon": "mdi mdi-nodejs",
+      "tooltip": "Node.js"
     },
     {
       "id": "mdi mdi-ocr",
       "type": "icon",
-      "icon": "mdi mdi-ocr"
+      "icon": "mdi mdi-ocr",
+      "tooltip": "OCR"
     },
     {
       "id": "mdi mdi-upload",
       "type": "icon",
-      "icon": "mdi mdi-upload"
+      "icon": "mdi mdi-upload",
+      "tooltip": "Upload"
     },
     {
       "id": "mdi mdi-vibrate",
       "type": "icon",
-      "icon": "mdi mdi-vibrate"
+      "icon": "mdi mdi-vibrate",
+      "tooltip": "Vibration"
     },
     {
       "id": "mdi mdi-volume-high",
       "type": "icon",
-      "icon": "mdi mdi-volume-high"
+      "icon": "mdi mdi-volume-high",
+      "tooltip": "Audio"
     },
     {
       "id": "mdi mdi-xamarin",
       "type": "icon",
-      "icon": "mdi mdi-xamarin"
+      "icon": "mdi mdi-xamarin",
+      "tooltip": "Xamarin"
     },
     {
       "type": "img",
@@ -545,13 +600,15 @@
       "type": "img",
       "id": "id_osm",
       "text": "osm",
-      "icon": "osm.svg"
+      "icon": "osm.svg",
+      "tooltip": "OpenStreetMap"
     },
     {
       "type": "img",
       "id": "id_out",
       "text": "outsystems",
-      "icon": "out.svg"
+      "icon": "out.svg",
+      "tooltip": "OutSystems"
     },
     {
       "type": "icon",
@@ -581,7 +638,7 @@
       "type": "img",
       "id": "id_pwa_logo",
       "icon": "pwa_logo.svg",
-      "tooltip": ""
+      "tooltip": "Progressive Web App (PWA)"
     },
     {
       "type": "icon",
@@ -622,12 +679,14 @@
     {
       "type": "text",
       "id": "id_vbNet",
-      "text": "VB.net"
+      "text": "VB.net",
+      "tooltip": "VB.NET"
     },
     {
       "type": "text",
       "id": "id_vb6",
-      "text": "VB6"
+      "text": "VB6",
+      "tooltip": "VB6"
     },
     {
       "type": "img",

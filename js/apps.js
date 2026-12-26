@@ -59,7 +59,14 @@ function setupGalleryTabs() {
     }
 
     tabs.addEventListener('scroll', updateEdges, { passive: true });
-    tabs.addEventListener('shown.bs.tab', revealTab);
+    tabs.addEventListener('shown.bs.tab', () => {
+        revealTab();
+        if (getComputedStyle(tabs).position === 'sticky') {
+            const pane = document.querySelector('#galleryApps .tab-content');
+            if (pane.getBoundingClientRect().top < tabs.offsetHeight)
+                window.scrollBy(0, pane.getBoundingClientRect().top - tabs.offsetHeight);
+        }
+    });
     window.addEventListener('resize', fitTabs);
     if (window.ResizeObserver) new ResizeObserver(fitTabs).observe(tabs);
     document.fonts.ready.then(fitTabs);
@@ -67,7 +74,13 @@ function setupGalleryTabs() {
 }
 
 function load() {
-    const cardTemplate = `<div class="card border-0 transform-on-hover" style="padding-right: 0px; padding-left: 0px;"><img src="img/apps/{0}.png" alt="{1}" loading="lazy" class="card-img-top"><div class="card-body"><h6><a href="#" class="text-decoration-none">{2}</a></h6><p class="card-text">{3}<a tabindex="0" data-bs-trigger="focus" data-bs-html="true" data-bs-placement="top" data-bs-toggle="popover" data-bs-container="body" title="{4}" data-bs-content="{5}" role="button" class="popMore btn btn-warning btn-circle text-white"><i class="fas fa-ellipsis-h"></i></a></p></div></div>`;
+    const editions = [];
+    const cardTemplate = `<div class="card border-0 transform-on-hover px-0" data-edition="{0}">
+        <img src="img/apps/{1}.png" alt="" loading="lazy" class="card-img-top">
+        <div class="card-body">
+            <h6><button type="button" class="app-name">{2}</button></h6>
+            <p class="card-text">{3}<button type="button" class="popMore btn btn-warning btn-circle text-white"><i class="fas fa-ellipsis-h"></i></button></p>
+        </div></div>`;
 
     const galleryTitle = 'Federico Navarrete<span class="title-divider"> — </span>';
     const https = 'https://';
@@ -124,11 +137,6 @@ function load() {
         setTechUsed(techs, container);
 
     setupGalleryTabs();
-    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-    tooltipTriggerList.map(function (tooltipTriggerEl) {
-        return new bootstrap.Tooltip(tooltipTriggerEl)
-    });
-
     function tintIcons(container) {
         if (!container || !CSS.supports('mask-image', 'url("")')) return;
         container.querySelectorAll('img.icons').forEach(image => {
@@ -139,14 +147,137 @@ function load() {
         });
     }
 
-    tintIcons(document.getElementById('galleryApps'));
-    const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
-    popoverTriggerList.map(function (popoverTriggerEl) {
-        // Bootstrap creates fresh, sanitized markup each time the popover opens.
-        popoverTriggerEl.addEventListener('inserted.bs.popover', () => {
-            tintIcons(document.getElementById(popoverTriggerEl.getAttribute('aria-describedby')));
+    const gallery = document.getElementById('galleryApps');
+    const sheet = document.getElementById('appDetails');
+    const mobile = matchMedia('(max-width: 767.98px), (pointer: coarse), (max-height: 500px)');
+    tintIcons(gallery);
+
+    function techName(tech) {
+        const label = tech.tooltip || tech.text || tech.icon || tech.id;
+        return label.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
+    }
+
+    gallery.querySelectorAll('.tech-grid button').forEach(icon => {
+        const name = icon.querySelector('.oneLineIcon').title;
+        icon.querySelector('.oneLineIcon').removeAttribute('title');
+        const count = icon.querySelector('.uses').textContent.slice(1);
+        icon.setAttribute('aria-label', name + ', ' + count + (count === '1' ? ' use' : ' uses'));
+        icon.title = name;
+        const tip = new bootstrap.Tooltip(icon, { trigger: 'manual' });
+        icon.addEventListener('click', () => {
+            icon.focus({ preventScroll: true });
+            tip.show();
         });
-        return new bootstrap.Popover(popoverTriggerEl)
+        icon.addEventListener('blur', () => tip.hide());
+        icon.addEventListener('keydown', event => { if (event.key === 'Escape') tip.hide(); });
+        icon.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') tip.show(); });
+        icon.addEventListener('pointerleave', () => tip.hide());
+    });
+
+    function showSheet(edition) {
+        document.getElementById('detailTitle').textContent = edition.app;
+        const body = document.getElementById('detailBody');
+        body.replaceChildren();
+        function add(tag, text) {
+            const node = document.createElement(tag);
+            node.textContent = text;
+            body.append(node);
+        }
+        add('p', edition.years);
+        add('p', edition.description);
+        if (edition.count) add('p', 'Downloads: ' + edition.count);
+        if (edition.technologies.length) {
+            add('h3', 'Technologies');
+            for (const id of edition.technologies) add('span', techName(technologiesById.get(id)));
+        }
+        sheet.showModal();
+        body.scrollTop = 0;
+    }
+
+    async function dismissSheet(event) {
+        event.preventDefault();
+        if (sheet.classList.contains('closing')) return;
+        sheet.classList.add('closing');
+        const animations = sheet.getAnimations();
+        await Promise.allSettled(animations.map(animation => animation.finished));
+        sheet.close();
+        sheet.classList.remove('closing');
+    }
+
+    sheet.addEventListener('submit', dismissSheet);
+    sheet.addEventListener('cancel', dismissSheet);
+    sheet.addEventListener('click', event => {
+        if (event.target !== sheet) return;
+        const bounds = sheet.getBoundingClientRect();
+        if (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right)
+            dismissSheet(event);
+    });
+    let popover;
+    function closePopover() {
+        popover?.dispose();
+        popover = null;
+    }
+    mobile.addEventListener('change', closePopover);
+    gallery.addEventListener('click', event => {
+        const button = event.target.closest('.app-name, .popMore');
+        if (!button) return;
+        const edition = editions[button.closest('.card').dataset.edition];
+        if (mobile.matches) return showSheet(edition);
+        if (popover) return closePopover();
+        button.focus({ preventScroll: true });
+        popover = new bootstrap.Popover(button, {
+            title: edition.app, content: edition.tooltip, html: true,
+            trigger: 'manual', placement: 'top', container: 'body'
+        });
+        popover.show();
+        tintIcons(document.getElementById(button.getAttribute('aria-describedby')));
+    });
+    gallery.addEventListener('focusout', event => {
+        if (event.target.matches('.app-name, .popMore')) closePopover();
+    });
+    gallery.addEventListener('keydown', event => { if (event.key === 'Escape') closePopover(); });
+
+    const search = document.getElementById('gallerySearch');
+    const results = document.getElementById('galleryResults');
+    const tabs = gallery.querySelector('.nav-tabs');
+    const panes = gallery.querySelector('.tab-content');
+    const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const entries = Array.from(panes.querySelectorAll('.card'), card => {
+        const edition = editions[card.dataset.edition];
+        const platform = tabsOptions.find(tab => tab.id === card.closest('.tab-pane').id)?.name;
+        const names = edition.technologies.map(id => techName(technologiesById.get(id)));
+        return { card, platform, text: normalize([edition.app, ...names].join(' ')) };
+    });
+    search.addEventListener('input', () => {
+        const query = normalize(search.value.trim());
+        tabs.hidden = panes.hidden = Boolean(query);
+        results.hidden = !query;
+        results.replaceChildren();
+        const status = document.getElementById('searchCount');
+        status.textContent = '';
+        if (!query) {
+            window.dispatchEvent(new Event('resize'));
+            return;
+        }
+        const terms = query.split(/\s+/);
+        for (const { card, platform, text } of entries) {
+            if (!terms.every(term => text.includes(term))) continue;
+            const copy = card.cloneNode(true);
+            const label = document.createElement('small');
+            label.textContent = platform;
+            copy.querySelector('.card-body').prepend(label);
+            results.append(copy);
+        }
+        const count = results.childElementCount;
+        status.textContent = count ? count + (count === 1 ? ' edition' : ' editions') : 'No matching apps';
+    });
+    const top = document.getElementById('backTop');
+    const updateTop = () => { top.hidden = scrollY < innerHeight; };
+    window.addEventListener('scroll', updateTop, { passive: true });
+    updateTop();
+    top.addEventListener('click', () => {
+        window.scrollTo(0, 0);
+        if (!mobile.matches) search.focus({ preventScroll: true });
     });
 
     function setTechUsed(techs, container) {
@@ -166,7 +297,7 @@ function load() {
 
         for (const [id, count] of sortable) {
             const tech = technologiesById.get(id);
-            conclusions += getTechPrint(tech, `×${count}`);
+            conclusions += `<button type="button">${getTechPrint(tech, "")}<span class="uses">×${count}</span></button>`;
         }
 
         const section = document.getElementById(container);
@@ -182,8 +313,8 @@ function load() {
 
         if (!tech) return "";
         let tooltip = "";
-        if (tech.tooltip)
-            tooltip = `data-bs-toggle="tooltip" title="${tech.tooltip}"`;
+        if (techName(tech))
+            tooltip = `data-bs-toggle="tooltip" title="${techName(tech)}"`;
 
         switch (tech.type) {
             case "text":
@@ -230,8 +361,8 @@ function load() {
             const count = typeof downloads === 'string' ? downloads.trim()
                 : Number.isSafeInteger(downloads) && downloads >= 0 ? downloads.toLocaleString('en-US') : '';
             if (count) {
-                // The card attribute is decoded once, then Bootstrap parses the popover HTML.
-                const text = count.replace(/[&<>"'$]/g, char => `&amp;#${char.charCodeAt(0)};`);
+
+                const text = count.replace(/[&<>"'$]/g, char => `&#${char.charCodeAt(0)};`);
                 tooltip += `<br><br><b>Downloads:</b> ${text}`;
             }
 
@@ -240,9 +371,18 @@ function load() {
                 technologies += getTechPrint(technologiesById.get(id), '', 1);
                 addTech(techs, id);
             }
-            tooltip += `<br><br><b>Technologies:<b><br><br><div class='iconsDiv'>${technologies.replaceAll('"', "'")}</div>`;
+            tooltip += `<br><br><b>Technologies:</b><br><br><div class='iconsDiv'>${technologies.replaceAll('"', "'")}</div>`;
 
-            document.getElementById(`${control}`).innerHTML += cardTemplate.format(appCollection[item].logo, appCollection[item].app, appCollection[item].app, content, appCollection[item].app, tooltip);
+            const edition = appCollection[item];
+            const index = editions.push({ ...edition, years, count, tooltip }) - 1;
+            const container = document.getElementById(control);
+            container.insertAdjacentHTML('beforeend', cardTemplate.format(index, edition.logo, edition.app, content));
+            const card = container.lastElementChild;
+            const actions = { 'fa-download': 'Download', 'fa-globe': 'Visit website for', 'fa-images': 'Preview', 'fa-ellipsis-h': 'Details for' };
+            for (const action of card.querySelectorAll('.btn-circle')) {
+                const type = action.firstElementChild.classList[1];
+                action.setAttribute('aria-label', actions[type] + ' ' + edition.app);
+            }
         }
     }
 
@@ -413,4 +553,4 @@ function googleTranslateElementInit() {
 }
 
 gAnalytics();
-googleTranslateElementInit();
+if (window.google?.translate?.TranslateElement) googleTranslateElementInit();
