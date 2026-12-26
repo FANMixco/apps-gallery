@@ -258,10 +258,13 @@ footer {
   text-align: center
 }
 
+#platformSelect { display: none; }
+
 @media (horizontal-viewport-segments: 2) {
   body {
     --left-segment-width: env(viewport-segment-width 0 0);
     --hinge-width: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+    --panels: var(--left-segment-width) minmax(0, 1fr);
   }
 
   /* Span the gallery across both segments while keeping it in the page scroll. */
@@ -270,8 +273,35 @@ footer {
     padding-inline: 0;
   }
 
-  #galleryApps > :is(.heading, .nav-tabs),
-  #galleryApps .tab-pane > :is(.full-width, .store),
+  #galleryApps .nav-tabs, #galleryTitle .title-divider { display: none; }
+  #galleryApps .heading { margin-bottom: .5rem; }
+  #galleryTitle, #galleryTools {
+    display: grid;
+    grid-template-columns: var(--panels);
+    column-gap: var(--hinge-width);
+    align-items: center;
+  }
+  #galleryTitle { font-size: clamp(1.25rem, 3.5vw, 2rem); }
+  #galleryTitle .title-projects { white-space: normal; margin: 0; }
+  #galleryTools {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background: var(--bs-body-bg);
+    padding-block: .625rem;
+  }
+  #galleryTools > :is(#platformSelect, #gallerySearch) {
+    display: block;
+    width: calc(100% - 24px);
+    max-width: none;
+    min-height: 44px;
+    margin: 0 auto;
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+  }
+  #platformSelect { appearance: auto; font-weight: 600; }
+  #galleryApps .tab-pane > .full-width, #searchCount,
+  #galleryApps .store h5,
   footer {
     width: var(--left-segment-width);
     padding-inline: 12px;
@@ -281,9 +311,16 @@ footer {
     margin-left: 0;
   }
 
+  #galleryApps .store h5 { margin-right: auto; }
+  .store > .tech-grid {
+    grid-template-columns: repeat(3, calc(var(--left-segment-width) / 3)) var(--hinge-width) repeat(3, minmax(0, 1fr));
+  }
+  .tech-grid button:nth-child(6n + 4) { grid-column: 5; }
+
+  #galleryApps #galleryResults,
   #galleryApps .tab-pane > .row-container.justify-content-center:not(.store) {
     display: grid;
-    grid-template-columns: var(--left-segment-width) minmax(0, 1fr);
+    grid-template-columns: var(--panels);
     column-gap: var(--hinge-width);
     justify-items: center;
   }
@@ -293,6 +330,14 @@ footer {
     max-width: calc(100% - 24px);
     margin-inline: 0;
     overflow-wrap: anywhere;
+  }
+  body #appDetails {
+    width: var(--left-segment-width);
+    margin-left: 0;
+  }
+  body #appDetails.right-panel {
+    width: env(viewport-segment-width 1 0);
+    margin-left: env(viewport-segment-left 1 0);
   }
 }
 

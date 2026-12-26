@@ -34,6 +34,27 @@ function setupGalleryTabs() {
         link.setAttribute('aria-selected', String(link === selected));
     }
 
+    const picker = document.getElementById('platformSelect');
+    const links = Array.from(tabs.querySelectorAll('.nav-link'));
+    for (const link of links) {
+        const label = link.textContent.trim().replace(/\s+(\d+)$/, ' ($1)');
+        picker.add(new Option(label, link.hash, false, link === selected));
+    }
+    const allPlatforms = new Option('All platforms', '');
+    allPlatforms.disabled = true;
+    picker.add(allPlatforms);
+    picker.addEventListener('change', () => {
+        const search = document.getElementById('gallerySearch');
+        if (search.value) {
+            search.value = '';
+            search.dispatchEvent(new Event('input'));
+        }
+        bootstrap.Tab.getOrCreateInstance(links[picker.selectedIndex]).show();
+        const content = document.querySelector('#galleryApps .tab-content');
+        const toolbar = document.getElementById('galleryTools');
+        if (content.getBoundingClientRect().top < toolbar.offsetHeight)
+            window.scrollBy(0, content.getBoundingClientRect().top - toolbar.offsetHeight);
+    });
     const mobile = window.matchMedia('(max-width: 767.98px)');
 
     function updateEdges() {
@@ -59,7 +80,8 @@ function setupGalleryTabs() {
     }
 
     tabs.addEventListener('scroll', updateEdges, { passive: true });
-    tabs.addEventListener('shown.bs.tab', () => {
+    tabs.addEventListener('shown.bs.tab', event => {
+        picker.value = event.target.hash;
         revealTab();
         if (getComputedStyle(tabs).position === 'sticky') {
             const pane = document.querySelector('#galleryApps .tab-content');
@@ -149,7 +171,7 @@ function load() {
 
     const gallery = document.getElementById('galleryApps');
     const sheet = document.getElementById('appDetails');
-    const mobile = matchMedia('(max-width: 767.98px), (pointer: coarse), (max-height: 500px)');
+    const mobile = matchMedia('(max-width: 767.98px), (pointer: coarse), (max-height: 500px), (horizontal-viewport-segments: 2)');
     tintIcons(gallery);
 
     function techName(tech) {
@@ -222,7 +244,11 @@ function load() {
         const button = event.target.closest('.app-name, .popMore');
         if (!button) return;
         const edition = editions[button.closest('.card').dataset.edition];
-        if (mobile.matches) return showSheet(edition);
+        if (mobile.matches) {
+            const rect = button.getBoundingClientRect();
+            sheet.classList.toggle('right-panel', rect.left + rect.width / 2 > innerWidth / 2);
+            return showSheet(edition);
+        }
         if (popover) return closePopover();
         button.focus({ preventScroll: true });
         popover = new bootstrap.Popover(button, {
@@ -251,6 +277,8 @@ function load() {
     search.addEventListener('input', () => {
         const query = normalize(search.value.trim());
         tabs.hidden = panes.hidden = Boolean(query);
+        const picker = document.getElementById('platformSelect');
+        picker.value = query ? '' : tabs.querySelector('.active')?.hash;
         results.hidden = !query;
         results.replaceChildren();
         const status = document.getElementById('searchCount');
