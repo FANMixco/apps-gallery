@@ -26,6 +26,17 @@ function galleryStore(edition) {
     return galleryStores[edition.mainTech]?.[status] || edition.mainTech;
 }
 
+const behanceGallery = "www.behance.net/gallery/";
+
+function compactPreview(value) {
+    return value.trim().replace(/^https?:\/\//i, "")
+        .replace(/^(?:www\.)?behance\.net\/gallery\/(?=\d+\/)/i, "");
+}
+
+function previewLink(value) {
+    return /^\d+\//.test(value) ? behanceGallery + value : value;
+}
+
 function githubProject(repository = "") {
     const match = typeof repository === "string" && repository.match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([\w-]+)\/([\w.-]+)(?:[/?#]|$)/i);
     if (!match) return "";
@@ -44,4 +55,6 @@ function licenseLink(repository, url, compact = false) {
 if (typeof module !== 'undefined') {
     module.exports = galleryStore;
     module.exports.licenseLink = licenseLink;
+    module.exports.compactPreview = compactPreview;
+    module.exports.previewLink = previewLink;
 }

@@ -736,6 +736,7 @@ function renderNavigator(view) {
 }
 
 function normalizeGalleryLink(key, value) {
+  if (key === "preview" && typeof value === "string") return compactPreview(value);
   if (typeof value !== "string" || !["storeLink", "link", "preview", "repository"].includes(key)) return value;
   return value.replace(/^\s*(?:https?:\/\/)+/i, "");
 }
@@ -989,10 +990,14 @@ function createFieldRow(row) {
   }
 
   if (row.path[0] === "tabsOptions" && label === "id") input.readOnly = true;
+  if (isEdition && label === "preview") {
+    input.value = previewLink(row.value || "");
+    input.placeholder = "Behance gallery URL or another preview link";
+  }
   input.addEventListener(changesStore ? "change" : "input", () => {
     try {
       const normalized = normalizeGalleryLink(label, input.value);
-      if (normalized !== input.value) {
+      if (label !== "preview" && normalized !== input.value) {
         input.setRangeText("", 0, input.value.length - normalized.length, "preserve");
       }
       if (group) {
@@ -1003,7 +1008,7 @@ function createFieldRow(row) {
       } else {
         const next = isEndYear
           ? (input.value === "" ? null : input.valueAsNumber)
-          : input.type === "checkbox" ? input.checked : coerceValue(input.value, row.value);
+          : input.type === "checkbox" ? input.checked : coerceValue(normalized, row.value);
         const previousStore = changesStore && galleryStore(parent);
         setAtPath(state.parsed, row.path, next);
         if (row.path[0] === "tabsOptions" && label === "isActive" && next) {

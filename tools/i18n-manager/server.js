@@ -2,7 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const normalizeOrder = require("./public/order");
-const { licenseLink } = require("../../js/libs/galleryStore");
+const { licenseLink, compactPreview, previewLink } = require("../../js/libs/galleryStore");
 
 const rootDir = path.resolve(__dirname, "..", "..");
 const i18nDir = path.join(rootDir, "js", "i18n");
@@ -155,6 +155,7 @@ function bundleApps(data, index = catalogIndex()) {
     for (const [editionIndex, edition] of (app.edition || []).entries()) {
       const seen = new Set();
       const location = `${app.app}, edition ${editionIndex + 1}`;
+      if (typeof edition.preview === "string") edition.preview = compactPreview(edition.preview);
       if (edition.downloads != null && typeof edition.downloads !== "string" &&
           !(Number.isSafeInteger(edition.downloads) && edition.downloads >= 0)) {
         throw new Error(`${location}: Downloads must be text or a non-negative whole number.`);
@@ -188,7 +189,10 @@ function bundleApps(data, index = catalogIndex()) {
     }
   }
   normalizeOrder(data);
-  return JSON.stringify({ ...data, technologies: Array.from(used.values()) });
+  // Keep the editable source compact. Older gallery scripts prepend https://
+  // directly, so a numeric project ID in the bundle would become an IPv4 host.
+  return JSON.stringify({ ...data, technologies: Array.from(used.values()) },
+    (key, value) => key === "preview" ? previewLink(value) : value);
 }
 
 function saveCatalog(data) {

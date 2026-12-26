@@ -3,7 +3,7 @@
 let technologiesById, apps, panesOptions, tabsOptions;
 
 window.addEventListener('DOMContentLoaded', () => {
-    fetchData('js/i18n/en-us/apps.min.json')
+    fetchData('js/i18n/en-us/apps.min.json?v=behance-2')
         .then(data => {
             technologiesById = new Map(data.technologies.map(tech => [tech.id, tech]));
             apps = data.apps;
@@ -609,7 +609,7 @@ function load() {
             link: edition.link || item.link,
             description: item.description,
             logo: item.logo,
-            preview: edition.preview,
+            preview: previewLink(edition.preview),
             storeLink: edition.storeLink,
             yearStart: edition.yearStart,
             yearEnd: edition.yearEnd,

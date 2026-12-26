@@ -6,6 +6,8 @@ A simple website for displaying all your Apps and Libraries from Android, Window
 
 ## i18n Manager
 
+Paste a full Behance gallery URL into **preview**. The manager stores just the project ID and slug, such as `87607183/Projects-Gallery`, in the editable file. It restores the Behance domain and gallery path when generating `apps.min.json` so cached gallery scripts can open the links correctly.
+
 GitHub license files in the same repository are stored as relative paths such as `/blob/master/LICENSE`. The editor and gallery combine this path with the repository address. External license links keep their full URL.
 
 To show **Repository** in an app’s details, select its edition, paste the project URL into **Repository**, and save. The gallery opens the link in a new tab using HTTPS. Clear the field to hide it.

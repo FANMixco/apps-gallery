@@ -12,7 +12,7 @@
           "mainTech": "android",
           "isSupported": true,
           "storeLink": "play.google.com/store/apps/details?id=tk.supernova.tmtimer.tk.supernova.tmtimer",
-          "preview": "bit.ly/3iZaMVZ",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "mdi mdi-android",
             "id_XR",
@@ -57,7 +57,7 @@
           "mainTech": "windows11",
           "isSupported": true,
           "storeLink": "apps.microsoft.com/detail/9n9rhqms0nwg",
-          "preview": "bit.ly/3BDz2VS",
+          "preview": "77339261/Toastmasters-Timer-Material-Design-Edition",
           "technologies": [
             "fab fa-microsoft",
             "id_material",
@@ -100,7 +100,7 @@
           "storeLink": "",
           "mainTech": "android",
           "isSupported": false,
-          "preview": "bit.ly/2WhUDDe",
+          "preview": "63506137/Toastmasters-Timer-Android",
           "technologies": [
             "mdi mdi-android",
             "mdi mdi-xamarin",
@@ -126,10 +126,10 @@
           "yearStart": 2017,
           "yearEnd": 2018,
           "storeLink": "",
-          "link": "bit.ly/2VbUUXB",
+          "link": "fanmixco.github.io/toastmasters-timer/",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/2WhUDDe",
+          "preview": "63506137/Toastmasters-Timer-Android",
           "technologies": [
             "id_pwa_logo",
             "fab fa-html5",
@@ -158,7 +158,7 @@
           "mainTech": "windows10",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3xYvATA",
+          "preview": "63506593/Toastmasters-Timer-Windows-10",
           "technologies": [
             "id_windows10",
             "id_dot_net_plus",
@@ -186,8 +186,8 @@
           "yearEnd": 2026,
           "mainTech": "android_huawei",
           "isSupported": false,
-          "storeLink": "bit.ly/3rqoC7w",
-          "preview": "bit.ly/3iZaMVZ",
+          "storeLink": "appgallery.cloud.huawei.com/ag/n/app/C101284337?channelId=Personal&id=07c5c9f026d149ada68c9537b08c3dce&s=95DA91A6B845A8CD135B5D5087AA7CD0F2CFCDA3CDFAD3F2F05198261E6F44EB&detailType=0&v=",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -216,7 +216,7 @@
           "mainTech": "android_amazon",
           "isSupported": false,
           "storeLink": "amzn.to/3eSF23h",
-          "preview": "bit.ly/3iZaMVZ",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -245,7 +245,7 @@
           "mainTech": "android_samsung",
           "isSupported": false,
           "storeLink": "galaxy.store/tmtimer",
-          "preview": "bit.ly/3iZaMVZ",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -282,7 +282,7 @@
           "mainTech": "android",
           "isSupported": true,
           "storeLink": "play.google.com/store/apps/details?id=app.web.tm_timer_a31ad.twa",
-          "preview": "bit.ly/3iZaMVZ",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "mdi mdi-android",
             "id_pwa_logo",
@@ -321,7 +321,7 @@
           "mainTech": "android_amazon",
           "isSupported": true,
           "storeLink": "amzn.to/3iBmaXy",
-          "preview": "bit.ly/3iZaMVZ",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "mdi mdi-android",
             "id_pwa_logo",
@@ -360,7 +360,7 @@
           "mainTech": "android_huawei",
           "isSupported": true,
           "storeLink": "appgallery.huawei.com/app/C104367963",
-          "preview": "bit.ly/3iZaMVZ",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "mdi mdi-android",
             "id_pwa_logo",
@@ -397,7 +397,7 @@
           "mainTech": "android_samsung",
           "isSupported": true,
           "storeLink": "apps.samsung.com/appquery/appDetail.as?appId=app.web.tm_timer_a31ad.twa",
-          "preview": "bit.ly/3iZaMVZ",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "mdi mdi-android",
             "id_pwa_logo",
@@ -434,7 +434,7 @@
           "mainTech": "androidXiaomiStore",
           "isSupported": true,
           "storeLink": "global.app.mi.com/details?id=app.web.tm_timer_a31ad.twa",
-          "preview": "bit.ly/3iZaMVZ",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "mdi mdi-android",
             "id_pwa_logo",
@@ -471,7 +471,7 @@
           "isSupported": true,
           "storeLink": "github.com/FANMixco/toastmasters-timer",
           "link": "tmtimer.federiconavarrete.com",
-          "preview": "bit.ly/3iZaMVZ",
+          "preview": "81708775/Toastmasters-Timer-Android-Dark-Mode",
           "technologies": [
             "id_pwa_logo",
             "id_material",
@@ -515,7 +515,7 @@
           "mainTech": "android",
           "isSupported": true,
           "storeLink": "play.google.com/store/apps/details?id=tk.supernova.tipsal",
-          "preview": "bit.ly/3mrsIrM",
+          "preview": "81946027/Tipicos-Salvadorenos-Material-Design",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -543,7 +543,7 @@
           "mainTech": "android_samsung",
           "isSupported": true,
           "storeLink": "apps.samsung.com/appquery/appDetail.as?appId=tk.supernova.tipsal",
-          "preview": "bit.ly/3mrsIrM",
+          "preview": "81946027/Tipicos-Salvadorenos-Material-Design",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -571,7 +571,7 @@
           "mainTech": "android_amazon",
           "isSupported": false,
           "storeLink": "amzn.to/3i0bdQg",
-          "preview": "bit.ly/3mrsIrM",
+          "preview": "81946027/Tipicos-Salvadorenos-Material-Design",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -599,8 +599,8 @@
           "yearEnd": 2026,
           "mainTech": "android_huawei",
           "isSupported": false,
-          "storeLink": "bit.ly/3eMF251",
-          "preview": "bit.ly/3mrsIrM",
+          "storeLink": "appgallery.cloud.huawei.com/ag/n/app/C104396201?channelId=AppGallery&id=7a8e9975719a4649ae43f6730152594a&s=622EB47351CDB153C706964887333B9A4CAD38FFE8E68788446F8DBAC7ADA44B&detailType=0&v=",
+          "preview": "81946027/Tipicos-Salvadorenos-Material-Design",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -629,8 +629,8 @@
           "yearEnd": 2022,
           "mainTech": "windows10Mobile",
           "isSupported": false,
-          "storeLink": "bit.ly/2V4goFY",
-          "preview": "bit.ly/3yfklGk",
+          "storeLink": "www.microsoft.com/en-us/p/tipicos-salvadorenos/9nblggh0k853",
+          "preview": "29299349/Tipicos-Salvadorenos-Windows-Phone-81",
           "technologies": [
             "id_windows10Mobile",
             "id_dot_net_plus",
@@ -652,7 +652,7 @@
           "mainTech": "windows8",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/37085xu",
+          "preview": "11104165/Tipicos-Salvadorenos-Windows-8",
           "technologies": [
             "id_windows8",
             "id_dot_net_plus",
@@ -674,7 +674,7 @@
           "mainTech": "windowsPhone",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3iHkTyk",
+          "preview": "12187191/Tipicos-Salvadorenos-Windows-Phone-7",
           "technologies": [
             "id_windows7",
             "id_dot_net_plus",
@@ -700,7 +700,7 @@
           "mainTech": "android",
           "isSupported": true,
           "storeLink": "play.google.com/store/apps/details?id=tk.supernovaic.themayanroute",
-          "preview": "bit.ly/3ztuEqI",
+          "preview": "123111099/The-Mayan-Route-v3-Android-Phone-Edition-2021",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -732,7 +732,7 @@
           "mainTech": "android_amazon",
           "isSupported": false,
           "storeLink": "amzn.to/3yjg6df",
-          "preview": "bit.ly/3ztuEqI",
+          "preview": "123111099/The-Mayan-Route-v3-Android-Phone-Edition-2021",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -760,8 +760,8 @@
           "yearEnd": 2026,
           "mainTech": "android_huawei",
           "isSupported": false,
-          "storeLink": "bit.ly/3zw36kC",
-          "preview": "bit.ly/3ztuEqI",
+          "storeLink": "appgallery.cloud.huawei.com/ag/n/app/C104396343?channelId=Personal&id=e5202a6e4b6246f4bbbb43b722174689&s=801F8E342FC666298522E034DDD8CE4DF9C4B3D582DC6AC02957FE26788BDD3A&detailType=0&v=",
+          "preview": "123111099/The-Mayan-Route-v3-Android-Phone-Edition-2021",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -791,7 +791,7 @@
           "mainTech": "android_samsung",
           "isSupported": true,
           "storeLink": "apps.samsung.com/appquery/appDetail.as?appId=tk.supernovaic.themayanroute",
-          "preview": "bit.ly/3ztuEqI",
+          "preview": "123111099/The-Mayan-Route-v3-Android-Phone-Edition-2021",
           "technologies": [
             "mdi mdi-android",
             "id_material",
@@ -822,8 +822,8 @@
           "yearEnd": 2022,
           "mainTech": "windows10Mobile",
           "isSupported": false,
-          "storeLink": "bit.ly/3i1nX9l",
-          "preview": "bit.ly/3eRddIy",
+          "storeLink": "www.microsoft.com/pl-pl/p/la-ruta-maya/9nblggh0k83p",
+          "preview": "42826087/The-Mayan-Route-Windows-10",
           "technologies": [
             "id_windows10Mobile",
             "id_dot_net_plus",
@@ -850,7 +850,7 @@
           "mainTech": "windowsPhone",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/2VaQpwJ",
+          "preview": "11104041/La-Ruta-Maya-Windows-Phone-8",
           "technologies": [
             "id_windows7",
             "id_dot_net_plus",
@@ -882,7 +882,7 @@
           "mainTech": "android",
           "isSupported": true,
           "storeLink": "play.google.com/store/apps/details?id=tk.supernova.gnow",
-          "preview": "bit.ly/3wWGzvu",
+          "preview": "54678483/Gravity-Now-Android",
           "technologies": [
             "mdi mdi-android",
             "id_dot_net_plus",
@@ -913,8 +913,8 @@
           "yearEnd": 2026,
           "mainTech": "android_huawei",
           "isSupported": false,
-          "storeLink": "bit.ly/3iBkjly",
-          "preview": "bit.ly/3wWGzvu",
+          "storeLink": "appgallery.cloud.huawei.com/ag/n/app/C104399309?channelId=AppGallery&id=2770b393090440cc95ef7771d812f566&s=45372BC3E80AEBD0DFF025C0D55E71F4FEE136CFDF1CC6CFD9F01AFBE40F03D5&detailType=0&v=",
+          "preview": "54678483/Gravity-Now-Android",
           "technologies": [
             "mdi mdi-android",
             "mdi mdi-xamarin",
@@ -944,7 +944,7 @@
           "mainTech": "android_samsung",
           "isSupported": true,
           "storeLink": "apps.samsung.com/appquery/appDetail.as?appId=tk.supernova.gnow",
-          "preview": "bit.ly/3wWGzvu",
+          "preview": "54678483/Gravity-Now-Android",
           "technologies": [
             "mdi mdi-android",
             "mdi mdi-language-csharp",
@@ -973,7 +973,7 @@
           "mainTech": "android_amazon",
           "isSupported": false,
           "storeLink": "amzn.to/3y2egwV",
-          "preview": "bit.ly/3wWGzvu",
+          "preview": "54678483/Gravity-Now-Android",
           "technologies": [
             "mdi mdi-android",
             "mdi mdi-xamarin",
@@ -1000,8 +1000,8 @@
           "yearEnd": 2022,
           "mainTech": "windows10Mobile",
           "isSupported": false,
-          "storeLink": "bit.ly/36ZaRTW",
-          "preview": "bit.ly/3i1in6O",
+          "storeLink": "www.microsoft.com/en-us/p/gravity-now/9nblgggzjlp5",
+          "preview": "25675453/Gravity-Now-Windows-Phone-8",
           "technologies": [
             "id_windows10Mobile",
             "id_dot_net_plus",
@@ -1028,8 +1028,8 @@
           "yearEnd": 2015,
           "mainTech": "windowsPhone",
           "isSupported": false,
-          "storeLink": "bit.ly/36ZaRTW",
-          "preview": "bit.ly/3i1in6O",
+          "storeLink": "www.microsoft.com/en-us/p/gravity-now/9nblgggzjlp5",
+          "preview": "25675453/Gravity-Now-Windows-Phone-8",
           "technologies": [
             "id_windows10Mobile",
             "id_dot_net_plus",
@@ -1057,7 +1057,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": true,
-          "preview": "bit.ly/3eRBmPp",
+          "preview": "85723563/Gravity-Now-Angular-Edition",
           "technologies": [
             "fab fa-angular",
             "fab fa-html5",
@@ -1089,7 +1089,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/3BADtkq",
+          "preview": "25675249/Gravity-Now",
           "technologies": [
             "id_smartphone_opt",
             "fab fa-html5",
@@ -1124,7 +1124,7 @@
           "mainTech": "windowsPhone",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3eS3HoK",
+          "preview": "11190853/Diputado-85-Windows-Phone-7",
           "technologies": [
             "id_windows7",
             "id_dot_net_plus",
@@ -1144,7 +1144,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/3ztwc40",
+          "preview": "12188107/Diputado-85-Mobile",
           "technologies": [
             "id_smartphone_opt",
             "fab fa-html5",
@@ -1174,7 +1174,7 @@
           "mainTech": "windows10Mobile",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3ePpuNM",
+          "preview": "42387517/Firefly-App-Windows-10",
           "technologies": [
             "id_windows10Mobile",
             "id_dot_net_plus",
@@ -1212,7 +1212,7 @@
           "yearEnd": 2024,
           "mainTech": "android",
           "isSupported": false,
-          "storeLink": "bit.ly/2W5qiHN",
+          "storeLink": "play.google.com/store/apps/details?id=tk.supernova.federicostories",
           "preview": "",
           "technologies": [
             "mdi mdi-android",
@@ -1246,7 +1246,7 @@
           "yearEnd": 2024,
           "mainTech": "android_huawei",
           "isSupported": false,
-          "storeLink": "bit.ly/3K1vTn3",
+          "storeLink": "appgallery.cloud.huawei.com/ag/n/app/C104930625?channelId=Personal+website&id=91013efd00de4a92853a2a972e2e960e&s=D8A8587BF953EB8C36FEBB23D895F554506AA5189CC8DE99213D5B694B17EA75&detailType=0&v=&callType=AGDLINK&installType=0000",
           "preview": "",
           "technologies": [
             "mdi mdi-android",
@@ -1271,8 +1271,8 @@
           "yearEnd": null,
           "mainTech": "windows11",
           "isSupported": true,
-          "storeLink": "bit.ly/3BLy1vh",
-          "preview": "bit.ly/3yfldL6",
+          "storeLink": "www.microsoft.com/en-us/p/lets-stop-diabetes-premium/9nblggh4r824",
+          "preview": "42336075/Lets-Stop-Diabetes-Windows-10",
           "technologies": [
             "fab fa-microsoft",
             "id_dot_net_plus",
@@ -1324,8 +1324,8 @@
           "yearEnd": null,
           "mainTech": "windows11",
           "isSupported": true,
-          "storeLink": "bit.ly/3BAlVEY",
-          "preview": "bit.ly/3yfldL6",
+          "storeLink": "www.microsoft.com/en-gb/p/lets-stop-diabetes/9nblgggzpxrb",
+          "preview": "42336075/Lets-Stop-Diabetes-Windows-10",
           "technologies": [
             "fab fa-microsoft",
             "id_dot_net_plus",
@@ -1380,7 +1380,7 @@
           "mainTech": "windows10Mobile",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3i3S5Bb",
+          "preview": "42382057/Lets-Stop-Diabetes-Web-Site",
           "technologies": [
             "id_windows10Mobile",
             "id_dot_net_plus",
@@ -1418,8 +1418,8 @@
           "yearEnd": 2014,
           "mainTech": "windows10Mobile",
           "isSupported": false,
-          "storeLink": "bit.ly/36YeWaS",
-          "preview": "bit.ly/36VHthc",
+          "storeLink": "www.microsoft.com/pl-pl/p/the-wet-zone/9nblggh67dbd",
+          "preview": "12186697/The-Wet-Zone-Windows-Phone-8",
           "technologies": [
             "id_windows10Mobile",
             "id_dot_net_plus",
@@ -1445,8 +1445,8 @@
           "mainTech": "web",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3BAm0IM",
-          "link": "bit.ly/3eRguI4",
+          "preview": "25674827/The-Wet-Zone-Web-Site-and-Tutorial",
+          "link": "fanmixco.github.io/thewetzone-site/",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -1481,7 +1481,7 @@
           "mainTech": "android",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/374ZidD",
+          "preview": "11104169/Tu_ElSalvador-Android",
           "technologies": [
             "mdi mdi-android",
             "fab fa-java",
@@ -1511,7 +1511,7 @@
           "mainTech": "windowsPhone",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3BBOD8w",
+          "preview": "87226435/QuickDer",
           "technologies": [
             "id_windows7",
             "mdi mdi-cordova",
@@ -1545,7 +1545,7 @@
           "mainTech": "windowsPhone",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3BBOB0o",
+          "preview": "42387741/Farmapp-Windows-Phone-81",
           "technologies": [
             "id_windows7",
             "id_dot_net_plus",
@@ -1578,7 +1578,7 @@
           "mainTech": "windowsPhone",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3i2na8d",
+          "preview": "11328733/Tu-Costa-Windows-Phone-7",
           "technologies": [
             "id_windows7",
             "id_dot_net_plus",
@@ -1609,8 +1609,8 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "link": "bit.ly/3zwjqSl",
-          "preview": "bit.ly/3y6OLea",
+          "link": "fanmixco.github.io/LodzartsConference/",
+          "preview": "76882983/Lodzarts-website",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -1638,7 +1638,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/3zuBM61",
+          "preview": "25675817/TulResidence",
           "technologies": [
             "id_jsp",
             "fab fa-java",
@@ -1669,7 +1669,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/2TvKzp0",
+          "preview": "47766987/Virtual-Cloud-School",
           "technologies": [
             "mdi mdi-language-php",
             "id_mysql",
@@ -1696,7 +1696,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/3rvaWrI",
+          "preview": "11104189/Talento-Siman",
           "technologies": [
             "mdi mdi-language-php",
             "id_mysql",
@@ -1723,7 +1723,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/2TxAtUF",
+          "preview": "11048475/MaintSys",
           "technologies": [
             "id_asp",
             "id_vbNet",
@@ -1752,7 +1752,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/3i1jfIC",
+          "preview": "11104155/TranSoft",
           "technologies": [
             "id_asp",
             "id_vbNet",
@@ -1779,7 +1779,7 @@
           "mainTech": "web",
           "isSupported": false,
           "link": "clstecla.x10.ml",
-          "preview": "bit.ly/2Wb4IBH",
+          "preview": "11105699/WebSite-Lions-Club-of-Santa-Tecla",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -1804,7 +1804,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/3kSVioS",
+          "preview": "11048315/MyMaps-Web-Site",
           "technologies": [
             "id_asp",
             "id_vbNet",
@@ -1831,7 +1831,7 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "preview": "bit.ly/2TwgyW7",
+          "preview": "11104171/ArevaloGroup-Web-App",
           "technologies": [
             "id_smartphone_opt",
             "fab fa-html5",
@@ -1858,7 +1858,7 @@
           "mainTech": "windowsXP",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/36XLLEN",
+          "preview": "11048267/Mr-Tooth",
           "technologies": [
             "id_windowsXP",
             "id_vb6",
@@ -1882,7 +1882,7 @@
           "mainTech": "windowsXP",
           "isSupported": false,
           "storeLink": "",
-          "preview": "bit.ly/3x3UfoD",
+          "preview": "11047863/Ghost-Hunter",
           "technologies": [
             "id_windowsXP",
             "id_vb6",
@@ -1895,7 +1895,7 @@
     },
     {
       "app": "Xamarin-MaterialSearchBar",
-      "link": "bit.ly/38naOBJ",
+      "link": "github.com/FANMixco/Xamarin-SearchBar",
       "description": "Material Design Search Bar for Android Based on the fantastic version by Mancj.",
       "logo": "libs/searchBar",
       "edition": [
@@ -1904,7 +1904,7 @@
           "yearEnd": 2026,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/2UIGwGC",
+          "storeLink": "www.nuget.org/packages/Xamarin-MaterialSearchBar/",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -1925,7 +1925,7 @@
     },
     {
       "app": "SpotsDialog.Xamarin",
-      "link": "bit.ly/3VtUv07",
+      "link": "github.com/FANMixco/SpotsDialog.Xamarin",
       "description": "Android AlertDialog with moving spots progress indicator packed as android library.",
       "logo": "libs/spotsDialog",
       "edition": [
@@ -1934,7 +1934,7 @@
           "yearEnd": 2026,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/3zu3WOG",
+          "storeLink": "www.nuget.org/packages/SpotsDialog.Xamarin/",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -1956,7 +1956,7 @@
     },
     {
       "app": "BubbleTabs.Xamarin",
-      "link": "bit.ly/4a7LsFW",
+      "link": "github.com/FANMixco/BubbleTabs-Xamarin",
       "description": "Binding of the library: BubbleTab Put some bubble in your tabs and give your apps a supa fresh style!",
       "logo": "libs/bubbleTabs",
       "edition": [
@@ -1965,7 +1965,7 @@
           "yearEnd": 2026,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/3iN3Ivv",
+          "storeLink": "www.nuget.org/packages/BubbleTabs.Xamarin/",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -1986,7 +1986,7 @@
     },
     {
       "app": "Xamarin-OneMoreFabMenu",
-      "link": "bit.ly/43dObf2",
+      "link": "github.com/FANMixco/Xamarin-OneMoreFabMenu",
       "description": "OneMoreFabMenu Another floating action button menu with expand/collapse behavior.",
       "logo": "libs/oneFabMenu",
       "edition": [
@@ -1995,7 +1995,7 @@
           "yearEnd": 206,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/3BBQ46U",
+          "storeLink": "www.nuget.org/packages/Xamarin-OneMoreFabMenu/",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -2015,7 +2015,7 @@
     },
     {
       "app": "Xamarin-MaterialSearchView",
-      "link": "bit.ly/4cbVNmm",
+      "link": "github.com/FANMixco/Xamarin-MaterialSearchView",
       "description": "Cute library to implement SearchView in a Material Design Approach.",
       "logo": "libs/materialSearchView",
       "edition": [
@@ -2024,7 +2024,7 @@
           "yearEnd": 2026,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/3iFYaTn",
+          "storeLink": "www.nuget.org/packages/Xamarin-MaterialSearchView/",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -2053,9 +2053,9 @@
           "yearEnd": null,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/3iL0Kr8",
+          "storeLink": "www.nuget.org/packages/Xamarin.Search.Dialog/",
           "preview": "",
-          "link": "bit.ly/3Tt66eh",
+          "link": "github.com/FANMixco/xamarin-search-dialog",
           "technologies": [
             "id_nuget",
             "mdi mdi-android",
@@ -2085,7 +2085,7 @@
           "yearEnd": 2019,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/3eTHuH0",
+          "storeLink": "www.nuget.org/packages/Xamarin-Speed-Dial/",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -2111,8 +2111,8 @@
           "yearEnd": 2024,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/3BFv7bo",
-          "link": "bit.ly/3Iwpi4z",
+          "storeLink": "www.nuget.org/packages/Xamarin-SmartRate/",
+          "link": "github.com/FANMixco/Xamarin-SmartRate",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -2134,7 +2134,7 @@
     },
     {
       "app": "Xamarin-FiveStarsRate",
-      "link": "bit.ly/3wNK7Wv",
+      "link": "github.com/FANMixco/Xamarin-FiveStarsRate",
       "description": "Android Five Stars Library is a small library that helps developer add a “Rate My App” dialog to their applications. It's called “Five Stars” because the dialog has a different behaviour based on the rating given by the user.",
       "logo": "libs/star_five",
       "edition": [
@@ -2143,7 +2143,7 @@
           "yearEnd": 2026,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/3zuDcNT",
+          "storeLink": "www.nuget.org/packages/Xamarin-FiveStarsRate/",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -2173,8 +2173,8 @@
           "yearEnd": 2024,
           "mainTech": "nuget",
           "isSupported": false,
-          "storeLink": "bit.ly/370apVw",
-          "link": "bit.ly/3IBY6RL",
+          "storeLink": "www.nuget.org/packages/Xamarin-SmoothBottomBar/",
+          "link": "github.com/FANMixco/Xamarin-SmoothBottomBar",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -2195,7 +2195,7 @@
     },
     {
       "app": "ZoomImage-Xamarin",
-      "link": "bit.ly/36Yw948",
+      "link": "github.com/FANMixco/ZoomImage-Xamarin",
       "description": "A simple pinch-to-zoom ImageView library for Xamarin.Android.",
       "logo": "libs/zoom",
       "edition": [
@@ -2204,7 +2204,7 @@
           "yearEnd": null,
           "mainTech": "nuget",
           "isSupported": true,
-          "storeLink": "bit.ly/3hYH7N4",
+          "storeLink": "www.nuget.org/packages/ZoomImage-Xamarin/",
           "preview": "",
           "technologies": [
             "id_nuget",
@@ -2234,7 +2234,7 @@
           "yearEnd": 2024,
           "mainTech": "js_lib",
           "isSupported": false,
-          "link": "bit.ly/3i7xtIl",
+          "link": "github.com/FANMixco/TimingField",
           "storeLink": "",
           "preview": "",
           "technologies": [
@@ -2255,7 +2255,7 @@
     },
     {
       "app": "OpenAI API Wrapper",
-      "link": "bit.ly/492YrYR",
+      "link": "github.com/FANMixco/openai-outsystems-wrapper",
       "description": "A simple wrapper for the latest OpenAI APIs for OutSystems.",
       "logo": "libs/openai",
       "edition": [
@@ -2264,7 +2264,7 @@
           "yearEnd": 2026,
           "mainTech": "out_lib",
           "isSupported": false,
-          "storeLink": "bit.ly/3Tu2Wag",
+          "storeLink": "www.outsystems.com/forge/component-overview/18160/openai-api-wrapper-o11",
           "preview": "",
           "technologies": [
             "id_out",
@@ -2279,7 +2279,7 @@
     },
     {
       "app": "Scrollable Tabs",
-      "link": "bit.ly/3TtghQ0",
+      "link": "github.com/SupernovaIC/scrollable-tabs-bootstrap-5",
       "description": "A simple plugin to create scrollable tabs with Bootstrap 5.",
       "logo": "libs/tab",
       "edition": [
@@ -2288,7 +2288,7 @@
           "yearEnd": null,
           "mainTech": "js_lib",
           "isSupported": true,
-          "storeLink": "bit.ly/3FiWFnu",
+          "storeLink": "www.npmjs.com/package/scrolling-tabs-bootstrap-5",
           "preview": "",
           "technologies": [
             "fab fa-html5",
@@ -2308,7 +2308,7 @@
     },
     {
       "app": "Simple Rating Dialogue",
-      "link": "bit.ly/3yKcdU3",
+      "link": "github.com/FANMixco/simple-rating-dialogue",
       "description": "A simple rating dialogue based on HTML for collecting feedback for your websites.",
       "logo": "libs/srating",
       "edition": [
@@ -2317,7 +2317,7 @@
           "yearEnd": 2026,
           "mainTech": "js_lib",
           "isSupported": false,
-          "storeLink": "bit.ly/4fV2FWT",
+          "storeLink": "www.npmjs.com/package/simple-rating-dialogue",
           "preview": "",
           "technologies": [
             "fab fa-html5",
@@ -2346,7 +2346,7 @@
           "mainTech": "uwp_lib",
           "isSupported": false,
           "storeLink": "",
-          "link": "bit.ly/3iLSOpw",
+          "link": "github.com/FANMixco/7-segment-ocr-reader",
           "preview": "",
           "technologies": [
             "id_windows10Mobile",
@@ -2376,7 +2376,7 @@
           "mainTech": "web",
           "isSupported": true,
           "link": "",
-          "preview": "bit.ly/3x6P9b4",
+          "preview": "76883225/Personal-website",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -2416,7 +2416,7 @@
           "mainTech": "web",
           "isSupported": true,
           "link": "",
-          "preview": "bit.ly/2UKht5R",
+          "preview": "87607183/Projects-Gallery",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -2451,7 +2451,7 @@
           "mainTech": "web",
           "isSupported": true,
           "link": "",
-          "preview": "bit.ly/3rv2adr",
+          "preview": "87607283/Presentations-Gallery",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -2484,7 +2484,7 @@
           "mainTech": "web",
           "isSupported": false,
           "link": "",
-          "preview": "bit.ly/3BvUOuR",
+          "preview": "93836207/Library-Reservation-Site",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -2508,7 +2508,7 @@
     },
     {
       "app": "RPA Best Practices",
-      "link": "bit.ly/3bhknlU",
+      "link": "fanmixco.github.io/rpaBestPractices/",
       "description": "RPA Best Practices for developing the best Bots from Gathering requirements to infrastructure and even more secret details!",
       "logo": "robot",
       "edition": [
@@ -2519,7 +2519,7 @@
           "mainTech": "web",
           "isSupported": false,
           "link": "",
-          "preview": "bit.ly/3x1IPSh",
+          "preview": "97845651/RPA-Best-Practices-PWA",
           "technologies": [
             "id_pwa_logo",
             "fab fa-html5",
@@ -2579,8 +2579,8 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "link": "bit.ly/3BBLw0l",
-          "preview": "bit.ly/370Absu",
+          "link": "fanmixco.github.io/MatePreview/",
+          "preview": "97825755/Mate-Website",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -2607,8 +2607,8 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "link": "bit.ly/2Wirl7t",
-          "preview": "bit.ly/3kPgsEr",
+          "link": "fanmixco.github.io/futurum/",
+          "preview": "97825947/Futurum-Website",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -2637,8 +2637,8 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "link": "bit.ly/2UIHi6u",
-          "preview": "bit.ly/37cVM1f",
+          "link": "fanmixco.github.io/ZeroWaste/",
+          "preview": "97826047/Zero-Waste-Website",
           "technologies": [
             "fab fa-html5",
             "fab fa-css3-alt",
@@ -2665,8 +2665,8 @@
           "storeLink": "",
           "mainTech": "web",
           "isSupported": false,
-          "link": "bit.ly/3TqZayh",
-          "preview": "bit.ly/3Vci2Cm",
+          "link": "fanmixco.github.io/rpa-calc/",
+          "preview": "99678025/RPA-Calculator",
           "technologies": [
             "fab fa-angular",
             "fab fa-html5",
@@ -2696,7 +2696,7 @@
           "mainTech": "xamarin_forms",
           "isSupported": false,
           "link": "",
-          "preview": "bit.ly/3FmtrnB",
+          "preview": "121901839/Save-That-Power",
           "technologies": [
             "mdi mdi-android",
             "mdi mdi-apple-ios",
