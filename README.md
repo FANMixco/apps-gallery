@@ -14,6 +14,10 @@ npm run i18n:manager
 
 Then open `http://localhost:4173`. The manager edits source JSON files and can generate the matching `*.min.json` files for one language or all languages.
 
+Open **technologies.json (shared)** under **Files** to edit the catalog for all languages. Use **Add technology**, give it a unique ID, and choose a type such as `icon` for a CSS class, `img` for a filename in `img/icons`, or `text` for a label. Save, then select the technology in an edition of **apps.json**. Editions store IDs in display order. Keep IDs stable while they are in use.
+
+Saving the catalog rebuilds each language’s gallery bundle. Each `apps.min.json` includes one definition per referenced technology. Deploy the updated gallery script and bundles together when migrating from inline definitions.
+
 Open **Tabs & stores**, select **Android**, and click **Add store** in the desired section. Enter the store name. Under **apps**, select an edition and choose the new **Store**. Save and reload the gallery. Empty stores and tabs stay hidden.
 
 Use **Add tab** to create a tab with an empty section. Set **isVisible** to false to hide a tab temporarily. **Remove tab** removes the tab and its stores but keeps the app editions so you can reassign them.

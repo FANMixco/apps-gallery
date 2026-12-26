@@ -1,10 +1,11 @@
 /*This code is Federico Navarrete's property and for any commercial use he must be contacted. Also, this part of code cannot be removed.*/
 
-let apps, panesOptions, tabsOptions;
+let technologiesById, apps, panesOptions, tabsOptions;
 
 window.addEventListener('DOMContentLoaded', () => {
     fetchData('js/i18n/en-us/apps.min.json')
         .then(data => {
+            technologiesById = new Map(data.technologies.map(tech => [tech.id, tech]));
             apps = data.apps;
             panesOptions = data.panesOptions;
             tabsOptions = data.tabsOptions;
@@ -83,7 +84,6 @@ function load() {
 
     document.getElementById('galleryFooter').innerHTML += galleryFooter.format(cYear);
 
-    const customIconsArray = [];
     const techsByContainer = new Map();
     const routes = buildRoutes();
     const appBuckets = [];
@@ -105,7 +105,7 @@ function load() {
 
     for (let bucket in appBuckets) {
         ensureControl(appBuckets[bucket]);
-        setApps(appBuckets[bucket].apps.sort(sortByProperty('order')), appBuckets[bucket].control, appBuckets[bucket].techsUsed, customIconsArray);
+        setApps(appBuckets[bucket].apps.sort(sortByProperty('order')), appBuckets[bucket].control, appBuckets[bucket].techsUsed);
     }
     hideEmptyControls(getRouteControls());
     cleanupSectionControls();
@@ -121,7 +121,7 @@ function load() {
     document.getElementById('galleryTitle').innerHTML = `${galleryTitle}<span class="title-projects">Projects Gallery <span class="gallery-count">${galleryTotal}</span></span>`;
 
     for (const [container, techs] of techsByContainer)
-        setTechUsed(techs, container, customIconsArray);
+        setTechUsed(techs, container);
 
     setupGalleryTabs();
     const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
@@ -149,8 +149,8 @@ function load() {
         return new bootstrap.Popover(popoverTriggerEl)
     });
 
-    function setTechUsed(techs, container, customIcons) {
-        const result = {}
+    function setTechUsed(techs, container) {
+        const result = Object.create(null)
 
         for (let i = 0; i < techs.length; i++) result[techs[i]] = (result[techs[i]] || 0) + 1;
 
@@ -165,7 +165,7 @@ function load() {
         let conclusions = "";
 
         for (const [id, count] of sortable) {
-            const tech = id.includes("id_") ? customIcons.filter(x => x.id === id) : id;
+            const tech = technologiesById.get(id);
             conclusions += getTechPrint(tech, `×${count}`);
         }
 
@@ -180,37 +180,33 @@ function load() {
         for (let i = 0; i <= noSpaces; i++)
             totalSpaces += "&nbsp;";
 
-        if (!Array.isArray(tech))
-            return `${iconSpan.format("", `<i class="${tech}"></i>${extra}`)}${totalSpaces}`;
-        else {
-            if (!tech[0] || (tech[0].type === "img" && !tech[0].icon)) return "";
-            let tooltip = '';
-            if (tech[0].tooltip)
-                tooltip = `data-bs-toggle="tooltip" title="${tech[0].tooltip}"`;
+        if (!tech) return "";
+        let tooltip = "";
+        if (tech.tooltip)
+            tooltip = `data-bs-toggle="tooltip" title="${tech.tooltip}"`;
 
-            switch (tech[0].type) {
-                case "text":
-                    if (!tech[0].text) return "";
-                    return `${iconSpan.format(tooltip, `<span class='storeIcon'>${tech[0].text}</span>${extra}`)}${totalSpaces}`;
-                case "mix-left-icon":
-                    return `${iconSpan.format(tooltip, `<i class="${tech[0].icon}"></i><span class='storeIcon'>${tech[0].text}</span>${extra}`)}${totalSpaces}`;
-                case "mix-right-icon":
-                    return `${iconSpan.format(tooltip, `<span class='storeIcon'>${tech[0].text}</span><i class="${tech[0].icon}"></i>${extra}`)}${totalSpaces}`;
-                case "mix-left-img":
-                    return `${iconSpan.format(tooltip, `<img class='icons' src='img/icons/${tech[0].icon}' alt='icon' /><span class='storeIcon'>${tech[0].text}</span>${extra}`)}${totalSpaces}`;
-                case "mix-right-img":
-                    return `${iconSpan.format(tooltip, `<span class='storeIcon'>${tech[0].text}</span><img class='icons' src='img/icons/${tech[0].icon}' alt='icon' />${extra}`)}${totalSpaces}`;
-                case "img":
-                    return `${iconSpan.format(tooltip, `<img class='icons' src='img/icons/${tech[0].icon}' alt='icon' />${extra}`)}${totalSpaces}`;
-                case "icon":
-                    return `${iconSpan.format(tooltip, `<i class="${tech[0].icon}"></i>${extra}`)}${totalSpaces}`;
-                default:
-                    return "";
-            }
+        switch (tech.type) {
+            case "text":
+                if (!tech.text) return "";
+                return `${iconSpan.format(tooltip, `<span class='storeIcon'>${tech.text}</span>${extra}`)}${totalSpaces}`;
+            case "mix-left-icon":
+                return `${iconSpan.format(tooltip, `<i class="${tech.icon}"></i><span class='storeIcon'>${tech.text}</span>${extra}`)}${totalSpaces}`;
+            case "mix-right-icon":
+                return `${iconSpan.format(tooltip, `<span class='storeIcon'>${tech.text}</span><i class="${tech.icon}"></i>${extra}`)}${totalSpaces}`;
+            case "mix-left-img":
+                return `${iconSpan.format(tooltip, `<img class='icons' src='img/icons/${tech.icon}' alt='icon' /><span class='storeIcon'>${tech.text}</span>${extra}`)}${totalSpaces}`;
+            case "mix-right-img":
+                return `${iconSpan.format(tooltip, `<span class='storeIcon'>${tech.text}</span><img class='icons' src='img/icons/${tech.icon}' alt='icon' />${extra}`)}${totalSpaces}`;
+            case "img":
+                return `${iconSpan.format(tooltip, `<img class='icons' src='img/icons/${tech.icon}' alt='icon' />${extra}`)}${totalSpaces}`;
+            case "icon":
+                return `${iconSpan.format(tooltip, `<i class="${tech.icon}"></i>${extra}`)}${totalSpaces}`;
+            default:
+                return "";
         }
     }
 
-    function setApps(appCollection, control, techs, customIcons) {
+    function setApps(appCollection, control, techs) {
         for (let item in appCollection) {
             let content = '';
             if (appCollection[item].storeLink !== '')
@@ -240,21 +236,10 @@ function load() {
             }
 
             let technologies = '';
-            for (let technology in appCollection[item].technologies) {
-                if (!Array.isArray(appCollection[item].technologies[technology])) {
-                    technologies += getTechPrint(appCollection[item].technologies[technology], '', 1);
-                    addTech(techs, appCollection[item].technologies[technology]);
-                }
-                else {
-                    technologies += getTechPrint(appCollection[item].technologies[technology], '', 1);
-                    addTech(techs, appCollection[item].technologies[technology][0].id);
-
-                    if (customIcons !== undefined)
-                        if (_.findWhere(customIcons, appCollection[item].technologies[technology][0]) == null)
-                            customIcons.push(appCollection[item].technologies[technology][0]);
-                }
+            for (const id of appCollection[item].technologies) {
+                technologies += getTechPrint(technologiesById.get(id), '', 1);
+                addTech(techs, id);
             }
-
             tooltip += `<br><br><b>Technologies:<b><br><br><div class='iconsDiv'>${technologies.replaceAll('"', "'")}</div>`;
 
             document.getElementById(`${control}`).innerHTML += cardTemplate.format(appCollection[item].logo, appCollection[item].app, appCollection[item].app, content, appCollection[item].app, tooltip);
@@ -404,7 +389,6 @@ function load() {
             logo: item.logo,
             preview: edition.preview,
             storeLink: edition.storeLink,
-            technologies: edition.technologies,
             yearStart: edition.yearStart,
             yearEnd: edition.yearEnd,
             technologies: edition.technologies,

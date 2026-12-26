@@ -121,39 +121,6 @@ function readJsonFile(filePath) {
   return parseJson(fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, ""));
 }
 
-function technologyLabel(entry) {
-  if (typeof entry === "string") {
-    return entry;
-  }
-
-  if (Array.isArray(entry)) {
-    const first = entry[0];
-    if (first && typeof first === "object" && !Array.isArray(first)) {
-      return first.tooltip || first.text || first.icon || first.id || first.type || "Technology";
-    }
-    return `Array (${entry.length})`;
-  }
-
-  if (entry && typeof entry === "object") {
-    return entry.tooltip || entry.text || entry.icon || entry.id || entry.type || "Technology";
-  }
-
-  return String(entry);
-}
-
-function technologyKind(entry) {
-  if (typeof entry === "string") {
-    return "class";
-  }
-
-  if (Array.isArray(entry)) {
-    const first = entry[0];
-    return first?.type || "group";
-  }
-
-  return entry?.type || typeof entry;
-}
-
 function imageIssue(tech) {
   if (!tech.id?.trim() || !tech.icon?.trim()) return "Image requires an ID and filename.";
   if (path.basename(tech.icon) !== tech.icon ||
@@ -162,117 +129,66 @@ function imageIssue(tech) {
   }
 }
 
-function technologyKey(entry) {
-  return entry?.[0]?.id ? "id:" + entry[0].id : JSON.stringify(entry);
-}
-
 function isImage(tech) {
   return ["img", "mix-left-img", "mix-right-img"].includes(tech?.type);
 }
 
-function validateTechnologies(data) {
-  const definitions = new Map();
+function catalogIndex(data = readJsonFile(technologyCatalogPath)) {
+  if (!Array.isArray(data?.technologies)) throw new Error("Expected a technologies array.");
+  const index = new Map();
+  for (const tech of data.technologies) {
+    if (!tech?.id?.trim() || index.has(tech.id)) throw new Error("Missing or duplicate technology ID: " + tech?.id);
+    if (!/^(text|icon|img|mix-(left|right)-(icon|img))$/.test(tech.type)) throw new Error("Invalid type for " + tech.id);
+    if (tech.type !== "text" && !tech.icon?.trim()) throw new Error("Missing icon for " + tech.id);
+    if ((tech.type === "text" || tech.type.startsWith("mix-")) && !tech.text?.trim()) throw new Error("Missing text for " + tech.id);
+    const issue = isImage(tech) && imageIssue(tech);
+    if (issue) throw new Error(tech.id + ": " + issue);
+    index.set(tech.id, tech);
+  }
+  return index;
+}
+
+function bundleApps(data, index = catalogIndex()) {
+  const used = new Map();
   for (const app of data.apps || []) {
-    for (const [index, edition] of (app.edition || []).entries()) {
+    for (const [editionIndex, edition] of (app.edition || []).entries()) {
       const seen = new Set();
-      const location = `${app.app}, edition ${index + 1}`;
+      const location = `${app.app}, edition ${editionIndex + 1}`;
       if (edition.downloads != null && typeof edition.downloads !== "string" &&
           !(Number.isSafeInteger(edition.downloads) && edition.downloads >= 0)) {
         throw new Error(`${location}: Downloads must be text or a non-negative whole number.`);
       }
-      for (const entry of edition.technologies || []) {
-        const key = technologyKey(entry);
-        if (seen.has(key)) throw new Error(`${location}: Duplicate technology ${key}`);
-        seen.add(key);
-        if (typeof entry === "string") continue;
-        const tech = entry?.[0];
-        if (!tech?.id?.trim()) throw new Error(`${location}: Technology ID required.`);
-        const issue = isImage(tech) && imageIssue(tech);
-        if (issue) throw new Error(`${location}: ${issue}`);
-        const definition = JSON.stringify(tech, Object.keys(tech).sort());
-        if (definitions.has(key) && definitions.get(key) !== definition) {
-          throw new Error(`${location}: Conflicting definition for ${tech.id}.`);
-        }
-        definitions.set(key, definition);
+      if (!Array.isArray(edition.technologies)) throw new Error(location + ": Expected a technology list.");
+      for (const id of edition.technologies) {
+        if (!index.has(id)) throw new Error(location + ": Unknown technology " + id);
+        if (seen.has(id)) throw new Error(location + ": Duplicate technology " + id);
+        seen.add(id);
+        used.set(id, index.get(id));
       }
     }
   }
+  normalizeOrder(data);
+  return JSON.stringify({ ...data, technologies: Array.from(used.values()) });
 }
 
-function collectTechnologies(value, found) {
-  if (!value || typeof value !== "object") {
-    return;
-  }
-
-  if (Array.isArray(value)) {
-    value.forEach(item => collectTechnologies(item, found));
-    return;
-  }
-
-  Object.entries(value).forEach(([key, child]) => {
-    if (key === "technologies" && Array.isArray(child)) {
-      child.forEach(entry => {
-        if (isImage(entry?.[0]) && imageIssue(entry[0])) return;
-        const serialized = technologyKey(entry);
-        if (!found.has(serialized)) {
-          found.set(serialized, {
-            label: technologyLabel(entry),
-            kind: technologyKind(entry),
-            value: entry
-          });
-        }
-      });
-      return;
+function saveCatalog(data) {
+  const index = catalogIndex(data);
+  const outputs = [];
+  // Check every language before changing the catalog or any gallery bundle.
+  for (const { name } of getOverview().languages) {
+    for (const file of listJsonFiles(name)) {
+      const source = readJsonFile(sourceFilePath(name, file));
+      if (Array.isArray(source?.apps)) outputs.push([minFilePath(name, file), bundleApps(source, index)]);
     }
-
-    collectTechnologies(child, found);
-  });
-}
-
-function refreshTechnologyCatalog() {
-  ensureI18nDir();
-  const found = new Map();
-
-  getOverview().languages.forEach(language => {
-    listJsonFiles(language.name).forEach(file => {
-      collectTechnologies(readJsonFile(sourceFilePath(language.name, file)), found);
-    });
-  });
-
-  const technologies = Array.from(found.values())
-    .sort((a, b) => a.label.localeCompare(b.label) || a.kind.localeCompare(b.kind));
-  const catalog = {
-    updatedAt: new Date().toISOString(),
-    count: technologies.length,
-    technologies
-  };
-
-  fs.writeFileSync(technologyCatalogPath, `${JSON.stringify(catalog, null, 2)}\n`, "utf8");
-  return catalog;
-}
-
-function loadTechnologyCatalog() {
-  if (!fs.existsSync(technologyCatalogPath)) {
-    return refreshTechnologyCatalog();
   }
-
-  return readJsonFile(technologyCatalogPath);
-}
-
-function prepareData(raw) {
-  const data = parseJson(raw);
-  if (Array.isArray(data?.apps)) {
-    validateTechnologies(data);
-    normalizeOrder(data);
-  }
-  return data;
+  fs.writeFileSync(technologyCatalogPath, JSON.stringify(data, null, 2) + "\n");
+  for (const [file, content] of outputs) fs.writeFileSync(file, content);
 }
 
 function minifyFile(lang, file) {
   const sourcePath = sourceFilePath(lang, file);
-  const raw = fs.readFileSync(sourcePath, "utf8");
-  const data = prepareData(raw);
-  const minified = JSON.stringify(data);
+  const data = readJsonFile(sourcePath);
+  const minified = Array.isArray(data?.apps) ? bundleApps(data) : JSON.stringify(data);
   const outputPath = minFilePath(lang, file);
   fs.writeFileSync(outputPath, minified, "utf8");
   return {
@@ -298,17 +214,13 @@ async function handleApi(req, res, pathname, query) {
     }
 
     if (req.method === "GET" && pathname === "/api/technologies") {
-      send(res, 200, loadTechnologyCatalog());
+      send(res, 200, readJsonFile(technologyCatalogPath));
       return;
     }
 
-    if (req.method === "POST" && pathname === "/api/technologies/refresh") {
-      const catalog = refreshTechnologyCatalog();
-      send(res, 200, {
-        ok: true,
-        path: path.relative(rootDir, technologyCatalogPath).replace(/\\/g, "/"),
-        ...catalog
-      });
+    if (req.method === "POST" && pathname === "/api/technologies") {
+      saveCatalog(JSON.parse(await readBody(req)));
+      send(res, 200, { ok: true, path: "js/i18n/technologies.json" });
       return;
     }
 
@@ -335,10 +247,11 @@ async function handleApi(req, res, pathname, query) {
       const payload = JSON.parse(await readBody(req));
       const filePath = sourceFilePath(payload.lang, payload.file);
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
-      const data = prepareData(payload.content || "");
+      const data = parseJson(payload.content || "");
+      const bundle = Array.isArray(data?.apps) && bundleApps(data);
       fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
       if (Array.isArray(data?.apps)) {
-        fs.writeFileSync(minFilePath(payload.lang, payload.file), JSON.stringify(data), "utf8");
+        fs.writeFileSync(minFilePath(payload.lang, payload.file), bundle, "utf8");
       }
       send(res, 200, { ok: true, path: path.relative(rootDir, filePath).replace(/\\/g, "/") });
       return;

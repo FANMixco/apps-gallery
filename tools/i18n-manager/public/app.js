@@ -1,3 +1,4 @@
+const sharedFile = "Shared/technologies.json";
 const state = {
   overview: { languages: [], files: [] },
   lang: "",
@@ -12,6 +13,7 @@ const state = {
   childArrayKey: null,
   childArrayIndex: 0,
   techCatalog: [],
+  techById: new Map(),
   sortAppsByName: true
 };
 
@@ -26,7 +28,6 @@ const els = {
   refreshButton: document.querySelector("#refreshButton"),
   fileTitle: document.querySelector("#fileTitle"),
   filePath: document.querySelector("#filePath"),
-  refreshTechsButton: document.querySelector("#refreshTechsButton"),
   rawButton: document.querySelector("#rawButton"),
   validateButton: document.querySelector("#validateButton"),
   minifyLanguageButton: document.querySelector("#minifyLanguageButton"),
@@ -75,11 +76,11 @@ function renderLists() {
   });
 
   els.files.innerHTML = "";
-  els.fileCount.textContent = `${state.overview.files.length} JSON`;
-  state.overview.files.forEach(file => {
+  els.fileCount.textContent = `${state.overview.files.length + 1} JSON`;
+  [...state.overview.files, sharedFile].forEach(file => {
     const button = document.createElement("button");
     button.className = `list-button${file === state.file ? " active" : ""}`;
-    button.innerHTML = `<span>${file}</span>`;
+    button.textContent = file === sharedFile ? "technologies.json (shared)" : file;
     button.addEventListener("click", () => loadFile(state.lang, file));
     els.files.append(button);
   });
@@ -184,7 +185,7 @@ function itemLabel(item, index) {
   }
 
   if (item && typeof item === "object" && !Array.isArray(item)) {
-    const label = item.app || item.name || item.title || item.id || item.mainTitle || item.subTitle;
+    const label = item.tooltip || item.text || item.app || item.name || item.title || item.id || item.mainTitle || item.subTitle;
     if (label) {
       return `${index + 1}. ${String(label).replace(/<[^>]*>/g, "").trim() || "(blank)"}`;
     }
@@ -203,6 +204,7 @@ function itemLabel(item, index) {
 }
 
 function makeTopLevelItemTemplate(collection) {
+  if (collection === "technologies") return { id: "", type: "icon", icon: "", tooltip: "", text: "" };
   if (collection === "apps") {
     return {
       app: "New app",
@@ -246,6 +248,7 @@ function makeTopLevelItemTemplate(collection) {
 }
 
 function topLevelItemName(collection) {
+  if (collection === "technologies") return "technology";
   if (collection === "apps") {
     return "app";
   }
@@ -414,7 +417,6 @@ function findApps() {
   const query = searchText(search.value);
   if (!query || !Array.isArray(state.parsed?.apps)) return;
   const terms = query.split(/\s+/);
-  const labels = new Map(state.techCatalog.map(option => [technologyKey(option.value), stripHtml(option.label)]));
   const matches = document.createDocumentFragment();
   let count = 0;
   state.parsed.apps.forEach((app, index) => {
@@ -425,9 +427,8 @@ function findApps() {
     let found = false;
     for (const [editionIndex, edition] of editions.entries()) {
       const technologies = (edition.technologies || []).map(entry => {
-        const tech = Array.isArray(entry) ? entry[0] : null;
-        const label = typeof entry === "string" ? iconSearchLabel(entry)
-          : stripHtml(tech?.tooltip || tech?.text || labels.get(technologyKey(entry)) || tech?.id || entry);
+        const tech = state.techById.get(entry);
+        const label = stripHtml(tech?.tooltip || tech?.text || iconSearchLabel(tech?.icon || String(entry)));
         const text = searchText([label, tech?.id, tech?.text, tech?.icon, typeof entry === "string" ? entry : ""].join(" "));
         return { label, text };
       });
@@ -1418,39 +1419,25 @@ function renderNestedArrays(view) {
   els.fields.append(shell);
 }
 
-function makeTechnologyTemplate(kind) {
-  if (kind === "class") {
-    return "";
-  }
-  if (kind === "img") {
-    return [{ type: "img", id: "", icon: "", tooltip: "" }];
-  }
-  if (kind === "text") {
-    return [{ type: "text", id: "", text: "", tooltip: "" }];
-  }
-  return [{ type: "icon", id: "", icon: "", tooltip: "" }];
+function setTechnologyCatalog(catalog) {
+  state.techById = new Map(catalog.technologies.map(tech => [tech.id, tech]));
+  state.techCatalog = catalog.technologies.map(tech => ({
+    value: tech.id, kind: tech.type, tech,
+    label: tech.tooltip || tech.text || tech.icon || tech.id
+  }));
 }
 
 async function loadTechnologyCatalog() {
-  const catalog = await api("/api/technologies");
-  state.techCatalog = Array.isArray(catalog.technologies) ? catalog.technologies : [];
-  return catalog;
+  setTechnologyCatalog(await api("/api/technologies"));
 }
 
 function appendTechnologyOption(arrayPath, option) {
   appendTechnologyItem(arrayPath, cloneValue(option.value));
 }
 
-function technologyKey(item) {
-  const tech = Array.isArray(item) && item[0];
-  if (tech?.id) return "id:" + tech.id;
-  return JSON.stringify(item);
-}
-
 function hasTechnology(arrayPath, item) {
   const array = getAtPath(state.parsed, arrayPath);
-  const nextKey = technologyKey(item);
-  return array.some(existing => technologyKey(existing) === nextKey);
+  return array.includes(item);
 }
 
 function appendTechnologyItem(arrayPath, item) {
@@ -1484,7 +1471,7 @@ function renderTechnologyPicker(arrayPath) {
     const query = search.value.trim().toLowerCase();
     const matches = state.techCatalog
       .filter(option => {
-        const haystack = `${option.label} ${option.kind} ${JSON.stringify(option.value)}`.toLowerCase();
+        const haystack = `${option.label} ${option.kind} ${JSON.stringify(option.tech)}`.toLowerCase();
         return !query || haystack.includes(query);
       });
 
@@ -1497,11 +1484,12 @@ function renderTechnologyPicker(arrayPath) {
       return;
     }
 
+    const selectedIds = new Set(getAtPath(state.parsed, arrayPath));
     matches.forEach(option => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "tech-chip";
-      const selected = hasTechnology(arrayPath, option.value);
+      const selected = selectedIds.has(option.value);
       const label = document.createElement("span");
       label.textContent = stripHtml(option.label);
       const kind = document.createElement("small");
@@ -1521,8 +1509,7 @@ function renderTechnologyPicker(arrayPath) {
         const position = Array.from(chips.children).indexOf(button);
         if (selected) {
           const items = getAtPath(state.parsed, arrayPath);
-          const key = technologyKey(option.value);
-          removeArrayItem(arrayPath, items.findIndex(item => technologyKey(item) === key));
+          removeArrayItem(arrayPath, items.indexOf(option.value));
         } else {
           appendTechnologyOption(arrayPath, option);
         }
@@ -1687,17 +1674,6 @@ function renderChildArrays(parent, value, basePath) {
       arrows.append(button);
     }
     addBar.append(arrows, searchPicker(move, "Move technology to position", "move"));
-    [
-      ["Class", "class"],
-      ["Icon", "icon"],
-      ["Image", "img"],
-      ["Text", "text"]
-    ].forEach(([label, kind]) => {
-      const button = document.createElement("button");
-      button.textContent = `Add ${label}`;
-      button.addEventListener("click", () => appendTechnologyItem(arrayPath, makeTechnologyTemplate(kind)));
-      addBar.append(button);
-    });
     const removeButton = document.createElement("button");
     removeButton.textContent = "Remove selected";
     removeButton.className = "danger-button";
@@ -1834,7 +1810,7 @@ async function refresh(keepSelection = true) {
   if (!keepSelection || !state.overview.languages.some(language => language.name === state.lang)) {
     state.lang = state.overview.languages[0]?.name || "";
   }
-  if (!keepSelection || !state.overview.files.includes(state.file)) {
+  if (!keepSelection || (state.file !== sharedFile && !state.overview.files.includes(state.file))) {
     state.file = state.overview.files[0] || "";
   }
   renderLists();
@@ -1848,21 +1824,23 @@ async function refresh(keepSelection = true) {
 async function loadFile(lang, file) {
   search.value = "";
   try {
-    const data = await api(`/api/file?lang=${encodeURIComponent(lang)}&file=${encodeURIComponent(file)}`);
+    const data = file === sharedFile
+      ? { parsed: await api("/api/technologies"), path: "js/i18n/technologies.json" }
+      : await api(`/api/file?lang=${encodeURIComponent(lang)}&file=${encodeURIComponent(file)}`);
     state.lang = lang;
     state.file = file;
     state.parsed = data.parsed;
     if (Array.isArray(state.parsed?.apps)) normalizeOrder(state.parsed);
-    state.raw = data.raw;
+    state.raw = data.raw ?? JSON.stringify(data.parsed, null, 2);
     state.dirty = false;
     state.viewPath = null;
     state.nestedArrayKey = null;
     state.nestedArrayIndex = 0;
     state.childArrayKey = null;
     state.childArrayIndex = 0;
-    els.fileTitle.textContent = file;
+    els.fileTitle.textContent = file === sharedFile ? "technologies.json (shared)" : file;
     els.filePath.textContent = data.path;
-    els.rawEditor.value = data.raw;
+    els.rawEditor.value = state.raw;
     els.saveButton.disabled = false;
     renderLists();
     renderTree();
@@ -1929,10 +1907,11 @@ els.saveButton.addEventListener("click", async () => {
     }
     const content = JSON.stringify(state.parsed, null, 2);
     const savedRaw = state.raw;
-    const result = await api("/api/file", {
+    const result = await api(file === sharedFile ? "/api/technologies" : "/api/file", {
       method: "POST",
-      body: JSON.stringify({ lang, file, content })
+      body: file === sharedFile ? content : JSON.stringify({ lang, file, content })
     });
+    if (file === sharedFile) setTechnologyCatalog(JSON.parse(content));
     if (state.lang !== lang || state.file !== file || state.raw !== savedRaw) return;
     state.dirty = false;
     setStatus(`Saved ${result.path}.`);
@@ -1960,17 +1939,6 @@ els.minifyAllButton.addEventListener("click", async () => {
       body: JSON.stringify({ all: true })
     });
     setStatus(`Generated ${result.files.length} minified file(s).`);
-  } catch (error) {
-    setStatus(error.message, true);
-  }
-});
-
-els.refreshTechsButton.addEventListener("click", async () => {
-  try {
-    const catalog = await api("/api/technologies/refresh", { method: "POST" });
-    state.techCatalog = Array.isArray(catalog.technologies) ? catalog.technologies : [];
-    renderTree();
-    setStatus(`Updated ${catalog.path} with ${state.techCatalog.length} technologies.`);
   } catch (error) {
     setStatus(error.message, true);
   }
