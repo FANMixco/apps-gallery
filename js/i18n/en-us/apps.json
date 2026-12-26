@@ -3603,6 +3603,14 @@
                 "icon": "mdi mdi-invert-colors",
                 "tooltip": "Dark Mode support"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
             ]
           ],
           "order": 2
@@ -6261,7 +6269,15 @@
                 "text": "Open AI Codex"
               }
             ],
-            "mdi mdi-nodejs"
+            "mdi mdi-nodejs",
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
+            ]
           ],
           "order": 5
         }
@@ -6296,6 +6312,14 @@
                 "id": "id_json",
                 "icon": "mdi mdi-code-json",
                 "tooltip": "JSON/Web Service"
+              }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
               }
             ]
           ],
@@ -6712,6 +6736,14 @@
                 "tooltip": "Open AI Codex",
                 "text": "Open AI Codex"
               }
+            ],
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
             ]
           ],
           "order": 8
@@ -6738,7 +6770,15 @@
             "fab fa-js-square",
             "fab fa-git",
             "mdi mdi-github",
-            "mdi mdi-google-analytics"
+            "mdi mdi-google-analytics",
+            [
+              {
+                "type": "img",
+                "id": "id_foldable",
+                "icon": "map-legend.svg",
+                "tooltip": "Support foldables"
+              }
+            ]
           ],
           "order": 9
         }
