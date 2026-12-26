@@ -619,7 +619,7 @@ function load() {
             downloads: edition.downloads,
             repository: edition.repository,
             license: edition.license,
-            licenseUrl: edition.licenseUrl,
+            licenseUrl: licenseLink(edition.repository, edition.licenseUrl),
             order: edition.order
         };
     }

@@ -804,13 +804,6 @@ const licensePresets = new Map([
   ["Proprietary", ""], ["All rights reserved", ""]
 ]);
 
-function githubProject(repository = "") {
-  const match = repository?.match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([\w-]+)\/([\w.-]+)(?:[/?#]|$)/i);
-  if (!match) return "";
-  const repo = match[2].replace(/\.git$/i, "");
-  return repo && !/^\.+$/.test(repo) ? match[1] + "/" + repo : "";
-}
-
 function presetUrl(label) {
   const slug = licensePresets.get(label);
   return slug ? `https://choosealicense.com/licenses/${slug}/` : "";
@@ -837,7 +830,7 @@ function licenseEditor(edition) {
   url.inputMode = "url";
   url.setAttribute("aria-label", "License URL");
   url.placeholder = "Optional license URL, e.g. https://example.com/terms";
-  url.value = edition.licenseUrl || "";
+  url.value = licenseLink(edition.repository, edition.licenseUrl) || "";
   const detect = document.createElement("button");
   detect.type = "button";
   detect.textContent = "Detect from GitHub";
@@ -884,6 +877,14 @@ function licenseEditor(edition) {
   function checkRepository() {
     revision++;
     message.textContent = "";
+    if (edition.licenseUrl?.startsWith("/blob/")) {
+      if (githubProject(edition.repository)) {
+        url.value = licenseLink(edition.repository, edition.licenseUrl);
+      } else {
+        edition.licenseUrl = url.value;
+        updateRawFromParsed();
+      }
+    }
     project = githubProject(edition.repository);
     detect.hidden = !project;
     if (project && presetUrl(select.value) && !manual) pendingLicense = lookup(false);
@@ -896,7 +897,7 @@ function licenseEditor(edition) {
     const label = name.hidden ? select.value : name.value.trim();
     if (label) edition.license = label;
     else delete edition.license;
-    if (select.value && url.value.trim()) edition.licenseUrl = url.value.trim();
+    if (select.value && url.value.trim()) edition.licenseUrl = licenseLink(edition.repository, url.value.trim(), true);
     else delete edition.licenseUrl;
     updateRawFromParsed();
     markDirty();

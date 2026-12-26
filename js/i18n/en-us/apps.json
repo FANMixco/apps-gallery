@@ -147,7 +147,10 @@
             "id_darkMode",
             "mdi mdi-human"
           ],
-          "order": 1
+          "order": 1,
+          "repository": "github.com/FANMixco/toastmasters-timer-legacy",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         },
         {
           "yearStart": 2017,
@@ -307,7 +310,10 @@
             "id_eyeblind"
           ],
           "order": 6,
-          "downloads": "1k+"
+          "downloads": "1k+",
+          "repository": "github.com/FANMixco/toastmasters-timer",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         },
         {
           "yearStart": 2021,
@@ -343,7 +349,10 @@
             "id_eyeblind"
           ],
           "order": 2,
-          "downloads": "50+"
+          "downloads": "50+",
+          "repository": "github.com/FANMixco/toastmasters-timer",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         },
         {
           "yearStart": 2021,
@@ -377,7 +386,10 @@
             "id_eyeblind"
           ],
           "order": 1,
-          "downloads": "1k+"
+          "downloads": "1k+",
+          "repository": "github.com/FANMixco/toastmasters-timer",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         },
         {
           "yearStart": 2021,
@@ -411,7 +423,10 @@
             "id_eyeblind"
           ],
           "order": 4,
-          "downloads": "7k+"
+          "downloads": "7k+",
+          "repository": "github.com/FANMixco/toastmasters-timer",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         },
         {
           "yearStart": 2021,
@@ -444,7 +459,10 @@
             "id_tablets",
             "id_eyeblind"
           ],
-          "order": 1
+          "order": 1,
+          "repository": "github.com/FANMixco/toastmasters-timer",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         },
         {
           "yearStart": 2019,
@@ -481,7 +499,7 @@
           "order": 1,
           "repository": "github.com/FANMixco/toastmasters-timer",
           "license": "Apache 2.0",
-          "licenseUrl": "https://github.com/FANMixco/toastmasters-timer/blob/master/LICENSE"
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -1026,7 +1044,9 @@
             "id_foldable"
           ],
           "order": 2,
-          "repository": "github.com/FANMixco/gravitynow-angular/"
+          "repository": "github.com/FANMixco/gravitynow-angular/",
+          "license": "MIT",
+          "licenseUrl": "/blob/master/LICENSE"
         },
         {
           "yearStart": 2013,
@@ -1050,7 +1070,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 2
+          "order": 2,
+          "repository": "github.com/FANMixco/gravitynow",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -1378,7 +1401,8 @@
             "id_bitbucket",
             "id_phones"
           ],
-          "order": 6
+          "order": 6,
+          "repository": "github.com/FANMixco/TheWetZone"
         },
         {
           "yearStart": 2013,
@@ -1403,7 +1427,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 7
+          "order": 7,
+          "repository": "github.com/FANMixco/thewetzone-site",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -1466,7 +1493,8 @@
             "fab fa-git",
             "id_bitbucket"
           ],
-          "order": 4
+          "order": 4,
+          "repository": "github.com/FANMixco/QuickDer_WP"
         }
       ]
     },
@@ -1496,7 +1524,10 @@
             "fab fa-git",
             "id_bitbucket"
           ],
-          "order": 5
+          "order": 5,
+          "repository": "github.com/FANMixco/farmapp",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -1526,7 +1557,8 @@
             "fab fa-git",
             "id_bitbucket"
           ],
-          "order": 6
+          "order": 6,
+          "repository": "github.com/FANMixco/TuCostaSV_WP"
         }
       ]
     },
@@ -1554,7 +1586,8 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 10
+          "order": 10,
+          "repository": "github.com/FANMixco/LodzartsConference"
         }
       ]
     },
@@ -1667,7 +1700,8 @@
             "fab fa-git",
             "id_bitbucket"
           ],
-          "order": 16
+          "order": 16,
+          "repository": "github.com/FANMixco/MaintSys"
         }
       ]
     },
@@ -1847,7 +1881,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 1
+          "order": 1,
+          "repository": "github.com/FANMixco/Xamarin-SearchBar",
+          "license": "MIT",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -1875,7 +1912,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 3
+          "order": 3,
+          "repository": "github.com/FANMixco/SpotsDialog.Xamarin",
+          "license": "MIT",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -1902,7 +1942,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 4
+          "order": 4,
+          "repository": "github.com/FANMixco/BubbleTabs-Xamarin",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -1928,7 +1971,10 @@
             "id_kotlin",
             "id_xml"
           ],
-          "order": 5
+          "order": 5,
+          "repository": "github.com/FANMixco/Xamarin-OneMoreFabMenu",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -1954,7 +2000,10 @@
             "fab fa-java",
             "id_xml"
           ],
-          "order": 6
+          "order": 6,
+          "repository": "github.com/FANMixco/Xamarin-MaterialSearchView",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -1983,7 +2032,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 7
+          "order": 7,
+          "repository": "github.com/FANMixco/xamarin-search-dialog",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2038,7 +2090,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 8
+          "order": 8,
+          "repository": "github.com/FANMixco/Xamarin-SmartRate",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2065,7 +2120,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 9
+          "order": 9,
+          "repository": "github.com/FANMixco/Xamarin-FiveStarsRate",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2093,7 +2151,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 10
+          "order": 10,
+          "repository": "github.com/FANMixco/Xamarin-SmoothBottomBar",
+          "license": "MIT",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2120,7 +2181,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 1
+          "order": 1,
+          "repository": "github.com/FANMixco/ZoomImage-Xamarin",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2147,7 +2211,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 1
+          "order": 1,
+          "repository": "github.com/FANMixco/TimingField",
+          "license": "MIT",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2168,7 +2235,10 @@
             "id_out",
             "id_ai"
           ],
-          "order": 1
+          "order": 1,
+          "repository": "github.com/FANMixco/openai-outsystems-wrapper",
+          "license": "BSD 3-Clause",
+          "licenseUrl": "/blob/main/LICENSE"
         }
       ]
     },
@@ -2194,7 +2264,10 @@
             "mdi mdi-github",
             "fab fa-npm"
           ],
-          "order": 1
+          "order": 1,
+          "repository": "github.com/SupernovaIC/scrollable-tabs-bootstrap-5",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2219,7 +2292,10 @@
             "fab fa-npm",
             "id_darkMode"
           ],
-          "order": 3
+          "order": 3,
+          "repository": "github.com/FANMixco/simple-rating-dialogue",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/main/LICENSE"
         }
       ]
     },
@@ -2245,7 +2321,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 2
+          "order": 2,
+          "repository": "github.com/FANMixco/7-segment-ocr-reader",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2283,7 +2362,9 @@
             "id_darkMode"
           ],
           "order": 4,
-          "repository": "github.com/FANMixco/federiconavarrete"
+          "repository": "github.com/FANMixco/federiconavarrete",
+          "license": "MIT",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2316,7 +2397,9 @@
             "id_foldable"
           ],
           "order": 5,
-          "repository": "github.com/FANMixco/apps-gallery"
+          "repository": "github.com/FANMixco/apps-gallery",
+          "license": "FSL-1.1-MIT",
+          "licenseUrl": "/blob/main/license"
         }
       ]
     },
@@ -2347,7 +2430,9 @@
             "id_foldable"
           ],
           "order": 6,
-          "repository": "github.com/FANMixco/presentations-gallery"
+          "repository": "github.com/FANMixco/presentations-gallery",
+          "license": "FSL-1.1-MIT",
+          "licenseUrl": "/blob/main/license"
         }
       ]
     },
@@ -2379,7 +2464,10 @@
             "id_sqlite",
             "id_entity"
           ],
-          "order": 15
+          "order": 15,
+          "repository": "github.com/FANMixco/BookingApp",
+          "license": "MIT",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2408,7 +2496,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 3
+          "order": 3,
+          "repository": "github.com/FANMixco/rpaBestPractices",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2464,7 +2555,8 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 5
+          "order": 5,
+          "repository": "github.com/FANMixco/MatePreview"
         }
       ]
     },
@@ -2491,7 +2583,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 9
+          "order": 9,
+          "repository": "github.com/FANMixco/futurum",
+          "license": "MIT",
+          "licenseUrl": "/blob/master/LICENSE"
         }
       ]
     },
@@ -2518,7 +2613,8 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 6
+          "order": 6,
+          "repository": "github.com/FANMixco/ZeroWaste"
         }
       ]
     },
@@ -2545,7 +2641,10 @@
             "fab fa-git",
             "mdi mdi-github"
           ],
-          "order": 20
+          "order": 20,
+          "repository": "github.com/FANMixco/rpa-calc",
+          "license": "Apache 2.0",
+          "licenseUrl": "/blob/master/LICENSE.txt"
         }
       ]
     },
@@ -2608,7 +2707,9 @@
             "id_foldable"
           ],
           "order": 7,
-          "repository": "github.com/FANMixco/linktree"
+          "repository": "github.com/FANMixco/linktree",
+          "license": "MIT",
+          "licenseUrl": "/blob/master/LICENSE.md"
         }
       ]
     },
@@ -2637,7 +2738,9 @@
             "id_foldable"
           ],
           "order": 8,
-          "repository": "github.com/FANMixco/qr-generator"
+          "repository": "github.com/FANMixco/qr-generator",
+          "license": "GNU GPL v3.0",
+          "licenseUrl": "/blob/main/LICENSE"
         }
       ]
     },
@@ -2665,7 +2768,9 @@
             "id_foldable"
           ],
           "order": 9,
-          "repository": "github.com/FANMixco/blogs"
+          "repository": "github.com/FANMixco/blogs",
+          "license": "FSL-1.1-MIT",
+          "licenseUrl": "/blob/main/license"
         }
       ]
     },
@@ -2694,7 +2799,10 @@
             "id_codex",
             "id_foldable"
           ],
-          "order": 10
+          "order": 10,
+          "repository": "github.com/FANMixco/books-preview",
+          "license": "GNU AGPL v3.0",
+          "licenseUrl": "/blob/main/LICENSE"
         }
       ]
     },
@@ -2732,7 +2840,9 @@
             "id_darkMode"
           ],
           "order": 11,
-          "repository": "github.com/FANMixco/timeless-stories"
+          "repository": "github.com/FANMixco/timeless-stories",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "/blob/main/license"
         }
       ]
     },
@@ -2793,7 +2903,9 @@
             "id_darkMode"
           ],
           "order": 12,
-          "repository": "github.com/FANMixco/timeless-stories"
+          "repository": "github.com/FANMixco/timeless-stories",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "/blob/main/license"
         },
         {
           "yearStart": 2026,
@@ -2818,7 +2930,10 @@
             "id_tablets",
             "id_darkMode"
           ],
-          "order": 2
+          "order": 2,
+          "repository": "github.com/FANMixco/timeless-stories",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "/blob/main/license"
         },
         {
           "yearStart": 2026,
@@ -2847,7 +2962,10 @@
             "id_tablets",
             "id_darkMode"
           ],
-          "order": 3
+          "order": 3,
+          "repository": "github.com/FANMixco/timeless-stories",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "/blob/main/license"
         },
         {
           "yearStart": 2026,
@@ -2874,7 +2992,10 @@
             "id_tablets",
             "id_darkMode"
           ],
-          "order": 1
+          "order": 1,
+          "repository": "github.com/FANMixco/timeless-stories",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "/blob/main/license"
         }
       ]
     },
@@ -2914,7 +3035,10 @@
             "id_darkMode"
           ],
           "order": 1,
-          "link": "github.com/FANMixco/career-signal"
+          "link": "github.com/FANMixco/career-signal",
+          "repository": "github.com/FANMixco/career-signal",
+          "license": "GNU GPL v3.0",
+          "licenseUrl": "/blob/main/LICENSE"
         },
         {
           "yearStart": 2026,
@@ -2946,7 +3070,10 @@
             "id_darkMode"
           ],
           "order": 3,
-          "link": "github.com/FANMixco/career-signal"
+          "link": "github.com/FANMixco/career-signal",
+          "repository": "github.com/FANMixco/career-signal",
+          "license": "GNU GPL v3.0",
+          "licenseUrl": "/blob/main/LICENSE"
         },
         {
           "yearStart": 2026,
@@ -2978,7 +3105,10 @@
             "id_darkMode"
           ],
           "order": 1,
-          "link": "github.com/FANMixco/career-signal"
+          "link": "github.com/FANMixco/career-signal",
+          "repository": "github.com/FANMixco/career-signal",
+          "license": "GNU GPL v3.0",
+          "licenseUrl": "/blob/main/LICENSE"
         },
         {
           "yearStart": 2026,
@@ -3011,7 +3141,9 @@
           ],
           "order": 3,
           "link": "fanmixco.github.io/career-signal/frontend",
-          "repository": "github.com/FANMixco/career-signal"
+          "repository": "github.com/FANMixco/career-signal",
+          "license": "GNU GPL v3.0",
+          "licenseUrl": "/blob/main/LICENSE"
         }
       ]
     }

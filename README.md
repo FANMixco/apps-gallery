@@ -6,6 +6,8 @@ A simple website for displaying all your Apps and Libraries from Android, Window
 
 ## i18n Manager
 
+GitHub license files in the same repository are stored as relative paths such as `/blob/master/LICENSE`. The editor and gallery combine this path with the repository address. External license links keep their full URL.
+
 To show **Repository** in an app’s details, select its edition, paste the project URL into **Repository**, and save. The gallery opens the link in a new tab using HTTPS. Clear the field to hide it.
 
 Use **License** to select a preset or choose **Custom** and enter a name, a terms URL, or both. You can replace a preset’s default link with the project’s own license file. A URL without a name appears as **View terms**. Select **Not displayed** to remove the license for that edition. A repository link is optional.

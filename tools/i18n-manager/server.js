@@ -2,6 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const normalizeOrder = require("./public/order");
+const { licenseLink } = require("../../js/libs/galleryStore");
 
 const rootDir = path.resolve(__dirname, "..", "..");
 const i18nDir = path.join(rootDir, "js", "i18n");
@@ -163,11 +164,12 @@ function bundleApps(data, index = catalogIndex()) {
       }
       if (edition.licenseUrl != null && edition.licenseUrl !== "") {
         const raw = typeof edition.licenseUrl === "string" && edition.licenseUrl.trim();
-        const url = raw && (/^https?:\/\//i.test(raw) ? raw : "https://" + raw);
+        const url = raw && (raw.startsWith("/") ? licenseLink(edition.repository, raw)
+          : /^https?:\/\//i.test(raw) ? raw : "https://" + raw);
         if (!url || !/^https?:\/\/[^\s/@:?#\\]+(?::\d+)?(?:[/?#]\S*)?$/i.test(url) || !URL.canParse(url)) {
           throw new Error(location + ": Enter a valid HTTP or HTTPS license URL.");
         }
-        edition.licenseUrl = url;
+        edition.licenseUrl = licenseLink(edition.repository, url, true);
       }
       if (edition.repository != null && edition.repository !== "") {
         const path = typeof edition.repository === "string" && edition.repository.trim().replace(/^https?:\/\//i, "");

@@ -26,4 +26,22 @@ function galleryStore(edition) {
     return galleryStores[edition.mainTech]?.[status] || edition.mainTech;
 }
 
-if (typeof module !== 'undefined') module.exports = galleryStore;
+function githubProject(repository = "") {
+    const match = typeof repository === "string" && repository.match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([\w-]+)\/([\w.-]+)(?:[/?#]|$)/i);
+    if (!match) return "";
+    const repo = match[2].replace(/\.git$/i, "");
+    return repo && !/^\.+$/.test(repo) ? match[1] + "/" + repo : "";
+}
+
+function licenseLink(repository, url, compact = false) {
+    const project = githubProject(repository);
+    if (!project || !url) return url;
+    const base = "https://github.com/" + project;
+    if (compact) return url.startsWith(base + "/blob/") ? url.slice(base.length) : url;
+    return url.startsWith("/blob/") ? base + url : url;
+}
+
+if (typeof module !== 'undefined') {
+    module.exports = galleryStore;
+    module.exports.licenseLink = licenseLink;
+}
