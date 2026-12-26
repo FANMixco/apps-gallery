@@ -83,23 +83,8 @@ function load() {
 
     document.getElementById('galleryFooter').innerHTML += galleryFooter.format(cYear);
 
-    let androidSupportedTechs = [];
-    let w11SupportedTechs = [];
-    let appleSupportedTechs = [];
-    let webSupportedTechs = [];
-    let libsSupportedTechs = [];
-
-    let unsupportedTechs = [];
-
-    let customIconsArray = [];
-    const techsByContainer = {
-        techsPlayStore: androidSupportedTechs,
-        techsMSStore: w11SupportedTechs,
-        techsAppleStore: appleSupportedTechs,
-        techsWebStore: webSupportedTechs,
-        techsLibsStore: libsSupportedTechs,
-        techsOldStore: unsupportedTechs
-    };
+    const customIconsArray = [];
+    const techsByContainer = new Map();
     const routes = buildRoutes();
     const appBuckets = [];
     const appBucketsByControl = {};
@@ -135,12 +120,8 @@ function load() {
     });
     document.getElementById('galleryTitle').innerHTML = `${galleryTitle}<span class="title-projects">Projects Gallery <span class="gallery-count">${galleryTotal}</span></span>`;
 
-    setTechUsed(androidSupportedTechs, "techsPlayStore", customIconsArray);
-    setTechUsed(w11SupportedTechs, "techsMSStore", customIconsArray);
-    setTechUsed(appleSupportedTechs, "techsAppleStore", customIconsArray);
-    setTechUsed(webSupportedTechs, "techsWebStore", customIconsArray);
-    setTechUsed(unsupportedTechs, "techsOldStore", customIconsArray);
-    setTechUsed(libsSupportedTechs, "techsLibsStore", customIconsArray);
+    for (const [container, techs] of techsByContainer)
+        setTechUsed(techs, container, customIconsArray);
 
     setupGalleryTabs();
     const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
@@ -334,7 +315,8 @@ function load() {
         const generatedRoutes = {};
 
         panesOptions.forEach(pane => {
-            const techsUsed = techsByContainer[pane.techsInvolvedId] || unsupportedTechs;
+            const techsUsed = [];
+            if (pane.techsInvolvedId) techsByContainer.set(pane.techsInvolvedId, techsUsed);
             pane.divs.forEach(div => {
                 div.stores.forEach(store => {
                     const route = { control: store.id, techsUsed };

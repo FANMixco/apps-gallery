@@ -189,9 +189,9 @@ function itemLabel(item, index) {
       return `${index + 1}. ${String(label).replace(/<[^>]*>/g, "").trim() || "(blank)"}`;
     }
     if ("yearStart" in item || "mainTech" in item) {
-      const years = `${item.yearStart ?? "?"}-${item.yearEnd ?? "now"}`;
-      const tech = item.mainTech ? ` ${item.mainTech}` : "";
-      return `${index + 1}. ${years}${tech}`;
+      const years = item.yearStart === item.yearEnd && item.yearStart != null
+        ? item.yearStart : `${item.yearStart ?? "?"}–${item.yearEnd ?? "now"}`;
+      return `${editionStoreName(item)} · ${years}`;
     }
   }
 
@@ -265,7 +265,20 @@ function appendTopLevelItem(collection) {
     return;
   }
 
-  items.push(makeTopLevelItemTemplate(collection));
+  const item = makeTopLevelItemTemplate(collection);
+  if (collection === "tabsOptions") {
+    const name = prompt("Tab name, for example Apple")?.trim();
+    if (!name) return;
+    const id = uniquePaneStoreId("tab " + name);
+    Object.assign(item, { name, id, isActive: !items.length });
+    state.parsed.panesOptions ??= [];
+    state.parsed.panesOptions.push({
+      ...makeTopLevelItemTemplate("panesOptions"), id, isActive: item.isActive,
+      techsInvolvedId: uniquePaneStoreId("techs " + name),
+      divs: [{ divsTitle: "", stores: [] }]
+    });
+  }
+  items.push(item);
   state.viewPath = [collection, items.length - 1];
   state.nestedArrayKey = null;
   state.nestedArrayIndex = 0;
@@ -284,11 +297,20 @@ function removeTopLevelItem(collection, index) {
   }
 
   const label = itemLabel(items[index], index);
-  if (!confirm(`Remove ${label}?`)) {
+  const pane = collection === "tabsOptions" && state.parsed.panesOptions?.find(p => p.id === items[index].id);
+  const stores = pane ? pane.divs.flatMap(section => section.stores) : [];
+  if (!confirmRemoval(label, stores)) {
     return;
   }
 
   items.splice(index, 1);
+  if (pane) {
+    state.parsed.panesOptions.splice(state.parsed.panesOptions.indexOf(pane), 1);
+    if (!items.some(tab => tab.isActive)) {
+      const next = items.filter(tab => tab.isVisible).sort((a,b) => a.order - b.order)[0];
+      if (next) next.isActive = true;
+    }
+  }
   state.viewPath = items.length ? [collection, Math.max(0, Math.min(index, items.length - 1))] : [collection];
   state.nestedArrayKey = null;
   state.nestedArrayIndex = 0;
@@ -392,25 +414,27 @@ function normalizeChildArray(value) {
   };
 }
 
-function appPicker(select) {
+function searchPicker(select, label, key) {
   const picker = document.createElement("div");
-  picker.className = "app-picker";
+  picker.className = "search-picker";
   const input = document.createElement("input");
   input.type = "search";
   input.autocomplete = "off";
-  input.placeholder = "Search apps";
-  input.disabled = select.disabled;
+  input.placeholder = label;
+  input.disabled = select.disabled || !select.options.length;
+  input.id = "picker-" + key;
   input.setAttribute("role", "combobox");
-  input.setAttribute("aria-label", "Search apps");
+  input.setAttribute("aria-label", label);
   input.setAttribute("aria-autocomplete", "list");
-  input.setAttribute("aria-controls", "app-results");
+  input.setAttribute("aria-controls", input.id + "-results");
   const list = document.createElement("div");
-  list.id = "app-results";
+  list.id = input.id + "-results";
   list.setAttribute("role", "listbox");
   picker.append(input, list);
 
   const normalize = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-  const options = Array.from(select.options);
+  const options = Array.from(select.options).filter(option => !option.disabled && option.value !== "");
+  select.addEventListener("refresh-label", close);
   let matches = [];
   let active = -1;
 
@@ -436,8 +460,10 @@ function appPicker(select) {
 
   function choose(option) {
     select.value = option.value;
+    close();
+    select.dispatchEvent(new Event("input"));
     select.dispatchEvent(new Event("change"));
-    els.navigator.querySelector(".app-picker input")?.focus({ preventScroll: true });
+    document.getElementById(input.id)?.focus({ preventScroll: true });
   }
 
   function filter() {
@@ -448,14 +474,14 @@ function appPicker(select) {
     input.setAttribute("aria-expanded", "true");
     for (const option of matches) {
       const row = document.createElement("div");
-      row.id = "app-result-" + option.value;
+      row.id = list.id + "-" + option.index;
       row.setAttribute("role", "option");
       row.textContent = option.textContent;
       row.addEventListener("click", () => choose(option));
       list.append(row);
     }
-    if (!matches.length) list.textContent = "No matching apps";
-    highlight(query ? (matches.length ? 0 : -1) : select.selectedIndex);
+    if (!matches.length) list.textContent = "No matches";
+    highlight(query ? (matches.length ? 0 : -1) : matches.indexOf(select.selectedOptions[0]));
   }
 
   function open() {
@@ -511,9 +537,11 @@ function renderNavigator(view) {
   collectionTabs.append(rootButton);
 
   arrays.forEach(collection => {
+    if (collection === "panesOptions" && arrays.includes("tabsOptions")) return;
     const button = document.createElement("button");
     const items = state.parsed[collection];
-    button.textContent = `${collection} (${items.length})`;
+    const title = collection === "tabsOptions" ? "Tabs & stores" : collection;
+    button.textContent = `${title} (${items.length})`;
     button.className = view.path[0] === collection ? "active" : "";
     button.addEventListener("click", () => selectView(items.length ? [collection, 0] : [collection]));
     collectionTabs.append(button);
@@ -547,7 +575,7 @@ function renderNavigator(view) {
     const item = items[itemIndex];
     const option = document.createElement("option");
     option.value = String(itemIndex);
-    option.textContent = collection === "apps" ? (item?.app || "Untitled app") : itemLabel(item, itemIndex);
+    option.textContent = collection === "apps" ? (item?.app || "Untitled app") : item?.name || itemLabel(item, itemIndex);
     select.append(option);
   });
   select.disabled = !items.length;
@@ -568,12 +596,12 @@ function renderNavigator(view) {
   addButton.addEventListener("click", () => appendTopLevelItem(collection));
 
   const removeButton = document.createElement("button");
-  removeButton.textContent = "Remove selected";
+  removeButton.textContent = collection === "tabsOptions" ? "Remove tab" : "Remove selected";
   removeButton.className = "danger-button";
   removeButton.disabled = !items.length;
   removeButton.addEventListener("click", () => removeTopLevelItem(collection, selectedIndex));
 
-  const picker = collection === "apps" ? appPicker(select) : select;
+  const picker = searchPicker(select, collection === "tabsOptions" ? "Search tabs" : `Search ${collection}`, "collection");
   toolbar.append(previous, picker, next, position);
   if (collection === "apps") {
     const sort = document.createElement("button");
@@ -596,6 +624,62 @@ function normalizeGalleryLink(key, value) {
   return value.replace(/^\s*(?:https?:\/\/)+/i, "");
 }
 
+function storeTitle(store) {
+  const text = document.createElement("textarea");
+  text.innerHTML = stripHtml(store.subTitle) || store.id;
+  return text.value;
+}
+
+function storeName(store, pane) {
+  const name = storeTitle(store);
+  const duplicate = state.parsed.panesOptions.some(other => other !== pane &&
+    other.divs.some(section => section.stores.some(candidate =>
+      candidate.id.startsWith("unsupported") === store.id.startsWith("unsupported") &&
+      storeTitle(candidate) === name)));
+  const tab = state.parsed.tabsOptions?.find(tab => tab.id === pane.id);
+  return duplicate && tab ? `${name} (${tab.name})` : name;
+}
+
+function editionStoreName(edition) {
+  const id = galleryStore(edition);
+  const fallback = galleryStores[edition.mainTech]?.supported;
+  for (const target of [id, fallback]) {
+    if (!target) continue;
+    for (const pane of state.parsed.panesOptions || []) {
+      for (const section of pane.divs) {
+        const store = section.stores.find(store => store.id === target);
+        if (store) return storeName(store, pane);
+      }
+    }
+  }
+  return id || "Unassigned";
+}
+
+function storePicker(edition) {
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", "Store");
+  const current = galleryStore(edition);
+  for (const pane of state.parsed.panesOptions) {
+    const group = document.createElement("optgroup");
+    group.label = state.parsed.tabsOptions.find(tab => tab.id === pane.id)?.name || pane.id;
+    for (const section of pane.divs) {
+      for (const store of section.stores) {
+        if (store.id.startsWith("unsupported") === edition.isSupported) continue;
+        const status = edition.isSupported ? "supported" : "unsupported";
+        const alias = Object.keys(galleryStores).find(key => galleryStores[key][status] === store.id);
+        const value = current === store.id ? edition.mainTech : alias || store.id;
+        group.append(new Option(storeName(store, pane), value));
+      }
+    }
+    if (group.children.length) select.append(group);
+  }
+  if (![...select.options].some(option => option.value === edition.mainTech)) {
+    select.add(new Option(`Unassigned (${edition.mainTech})`, edition.mainTech));
+  }
+  select.value = edition.mainTech;
+  return select;
+}
+
 function createFieldRow(row) {
   const wrapper = document.createElement("div");
   wrapper.className = "field-row";
@@ -613,7 +697,10 @@ function createFieldRow(row) {
   const isDownloads = label === "downloads" && isEdition;
   const parent = getAtPath(state.parsed, row.path.slice(0, -1));
   const group = label === "order" && orderGroups(state.parsed).find(items => items.includes(parent));
-  if (group) {
+  if (isEdition && label === "mainTech" && state.parsed.panesOptions) {
+    key.querySelector("strong").textContent = "Store";
+    input = storePicker(parent);
+  } else if (group) {
     input = document.createElement("select");
     const names = new Map((state.parsed.apps || []).flatMap(app => (app.edition || []).map(e => [e, app.app])));
     group.slice().sort((a, b) => a.order - b.order).forEach((item, index) => {
@@ -632,9 +719,12 @@ function createFieldRow(row) {
     input.placeholder = "Ongoing";
     input.value = row.value ?? "";
   } else if (typeof row.value === "boolean") {
-    input = document.createElement("select");
-    input.innerHTML = "<option value=\"true\">true</option><option value=\"false\">false</option>";
-    input.value = String(row.value);
+    input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = row.value;
+    input.id = "switch-" + row.path.join("-");
+    input.setAttribute("role", "switch");
+    input.setAttribute("aria-label", label);
   } else if (typeof row.value === "number") {
     input = document.createElement("input");
     input.type = "number";
@@ -644,7 +734,7 @@ function createFieldRow(row) {
     input.value = row.value === null ? "null" : row.value;
   }
 
-  // Commit a store name once, so partial names cannot reorder other stores.
+  if (row.path[0] === "tabsOptions" && label === "id") input.readOnly = true;
   input.addEventListener(changesStore ? "change" : "input", () => {
     try {
       const normalized = normalizeGalleryLink(label, input.value);
@@ -659,21 +749,41 @@ function createFieldRow(row) {
       } else {
         const next = isEndYear
           ? (input.value === "" ? null : input.valueAsNumber)
-          : coerceValue(input.value, row.value);
+          : input.type === "checkbox" ? input.checked : coerceValue(input.value, row.value);
         const previousStore = changesStore && galleryStore(parent);
         setAtPath(state.parsed, row.path, next);
+        if (row.path[0] === "tabsOptions" && label === "isActive" && next) {
+          for (const tab of state.parsed.tabsOptions) tab.isActive = tab === parent;
+        }
         if (changesStore && galleryStore(parent) !== previousStore) delete parent.order;
       }
       updateRawFromParsed();
       markDirty();
-      if (group || changesStore) renderTree();
+      if (group || changesStore) {
+        const restoreFocus = input.type === "checkbox" && document.activeElement === input;
+        renderTree();
+        if (restoreFocus) document.getElementById(input.id)?.focus({ preventScroll: true });
+      }
       setStatus("Edited. Save when you are ready.");
     } catch (error) {
       setStatus(error.message, true);
     }
   });
 
-  value.append(input);
+  if (input.type === "checkbox") {
+    const toggle = document.createElement("label");
+    toggle.className = "boolean-switch";
+    const status = document.createElement("span");
+    status.textContent = String(input.checked);
+    input.addEventListener("input", () => { status.textContent = String(input.checked); });
+    toggle.append(input, status);
+    value.append(toggle);
+  } else if (input.tagName === "SELECT") {
+    const title = input.getAttribute("aria-label") || label;
+    value.append(searchPicker(input, title, row.path.join("-")));
+  } else {
+    value.append(input);
+  }
   wrapper.append(key, value);
   return wrapper;
 }
@@ -708,13 +818,15 @@ function slugifyId(value) {
 }
 
 function collectPaneStoreIds(excludedPath = null) {
-  const ids = new Set();
+  const ids = new Set([...Object.keys(galleryStores), "galleryApps", "galleryTitle", "header", "galleryFooter", "darkMode"]);
   const panes = state.parsed?.panesOptions;
   if (!Array.isArray(panes)) {
     return ids;
   }
 
   panes.forEach((pane, paneIndex) => {
+    ids.add(pane.id);
+    ids.add(pane.techsInvolvedId);
     (pane.divs || []).forEach((section, sectionIndex) => {
       (section.stores || []).forEach((store, storeIndex) => {
         const path = ["panesOptions", paneIndex, "divs", sectionIndex, "stores", storeIndex, "id"];
@@ -762,6 +874,17 @@ function appendPaneSection(panePath) {
   setStatus("Added section. Save when you are ready.");
 }
 
+function assignedEditions(stores) {
+  const ids = new Set(stores.map(store => store.id));
+  return (state.parsed.apps || []).flatMap(app => app.edition || []).filter(e => ids.has(galleryStore(e)));
+}
+
+function confirmRemoval(label, stores) {
+  const count = assignedEditions(stores).length;
+  const warning = count ? `\n${count} assigned editions will disappear from the gallery. Their data will be kept. You can reassign them in Apps.` : "";
+  return confirm(`Remove ${label}?${warning}`);
+}
+
 function removePaneSection(panePath, sectionIndex) {
   const pane = getAtPath(state.parsed, panePath);
   if (!Array.isArray(pane.divs) || !pane.divs.length) {
@@ -770,7 +893,7 @@ function removePaneSection(panePath, sectionIndex) {
 
   const section = pane.divs[sectionIndex];
   const label = stripHtml(section.divsTitle) || `section ${sectionIndex + 1}`;
-  if (!confirm(`Remove ${label} and its stores?`)) {
+  if (!confirmRemoval(`${label} and its stores`, section.stores)) {
     return;
   }
 
@@ -793,15 +916,17 @@ function appendPaneStore(panePath, sectionIndex) {
     section.stores = [];
   }
 
-  const sectionLabel = stripHtml(section.divsTitle) || pane.id || "store";
+  const name = prompt("Store name, for example F-Droid")?.trim();
+  if (!name) return;
+  const prefix = pane.id === "others" ? "unsupported" : pane.id;
   section.stores.push({
-    id: uniquePaneStoreId(`${pane.id || sectionLabel}${sectionLabel}Store`),
-    subTitle: "New store"
+    id: uniquePaneStoreId(`${prefix} ${name} Store`),
+    subTitle: name
   });
   updateRawFromParsed();
   markDirty();
   renderTree();
-  setStatus("Added store. Save when you are ready.");
+  setStatus("Added store. Choose it in an app edition’s Store field to show it in the gallery.");
 }
 
 function removePaneStore(panePath, sectionIndex, storeIndex) {
@@ -812,7 +937,7 @@ function removePaneStore(panePath, sectionIndex, storeIndex) {
   }
 
   const label = stripHtml(stores[storeIndex].subTitle) || stores[storeIndex].id || `store ${storeIndex + 1}`;
-  if (!confirm(`Remove ${label}?`)) {
+  if (!confirmRemoval(label, [stores[storeIndex]])) {
     return;
   }
 
@@ -835,7 +960,7 @@ function renderPaneStructureEditor(parent, view) {
   const header = document.createElement("div");
   header.className = "pane-structure-header";
   const title = document.createElement("h3");
-  title.textContent = "Pane sections";
+  title.textContent = "Stores and sections";
   const addSection = document.createElement("button");
   addSection.textContent = "Add section";
   addSection.addEventListener("click", () => appendPaneSection(view.path));
@@ -905,6 +1030,7 @@ function renderPaneStructureEditor(parent, view) {
       idLabel.innerHTML = "<span>Store ID</span>";
       const idInput = document.createElement("input");
       idInput.value = store.id || "";
+      idInput.readOnly = assignedEditions([store]).length > 0;
       idInput.addEventListener("input", () => {
         const nextId = idInput.value.trim();
         const idPath = [...storePath, "id"];
@@ -938,6 +1064,7 @@ function renderPaneStructureEditor(parent, view) {
       actions.className = "pane-store-actions";
       const regenerate = document.createElement("button");
       regenerate.textContent = "Unique ID";
+      regenerate.disabled = idInput.readOnly;
       regenerate.addEventListener("click", () => {
         const idPath = [...storePath, "id"];
         const nextId = uniquePaneStoreId(store.subTitle || store.id || pane.id, idPath);
@@ -1157,7 +1284,14 @@ function renderNestedArrays(view) {
     ? collectEditableLeavesSkippingArrays(nested.items[nested.index], [...view.path, nested.key, nested.index]).slice(0, 500)
     : [];
 
-  toolbar.append(previous, select, next, position);
+  toolbar.append(previous, searchPicker(select, nested.key === "edition" ? "Search editions" : "Search items", "nested"), next, position);
+  if (nested.key === "edition" && nested.items.length) {
+    shell.addEventListener("input", event => {
+      if (event.target.type !== "number") return;
+      select.options[nested.index].textContent = itemLabel(nested.items[nested.index], nested.index);
+      select.dispatchEvent(new Event("refresh-label"));
+    });
+  }
   shell.append(tabs, toolbar, actionBar, title);
   if (nested.key === "edition" && nested.items.length && !rows.some(row => row.path.at(-1) === "downloads")) {
     rows.push({ path: [...arrayPath, nested.index, "downloads"], value: null });
@@ -1393,7 +1527,7 @@ function renderChildArrays(parent, value, basePath) {
   position.className = "item-position";
   position.textContent = child.items.length ? `${child.index + 1} / ${child.items.length}` : "0 / 0";
 
-  toolbar.append(previous, select, next, position);
+  toolbar.append(previous, searchPicker(select, "Search " + child.key, "child"), next, position);
 
   const addBar = document.createElement("div");
   addBar.className = "add-bar";
@@ -1437,7 +1571,7 @@ function renderChildArrays(parent, value, basePath) {
       });
       arrows.append(button);
     }
-    addBar.append(arrows, move);
+    addBar.append(arrows, searchPicker(move, "Move technology to position", "move"));
     [
       ["Class", "class"],
       ["Icon", "icon"],
@@ -1490,6 +1624,13 @@ function renderChildArrays(parent, value, basePath) {
 
 function updateRawFromParsed() {
   if (Array.isArray(state.parsed?.apps)) normalizeOrder(state.parsed);
+  for (const tab of state.parsed?.tabsOptions || []) {
+    const pane = state.parsed.panesOptions?.find(p => p.id === tab.id);
+    if (pane) {
+      pane.order = tab.order;
+      pane.isActive = tab.isActive;
+    }
+  }
   state.raw = `${JSON.stringify(state.parsed, null, 2)}\n`;
   els.rawEditor.value = state.raw;
 }
@@ -1501,9 +1642,6 @@ function coerceValue(raw, original) {
       throw new Error("Expected a number.");
     }
     return number;
-  }
-  if (typeof original === "boolean") {
-    return raw === "true";
   }
   if (original === null) {
     return raw === "" ? null : JSON.parse(raw);
@@ -1545,7 +1683,15 @@ function renderTree() {
     els.fields.append(section);
   }
 
-  if (isPaneOptionsView(view)) {
+  if (view.path[0] === "tabsOptions" && view.path.length === 2) {
+    const index = state.parsed.panesOptions?.findIndex(pane => pane.id === view.value.id);
+    if (index >= 0) {
+      const path = ["panesOptions", index];
+      const pane = state.parsed.panesOptions[index];
+      renderPaneStructureEditor(els.fields, { path, value: pane });
+      appendRows(els.fields, ["mainTitle", "techsInvolvedId"].map(key => ({ path: [...path, key], value: pane[key] })));
+    }
+  } else if (isPaneOptionsView(view)) {
     renderPaneStructureEditor(els.fields, view);
   } else {
     renderNestedArrays(view);

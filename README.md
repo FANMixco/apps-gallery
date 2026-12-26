@@ -14,6 +14,10 @@ npm run i18n:manager
 
 Then open `http://localhost:4173`. The manager edits source JSON files and can generate the matching `*.min.json` files for one language or all languages.
 
+Open **Tabs & stores**, select **Android**, and click **Add store** in the desired section. Enter the store name. Under **apps**, select an edition and choose the new **Store**. Save and reload the gallery. Empty stores and tabs stay hidden.
+
+Use **Add tab** to create a tab with an empty section. Set **isVisible** to false to hide a tab temporarily. **Remove tab** removes the tab and its stores but keeps the app editions so you can reassign them.
+
 Choose an edition's **order** to move it within its gallery section. The other cards shift automatically. The editor's A–Z button only changes the navigation list. Saving `apps.json` also updates `apps.min.json`. Reload the gallery to see the new order.
 
 New apps start at the end of the Web section. New and duplicated editions go to the end of their section. Changing an edition's store closes the gap in the previous section and assigns the next available position in the destination.

@@ -244,17 +244,42 @@ input {
   color: var(--accent-dark);
 }
 
-.app-picker {
+.search-picker {
   position: relative;
+  min-width: 0;
+}
+
+.item-toolbar .search-picker {
   flex: 1;
   min-width: min(520px, 100%);
 }
 
-.app-picker input {
+.search-picker input {
   min-height: 40px;
 }
 
-#app-results {
+.search-picker input[aria-expanded="false"] {
+  padding-right: 32px;
+}
+
+.search-picker input[aria-expanded="false"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-picker:has(input[aria-expanded="false"])::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.search-picker [role="listbox"] {
   position: absolute;
   inset: 100% 0 auto;
   z-index: 5;
@@ -268,26 +293,15 @@ input {
   overflow-wrap: anywhere;
 }
 
-#app-results [role="option"] {
+.search-picker [role="listbox"] [role="option"] {
   padding: 9px;
   cursor: pointer;
 }
 
-#app-results [role="option"]:hover,
-#app-results [aria-selected="true"] {
+.search-picker [role="listbox"] [role="option"]:hover,
+.search-picker [role="listbox"] [aria-selected="true"] {
   background: var(--panel-soft);
   color: var(--accent-dark);
-}
-
-.item-toolbar select {
-  min-width: min(520px, 100%);
-  flex: 1;
-  min-height: 40px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  color: var(--text);
-  padding: 0 12px;
 }
 
 .item-position {
@@ -340,15 +354,8 @@ input {
   min-height: 40px;
 }
 
-.child-array-editor .add-bar select {
-  width: 200px;
-  max-width: 100%;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  color: var(--text);
-  min-height: 40px;
+.child-array-editor .add-bar .search-picker {
+  width: min(320px, 100%);
 }
 
 .child-array-editor h4 {
@@ -562,16 +569,52 @@ input {
   resize: vertical;
 }
 
-.field-row input,
-.field-row select {
+.field-row input {
   min-height: 44px;
   padding: 0 12px;
 }
 
-.field-row select {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
+.boolean-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.boolean-switch input {
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--muted);
+  cursor: pointer;
+}
+
+.boolean-switch input::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+}
+
+.boolean-switch input:checked {
+  background: var(--accent-dark);
+}
+
+.boolean-switch input:checked::before {
+  transform: translateX(20px);
+}
+
+.boolean-switch input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
 .empty {
