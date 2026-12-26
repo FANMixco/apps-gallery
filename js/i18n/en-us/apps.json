@@ -1075,7 +1075,8 @@
             "mdi mdi-google-analytics",
             "id_codex",
             "id_darkMode",
-            "id_foldable"
+            "id_foldable",
+            "id_githubactions"
           ],
           "order": 2,
           "repository": "github.com/FANMixco/gravitynow-angular/",
